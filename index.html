@@ -35,15 +35,17 @@ label.f{display:block}label.f>span{display:block;font-size:14px;font-weight:600;
 .wrapflex{display:flex;flex-wrap:wrap;gap:8px}.grow{flex:1;min-width:0}.trunc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .avatar{width:44px;height:44px;border-radius:999px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;overflow:hidden}
 .avatar img{width:100%;height:100%;object-fit:cover}.avatar.lg{width:64px;height:64px;font-size:22px}
-header.top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--border)}
+header.top{position:sticky;top:0;z-index:30;background:#111110;color:#f2eee3;border-bottom:1px solid #2b2921}
+header.top .dim{color:#a79d87}
+header.top .btn.ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:#f2eee3}
 header.top .in{max-width:1060px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
 .logo{height:44px;width:auto;max-width:150px;object-fit:contain}
-nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;max-width:1060px;margin:0 auto;scrollbar-width:none}
-nav.tabs button{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:8px 14px;font-weight:700;white-space:nowrap;color:var(--text)}
-nav.tabs button.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
-nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;background:var(--surface);border-top:1px solid var(--border);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-nav.bottom button{flex:1;background:none;border:none;font-size:11px;font-weight:700;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:12px}
-nav.bottom button.on{color:var(--accent);background:var(--accent-soft)}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:6px;max-width:1060px;margin:12px auto 0;scrollbar-width:none;background:#141310;border:1px solid #2b2921;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+nav.tabs button{flex:1;border:1px solid transparent;background:transparent;border-radius:999px;padding:9px 14px;font-weight:700;white-space:nowrap;color:#cfc7ae}
+nav.tabs button.on{background:linear-gradient(180deg,#f0d06a,#c9a227);color:#1a1405;border-color:#e3b93c;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 4px 14px rgba(201,162,39,.45)}
+nav.bottom{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;display:none;background:rgba(20,19,16,.72);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.22);border-radius:30px;padding:6px;box-shadow:0 14px 36px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+nav.bottom button{flex:1;background:none;border:none;font-size:11px;font-weight:700;color:#cfc7ae;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border-radius:24px}
+nav.bottom button.on{color:#1a1405;background:linear-gradient(180deg,#f0d06a,#c9a227);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 4px 14px rgba(201,162,39,.5)}
 nav.bottom .ic{font-size:19px;line-height:1}
 @media(max-width:760px){nav.bottom{display:flex}nav.tabs{display:none}.wrap{padding-bottom:120px}}
 .modal-bg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
@@ -98,8 +100,6 @@ const num = v => { const n=parseFloat(String(v==null?"":v).replace(",",".")); re
 const numOrNull = v => { const n=parseFloat(String(v==null?"":v).replace(",",".")); return isFinite(n)&&n!==0?n:null; };
 const todayStr = ()=>{ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
 const fmtDate = s => { if(!s) return "—"; const p=String(s).slice(0,10).split("-"); return p.length===3? p[2]+"/"+p[1]+"/"+p[0] : s; };
-const fmtMoney = c => (Number(c||0)/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-const parseMoney = v => Math.round(num(v)*100);
 const initials = n => String(n||"?").trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase()||"?";
 const newId = ()=> Date.now()*1000+Math.floor(Math.random()*1000);
 const nowMs = ()=> Date.now();
@@ -166,7 +166,7 @@ function imcClass(imc){ if(imc==null)return"—"; if(imc<18.5)return"Abaixo do p
 
 /* ---------- estado ---------- */
 const S={user:null,profile:null,installed:null,role:null, // 'equipe' | 'aluno'
-  usuarios:[],alunos:[],avaliacoes:[],planos:[],fotos:[],checklist:[],pendentes:[],padroes:[],vencimentos:[],frequencia:[],feedbacks:[],anamneses:[],cpfMap:{},logoUrl:null,
+  usuarios:[],alunos:[],avaliacoes:[],planos:[],fotos:[],checklist:[],pendentes:[],padroes:[],frequencia:[],feedbacks:[],anamneses:[],cpfMap:{},logoUrl:null,
   tab:"painel",studentId:null,sub:"resumo",alunoTab:"inicio",search:"",filter:"todos",catalogQ:"",treinoAlunoId:null,unsubs:[],ready:false,entryTab:"equipe",busy:false};
 if(location.hash==="#cadastro"||/[?&]cadastro=1/.test(location.search)) S.entryTab="cadastro";
 const isAdmin=()=>S.profile&&S.profile.papel==="administrador";
@@ -191,7 +191,6 @@ function subscribeTeam(){ stopSubs(); const uid=S.profile.uid;
   const scoped=name=> isAdmin()? db.collection(name) : db.collection(name).where("responsavelUid","==",uid);
   listen(scoped("checklistTreinos"),s=>S.checklist=rows(s));
   listen(scoped("cadastrosPendentes"),s=>S.pendentes=rows(s));
-  listen(scoped("vencimentos"),s=>S.vencimentos=rows(s));
   listen(scoped("frequencia"),s=>S.frequencia=rows(s));
   listen(scoped("feedbacksTreino"),s=>S.feedbacks=rows(s));
   listen(scoped("anamneses"),s=>S.anamneses=rows(s));
@@ -199,8 +198,8 @@ function subscribeTeam(){ stopSubs(); const uid=S.profile.uid;
   loadLogo(); }
 function subscribeStudent(uid){ stopSubs();
   listen(db.collection("alunos").where("acessoUid","==",uid),s=>{ S.alunos=rows(s); });
-  ["avaliacoes","planos","fotos","checklistTreinos","feedbacksTreino","vencimentos","frequencia","anamneses"].forEach(name=>{
-    const key={avaliacoes:"avaliacoes",planos:"planos",fotos:"fotos",checklistTreinos:"checklist",feedbacksTreino:"feedbacks",vencimentos:"vencimentos",frequencia:"frequencia",anamneses:"anamneses"}[name];
+  ["avaliacoes","planos","fotos","checklistTreinos","feedbacksTreino","frequencia","anamneses"].forEach(name=>{
+    const key={avaliacoes:"avaliacoes",planos:"planos",fotos:"fotos",checklistTreinos:"checklist",feedbacksTreino:"feedbacks",frequencia:"frequencia",anamneses:"anamneses"}[name];
     listen(db.collection(name).where("acessoUid","==",uid).where("alunoAtivo","==",true),s=>S[key]=rows(s)); });
   loadLogo(); }
 const imageCache={};
@@ -248,7 +247,7 @@ async function saveStudent(input){ const existing=input.id?studentById(input.id)
   const id=input.id||newId();
   const base={nome:input.nome.trim(),sexo:input.sexo,nascimento:input.nascimento||null,telefone:(input.telefone||"").trim(),email:(input.email||"").trim(),
     objetivo:input.objetivo||"",nivel:input.nivel||"",observacoes:(input.observacoes||"").trim(),responsavelNome:responsible?responsible.nome:null,
-    cpf:null,acessoUid,acessoVersao,mensalidadeCentavos:input.mensalidadeCentavos||0,proximoVencimento:input.proximoVencimento||null,atualizadoEm:nowMs()};
+    cpf:null,acessoUid,acessoVersao,atualizadoEm:nowMs()};
   const batch=db.batch();
   if(existing)batch.update(db.collection("alunos").doc(String(id)),base);
   else batch.set(db.collection("alunos").doc(String(id)),Object.assign({},base,{id,responsavelUid:responsible?responsible.uid:null,responsavelId:responsible?responsible.id:null,ativo:true,origemCadastro:input.origemCadastro||"equipe",criadoEm:nowMs()}));
@@ -371,21 +370,16 @@ function bindEntry(){ document.querySelectorAll("[data-entry]").forEach(b=>b.onc
       batch.set(db.collection("configuracoes").doc("instalacao"),{adminUid:cred.user.uid,regrasVersao:RULES_VERSION,criadoEm:nowMs()});
       await batch.commit(); S.installed=true; closeModal(); notice("Administrador criado. Bem-vindo!"); }); }; }
 
-function vencStatus(st){ const vs=S.vencimentos.filter(v=>v.alunoId===st.id&&!v.pagoEm).sort((a,b)=>a.vencimento<b.vencimento?-1:1);
-  const prox=vs[0]?vs[0].vencimento:st.proximoVencimento; if(!prox)return null; const d=daysUntil(prox);
-  return {date:prox,days:d,valor:vs[0]?vs[0].valorCentavos:st.mensalidadeCentavos||0}; }
-function studentCard(st){ const mine=canEdit(st); const last=assessmentsOf(st.id).slice(-1)[0]; const v=vencStatus(st);
+function studentCard(st){ const mine=canEdit(st); const last=assessmentsOf(st.id).slice(-1)[0];
   return '<div class="card"><div class="row">'+avatarHtml(st.nome,null)+'<div class="grow"><div class="bold trunc">'+esc(st.nome)+'</div><div class="tiny dim trunc">'
   +esc(st.objetivo||"Sem objetivo")+" · "+esc(st.responsavelNome||"Sem responsável")+'</div><div class="wrapflex mt" style="margin-top:6px">'
   +(st.ativo===false?badge("Inativo","dim"):badge("Ativo","ok"))+(mine?badge("Seu aluno"):badge("De outro personal","dim"))
   +(last?badge("Aval. "+fmtDate(last.data),"dim"):badge("Sem avaliação","warn"))
-  +(v&&v.days<0?badge("Vencido há "+Math.abs(v.days)+"d","danger"):v&&v.days<=7?badge("Vence em "+v.days+"d","warn"):"")
   +'</div></div></div><div class="grid g2 mt"><button type="button" class="btn ghost small" data-open-student="'+st.id+'">Abrir ficha</button>'
   +(mine&&st.telefone?'<a class="btn ghost small" target="_blank" rel="noopener" href="'+whatsappLink(st.telefone,"Olá, "+st.nome.split(" ")[0]+"! Aqui é da Academia Performance.")+'">WhatsApp</a>':'<button type="button" class="btn ghost small" data-open-student="'+st.id+'">Ver evolução</button>')
   +'</div></div>'; }
 function painelHtml(){ const ativos=S.alunos.filter(a=>a.ativo!==false); const meus=S.alunos.filter(a=>canEdit(a)&&a.ativo!==false);
   const pend=S.pendentes.length; const hoje=todayStr(); const treinosHoje=S.checklist.filter(c=>c.data===hoje).length;
-  const vencendo=S.alunos.map(a=>({a,v:vencStatus(a)})).filter(x=>x.v&&x.v.days<=7).sort((x,y)=>x.v.days-y.v.days);
   const reaval=S.avaliacoes.filter(a=>a.proximaData&&daysUntil(a.proximaData)<=14).sort((a,b)=>a.proximaData<b.proximaData?-1:1);
   const freq={}; S.checklist.forEach(c=>{ if(daysUntil(c.data)>=-30)freq[c.alunoId]=(freq[c.alunoId]||0)+1; });
   const ranking=Object.keys(freq).map(id=>({st:studentById(Number(id)),n:freq[id]})).filter(x=>x.st).sort((a,b)=>b.n-a.n).slice(0,5);
@@ -393,7 +387,7 @@ function painelHtml(){ const ativos=S.alunos.filter(a=>a.ativo!==false); const m
   +'<div class="grid g4 mt">'
   +[["Alunos ativos",ativos.length],["Meus alunos",meus.length],["Cadastros pendentes",pend],["Treinos concluídos hoje",treinosHoje]].map(x=>'<div class="card stat"><div class="n">'+x[1]+'</div><div class="small dim">'+x[0]+'</div></div>').join("")+'</div>'
   +(pend?'<div class="card mt"><div class="spread"><h3>Cadastros pendentes ('+pend+')</h3><button type="button" class="btn small" data-go="alunos">Revisar</button></div><p class="small dim">Alunos que se cadastraram pelo link aguardando aprovação.</p></div>':"")
-  +'<div class="grid g2desk mt"><div class="card"><h3>Vencimentos próximos</h3>'+(vencendo.length?vencendo.slice(0,6).map(x=>'<div class="spread mt"><span class="trunc">'+esc(x.a.nome)+'</span>'+(x.v.days<0?badge("Vencido "+fmtDate(x.v.date),"danger"):badge(fmtDate(x.v.date),"warn"))+'</div>').join(""):'<p class="dim small mt">Nenhum vencimento nos próximos 7 dias.</p>')+'</div>'
+  +'<div class="grid g2desk mt"><div class="card"><h3>Presença e treinos — 7 dias</h3><div class="grid g2 mt"><div class="stat"><div class="n">'+S.frequencia.filter(f=>daysUntil(f.data)>=-7&&daysUntil(f.data)<=0).length+'</div><div class="small dim">Presenças marcadas</div></div><div class="stat"><div class="n">'+S.checklist.filter(c=>daysUntil(c.data)>=-7&&daysUntil(c.data)<=0).length+'</div><div class="small dim">Treinos concluídos</div></div></div></div>'
   +'<div class="card"><h3>Reavaliações próximas</h3>'+(reaval.length?reaval.slice(0,6).map(a=>{const st=studentById(a.alunoId);return '<div class="spread mt"><span class="trunc">'+esc(st?st.nome:"Aluno")+'</span>'+badge(fmtDate(a.proximaData),daysUntil(a.proximaData)<0?"danger":"warn")+'</div>';}).join(""):'<p class="dim small mt">Nenhuma reavaliação marcada para os próximos 14 dias.</p>')+'</div></div>'
   +'<div class="card mt"><h3>Frequência — últimos 30 dias</h3>'+(ranking.length?ranking.map((x,i)=>'<div class="spread mt"><span>'+(i+1)+'. '+esc(x.st.nome)+'</span>'+badge(x.n+" treinos")+'</div>').join(""):'<p class="dim small mt">Nenhum treino concluído registrado ainda.</p>')+'</div>'
   +'<div class="card mt"><h3>Feedbacks recentes dos alunos</h3>'+(S.feedbacks.length?S.feedbacks.slice().sort((a,b)=>b.criadoEm-a.criadoEm).slice(0,5).map(f=>{const st=studentById(f.alunoId);return '<p class="small mt"><b>'+esc(st?st.nome:"Aluno")+'</b> · nota '+f.nota+'/5'+(f.energia?" · energia "+esc(f.energia):"")+(f.dor?" · dor: "+esc(f.dor):"")+(f.mensagem?"<br>"+esc(f.mensagem):"")+'</p>';}).join(""):'<p class="dim small mt">Nenhum feedback ainda.</p>')+'</div>'; }
@@ -422,24 +416,22 @@ function studentFormModal(st,pending){ const mine=!st||canEdit(st); const cpf=st
   +'<div class="grid g2">'+field("Objetivo",'<select class="input" name="objetivo" aria-label="Objetivo">'+["Emagrecimento","Hipertrofia","Força","Condicionamento","Saúde e qualidade de vida","Outro"].map(o=>'<option'+(v.objetivo===o?" selected":"")+'>'+o+'</option>').join("")+'</select>')
   +field("Nível",'<select class="input" name="nivel" aria-label="Nível">'+["Iniciante","Intermediário","Avançado"].map(o=>'<option'+(v.nivel===o?" selected":"")+'>'+o+'</option>').join("")+'</select>')+'</div>'
   +(!st&&isAdmin()?field("Personal responsável",'<select class="input" name="personalUid" aria-label="Personal responsável"><option value="">Eu (administrador)</option>'+personais.map(p=>'<option value="'+p.uid+'">'+esc(p.nome)+'</option>').join("")+'</select>'):"")
-  +'<div class="grid g2">'+inp("mensalidade","Mensalidade (R$)",'inputmode="decimal" placeholder="0,00" value="'+esc(st&&st.mensalidadeCentavos?(st.mensalidadeCentavos/100).toFixed(2).replace(".",","):"")+'"')
-  +inp("proximoVencimento","Próximo vencimento",'type="date" value="'+esc((st&&st.proximoVencimento)||"")+'"')+'</div>'
   +field("Observações",'<textarea class="input" name="observacoes" aria-label="Observações" rows="2">'+esc(v.observacoes||"")+'</textarea>')
   +'<p class="tiny dim">Com CPF + nascimento, o acesso do aluno (área do aluno) é criado automaticamente.</p><p class="err form-err"></p><button class="btn block" type="submit">Salvar aluno</button></form>',
-  async fd=>{ const id=await saveStudent({id:st?st.id:null,nome:String(fd.get("nome")),sexo:String(fd.get("sexo")),nascimento:String(fd.get("nascimento")||"")||null,cpf:String(fd.get("cpf")||""),telefone:String(fd.get("telefone")||""),email:String(fd.get("email")||""),objetivo:String(fd.get("objetivo")),nivel:String(fd.get("nivel")),observacoes:String(fd.get("observacoes")||""),personalUid:String(fd.get("personalUid")||"")||null,mensalidadeCentavos:parseMoney(fd.get("mensalidade")),proximoVencimento:String(fd.get("proximoVencimento")||"")||null,origemCadastro:pending?"link":"equipe"});
+  async fd=>{ const id=await saveStudent({id:st?st.id:null,nome:String(fd.get("nome")),sexo:String(fd.get("sexo")),nascimento:String(fd.get("nascimento")||"")||null,cpf:String(fd.get("cpf")||""),telefone:String(fd.get("telefone")||""),email:String(fd.get("email")||""),objetivo:String(fd.get("objetivo")),nivel:String(fd.get("nivel")),observacoes:String(fd.get("observacoes")||""),personalUid:String(fd.get("personalUid")||"")||null,origemCadastro:pending?"link":"equipe"});
     if(pending)await db.collection("cadastrosPendentes").doc(String(pending.id)).delete();
     closeModal(); S.studentId=id; S.sub="resumo"; notice("Aluno salvo."); render(); }); }
 
 function detailHtml(st){ const mine=canEdit(st); const cpf=cpfOf(st),cod=codigoOf(st); const avs=assessmentsOf(st.id); const last=avs[avs.length-1];
-  const comp=last?assessmentComputed(st,last):null; const v=vencStatus(st);
-  const subs=[["resumo","Resumo"],["anamnese","Anamnese"],["avaliacoes","Avaliações"],["treino","Treino"],["evolucao","Evolução"],["fotos","Fotos"],["financeiro","Vencimento/Frequência"]];
+  const comp=last?assessmentComputed(st,last):null;
+  const subs=[["resumo","Resumo"],["anamnese","Anamnese"],["avaliacoes","Avaliações"],["treino","Treino"],["evolucao","Evolução"],["fotos","Fotos"],["frequencia","Frequência"]];
   let body="";
   if(S.sub==="resumo"){ body='<div class="grid g2desk"><div class="card"><h3>Dados</h3><table>'
     +[["Objetivo",st.objetivo||"—"],["Nível",st.nivel||"—"],["Responsável",st.responsavelNome||"Sem responsável"],["Nascimento",fmtDate(st.nascimento)+(ageFrom(st.nascimento)!=null?" ("+ageFrom(st.nascimento)+" anos)":"")],
       ["Telefone",mine?(st.telefone||"—"):"Oculto (aluno de outro personal)"],["E-mail",mine?(st.email||"—"):"Oculto"],
       ["CPF",mine?(cpf?fmtCpf(cpf):"Não cadastrado"):"Oculto"],["Código de acesso",mine?(cod||"—"):"Oculto"],
       ["Área do aluno",st.acessoUid&&st.ativo!==false?"Ativa (CPF + nascimento)":"Inativa — cadastre CPF + nascimento"],
-      ["Mensalidade",st.mensalidadeCentavos?fmtMoney(st.mensalidadeCentavos):"—"],["Próximo vencimento",v?fmtDate(v.date):"—"],["Observações",st.observacoes||"—"]]
+      ["Observações",st.observacoes||"—"]]
       .map(r=>'<tr><td class="dim">'+r[0]+'</td><td class="bold">'+esc(r[1])+'</td></tr>').join("")+'</table>'
     +(mine&&st.telefone?'<a class="btn ghost block mt" target="_blank" rel="noopener" href="'+whatsappLink(st.telefone,"Olá, "+st.nome.split(" ")[0]+"! Sua área do aluno da Academia Performance: "+location.origin+location.pathname+" — entre com seu CPF e data de nascimento.")+'">Enviar acesso no WhatsApp</a>':"")
     +'</div><div class="card"><h3>Última avaliação</h3>'+(comp?'<div class="grid g2 mt">'
@@ -471,12 +463,16 @@ function detailHtml(st){ const mine=canEdit(st); const cpf=cpfOf(st),cod=codigoO
   else if(S.sub==="fotos"){ const fotos=S.fotos.filter(f=>f.alunoId===st.id);
     body='<div class="card"><h3>Fotos de evolução</h3><p class="small dim">As fotos são anexadas na avaliação (frente, costas, laterais e contraídos), com autorização do aluno.</p><div class="grid g3 mt" id="fotos-grid">'
     +(fotos.length?fotos.map(f=>'<figure style="margin:0"><img class="photo" alt="Foto '+esc(f.slot)+'" data-img="'+esc(f.imagemId)+'"><figcaption class="tiny dim">'+esc((PHOTO_SLOTS.find(s=>s[0]===f.slot)||[])[1]||f.slot)+'</figcaption></figure>').join(""):'<p class="dim small">Nenhuma foto ainda.</p>')+'</div></div>'; }
-  else if(S.sub==="financeiro"){ const vs=S.vencimentos.filter(v=>v.alunoId===st.id).sort((a,b)=>a.vencimento<b.vencimento?1:-1);
-    const fr=S.frequencia.filter(f=>f.alunoId===st.id).sort((a,b)=>a.data<b.data?1:-1);
-    body='<div class="grid g2desk"><div class="card"><div class="spread"><h3>Vencimentos</h3>'+(mine?'<button type="button" class="btn small" id="btn-novo-venc">+ Lançar</button>':"")+'</div>'
-    +(vs.length?'<table class="mt">'+vs.map(v=>'<tr><td>'+fmtDate(v.vencimento)+'</td><td>'+fmtMoney(v.valorCentavos)+'</td><td>'+(v.pagoEm?badge("Pago "+fmtDate(v.pagoEm),"ok"):badge(daysUntil(v.vencimento)<0?"Vencido":"Aberto",daysUntil(v.vencimento)<0?"danger":"warn"))+'</td><td>'+(mine&&!v.pagoEm?'<button type="button" class="btn ghost small" data-pay="'+v.id+'">Marcar pago</button>':"")+'</td></tr>').join("")+'</table>':'<p class="dim small mt">Nenhum lançamento. Mensalidade atual: '+(st.mensalidadeCentavos?fmtMoney(st.mensalidadeCentavos):"—")+", próximo vencimento "+(v?fmtDate(v.date):"—")+'.</p>')
-    +'</div><div class="card"><div class="spread"><h3>Frequência</h3>'+(mine?'<button type="button" class="btn small" id="btn-presenca">Marcar hoje</button>':"")+'</div>'
+  else if(S.sub==="frequencia"){ const fr=S.frequencia.filter(f=>f.alunoId===st.id).sort((a,b)=>a.data<b.data?1:-1);
+    const treinos=S.checklist.filter(c=>c.alunoId===st.id).sort((a,b)=>b.concluidoEm-a.concluidoEm);
+    const mes=todayStr().slice(0,7);
+    body='<div class="grid g3"><div class="card stat"><div class="n">'+fr.filter(f=>f.data.slice(0,7)===mes).length+'</div><div class="small dim">Presenças no mês</div></div>'
+    +'<div class="card stat"><div class="n">'+treinos.filter(c=>c.data.slice(0,7)===mes).length+'</div><div class="small dim">Treinos no mês</div></div>'
+    +'<div class="card stat"><div class="n">'+treinos.length+'</div><div class="small dim">Treinos concluídos (total)</div></div></div>'
+    +'<div class="grid g2desk mt"><div class="card"><div class="spread"><h3>Frequência</h3>'+(mine?'<button type="button" class="btn small" id="btn-presenca">Marcar hoje</button>':"")+'</div>'
     +(fr.length?fr.slice(0,14).map(f=>'<p class="small mt">'+fmtDate(f.data)+" · "+(f.presente?"Presente ✓":"Falta")+'</p>').join(""):'<p class="dim small mt">Nenhuma frequência marcada pela equipe. O checklist do Treino do Dia também conta como frequência.</p>')
+    +'</div><div class="card"><h3>Treinos concluídos</h3>'
+    +(treinos.length?treinos.slice(0,14).map(c=>'<p class="small mt">'+fmtDate(c.data)+" · "+esc(c.treinoNome)+" · "+c.feitos+"/"+c.total+" exercícios</p>").join(""):'<p class="dim small mt">Nenhum treino concluído pelo aluno ainda.</p>')
     +'</div></div>'; }
   return '<button type="button" class="btn ghost small" data-go="alunos">← Alunos</button>'
   +'<div class="card mt"><div class="row">'+avatarHtml(st.nome,null,true)+'<div class="grow"><h1 style="font-size:22px">'+esc(st.nome)+'</h1><p class="small dim">'+esc(st.objetivo||"")+" · "+esc(st.responsavelNome||"Sem responsável")+'</p><div class="wrapflex" style="margin-top:6px">'
@@ -617,16 +613,18 @@ function bindTreinoDia(st){ const form=$("#form-treino-dia"); const tw=todayWork
   const ff=$("#form-feedback"); if(ff)ff.onsubmit=async e=>{ e.preventDefault(); const fd=new FormData(ff);
     try{ await saveFeedback(st,{nota:Number(fd.get("nota")),energia:String(fd.get("energia")),dor:String(fd.get("dor")||""),mensagem:String(fd.get("mensagem")||"")}); notice("Feedback enviado ao personal."); ff.reset(); }
     catch(err){ notice(friendlyError(err)); } }; }
-function vencimentosHtml(){ const list=S.alunos.filter(a=>a.ativo!==false).map(a=>({a,v:vencStatus(a)})).filter(x=>x.v).sort((x,y)=>x.v.days-y.v.days);
-  const abertos=S.vencimentos.filter(v=>!v.pagoEm); const totalAberto=abertos.reduce((s,v)=>s+(v.valorCentavos||0),0);
-  return '<h1 style="font-size:24px">Vencimentos</h1><div class="grid g3 mt"><div class="card stat"><div class="n">'+list.filter(x=>x.v.days<0).length+'</div><div class="small dim">Vencidos</div></div>'
-  +'<div class="card stat"><div class="n">'+list.filter(x=>x.v.days>=0&&x.v.days<=7).length+'</div><div class="small dim">Vencem em 7 dias</div></div>'
-  +'<div class="card stat"><div class="n" style="font-size:20px">'+fmtMoney(totalAberto)+'</div><div class="small dim">Em aberto (lançamentos)</div></div></div>'
-  +'<div class="grid mt">'+(list.length?list.map(x=>'<div class="card"><div class="spread"><div><b>'+esc(x.a.nome)+'</b><div class="tiny dim">'+fmtDate(x.v.date)+" · "+fmtMoney(x.v.valor)+'</div></div>'
-    +(x.v.days<0?badge("Vencido há "+Math.abs(x.v.days)+"d","danger"):x.v.days===0?badge("Vence hoje","warn"):badge("Em "+x.v.days+"d",x.v.days<=7?"warn":"dim"))+'</div>'
-    +'<div class="wrapflex mt"><button type="button" class="btn ghost small" data-open-student="'+x.a.id+'">Abrir ficha</button>'
-    +(canEdit(x.a)&&x.a.telefone?'<a class="btn ghost small" target="_blank" rel="noopener" href="'+whatsappLink(x.a.telefone,"Olá, "+x.a.nome.split(" ")[0]+"! Passando para lembrar do vencimento da sua mensalidade na Academia Performance: "+fmtMoney(x.v.valor)+" em "+fmtDate(x.v.date)+". Qualquer dúvida, chama aqui.")+'">Cobrar no WhatsApp</a>':"")+'</div></div>').join("")
-    :'<div class="card"><p class="dim">Nenhum vencimento cadastrado. Defina mensalidade e vencimento na ficha do aluno.</p></div>')+'</div>'; }
+function frequenciaHtml(){ const mes=todayStr().slice(0,7);
+  const presMes=S.frequencia.filter(f=>f.data.slice(0,7)===mes);
+  const treMes=S.checklist.filter(c=>c.data.slice(0,7)===mes);
+  const porAluno={}; presMes.forEach(f=>{porAluno[f.alunoId]=porAluno[f.alunoId]||{p:0,t:0};porAluno[f.alunoId].p++;});
+  treMes.forEach(c=>{porAluno[c.alunoId]=porAluno[c.alunoId]||{p:0,t:0};porAluno[c.alunoId].t++;});
+  const list=Object.keys(porAluno).map(id=>({st:studentById(Number(id)),p:porAluno[id].p,t:porAluno[id].t})).filter(x=>x.st).sort((a,b)=>(b.p+b.t)-(a.p+a.t));
+  const recentes=S.frequencia.slice().sort((a,b)=>a.data<b.data?1:-1).slice(0,10);
+  return '<h1 style="font-size:24px">Frequência</h1><div class="grid g3 mt"><div class="card stat"><div class="n">'+presMes.length+'</div><div class="small dim">Presenças no mês</div></div>'
+  +'<div class="card stat"><div class="n">'+treMes.length+'</div><div class="small dim">Treinos concluídos no mês</div></div>'
+  +'<div class="card stat"><div class="n">'+list.length+'</div><div class="small dim">Alunos ativos no mês</div></div></div>'
+  +'<div class="card mt"><h3>Por aluno — este mês</h3>'+(list.length?list.map(x=>'<div class="spread mt"><span class="trunc">'+esc(x.st.nome)+'</span><span class="wrapflex">'+badge(x.p+" presenças","dim")+badge(x.t+" treinos")+'</span></div>').join(""):'<p class="dim small mt">Nenhuma presença ou treino registrado neste mês ainda.</p>')+'</div>'
+  +'<div class="card mt"><h3>Presenças recentes</h3>'+(recentes.length?recentes.map(f=>{const st=studentById(f.alunoId);return '<p class="small mt">'+fmtDate(f.data)+" · "+esc(st?st.nome:"Aluno")+" · "+(f.presente?"Presente ✓":"Falta")+'</p>';}).join(""):'<p class="dim small mt">Nenhuma presença marcada ainda. Marque na ficha do aluno, aba Frequência.</p>')+'</div>'; }
 function exerciciosHtml(){ const q=S.catalogQ.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
   const res=CATALOG.filter(c=>!q||(c.name+" "+c.group+" "+c.aliases).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").includes(q));
   const groups={}; res.forEach(c=>{(groups[c.group]=groups[c.group]||[]).push(c);});
@@ -663,7 +661,7 @@ function configHtml(){ return '<h1 style="font-size:24px">Configurações</h1><p
   +'<div class="card"><h3>Minha conta</h3><p class="small dim mt">'+esc(me().nome)+" · "+esc(me().email)+'</p>'
   +'<form id="form-senha" class="grid mt">'+inp("senhaAtual","Senha atual",'type="password" required autocomplete="current-password"')+inp("senhaNova","Nova senha (mín. 6)",'type="password" required minlength="6" autocomplete="new-password"')
   +'<p class="err form-err"></p><button class="btn block" type="submit">Trocar minha senha</button></form></div></div>'
-  +'<div class="card mt"><h3>Banco de dados</h3><p class="small dim mt">Projeto Firestore <b>sistema-de-avaliacao-a5886</b> (o mesmo do sistema antigo). Regras versão <b>'+RULES_VERSION+'</b>. Coleções antigas preservadas; novas: cadastrosPendentes, padroesTreino, feedbacksTreino, vencimentos, frequencia, anamneses.</p>'
+  +'<div class="card mt"><h3>Banco de dados</h3><p class="small dim mt">Projeto Firestore <b>sistema-de-avaliacao-a5886</b> (o mesmo do sistema antigo). Regras versão <b>'+RULES_VERSION+'</b>. Coleções antigas preservadas; novas: cadastrosPendentes, padroesTreino, feedbacksTreino, frequencia, anamneses.</p>'
   +'<div class="wrapflex mt"><button type="button" class="btn" id="btn-copiar-regras">Copiar regras</button></div>'
   +'<details class="mt"><summary>Ver texto das regras ('+RULES_VERSION+')</summary><pre class="rules">'+esc(FIRESTORE_RULES)+'</pre></details>'
   +'<p class="tiny dim mt">Para publicar: Firebase Console → Firestore Database → Regras → colar → Publicar. Publique as regras novas junto ou antes desta página.</p></div>'; }
@@ -692,11 +690,11 @@ function studentAreaHtml(st){ const tabs=[["inicio","Início","⌂"],["avaliacao
     :'<div class="card"><p class="dim">Nenhum treino montado ainda.</p></div>')+'</div>'
     +'<div class="card mt"><h3>Histórico</h3>'+(S.checklist.filter(c=>c.alunoId===st.id).length?S.checklist.filter(c=>c.alunoId===st.id).sort((a,b)=>b.concluidoEm-a.concluidoEm).slice(0,10).map(c=>'<p class="small mt">'+fmtDate(c.data)+" · "+esc(c.treinoNome)+" · "+c.feitos+"/"+c.total+" exercícios</p>").join(""):'<p class="dim small mt">Nenhum treino concluído ainda.</p>')+'</div>'; }
   else if(S.alunoTab==="checklist"){ body='<h1 style="font-size:24px">Treino do Dia</h1><div class="mt">'+treinoDiaHtml(st,true)+'</div>'; }
-  else { const v=vencStatus(st); body='<h1 style="font-size:24px">Perfil</h1><div class="card mt"><div class="row">'+avatarHtml(st.nome,null,true)+'<div><b>'+esc(st.nome)+'</b><p class="small dim">'+esc(st.objetivo||"")+" · Personal: "+esc(st.responsavelNome||"—")+'</p></div></div><table class="mt">'
-    +[["Nascimento",fmtDate(st.nascimento)],["Mensalidade",st.mensalidadeCentavos?fmtMoney(st.mensalidadeCentavos):"—"],["Próximo vencimento",v?fmtDate(v.date):"—"],["Academia",GYM.endereco+" · "+GYM.horario]].map(r=>'<tr><td class="dim">'+r[0]+'</td><td class="bold">'+esc(r[1])+'</td></tr>').join("")
+  else { body='<h1 style="font-size:24px">Perfil</h1><div class="card mt"><div class="row">'+avatarHtml(st.nome,null,true)+'<div><b>'+esc(st.nome)+'</b><p class="small dim">'+esc(st.objetivo||"")+" · Personal: "+esc(st.responsavelNome||"—")+'</p></div></div><table class="mt">'
+    +[["Nascimento",fmtDate(st.nascimento)],["Academia",GYM.endereco+" · "+GYM.horario]].map(r=>'<tr><td class="dim">'+r[0]+'</td><td class="bold">'+esc(r[1])+'</td></tr>').join("")
     +'</table><a class="btn ghost block mt" target="_blank" rel="noopener" href="'+GYM.instagramUrl+'">Instagram '+esc(GYM.instagram)+'</a></div>'; }
   return headerHtml("Área do aluno")+tabsHtml(tabs,S.alunoTab,"aluno-tab")+'<main class="wrap">'+body+'</main>'; }
-function teamHtml(){ const tabs=[["painel","Painel","⌂"],["alunos","Alunos","◉"],["treino","Treino do Dia","✓"],["vencimentos","Vencimentos","◷"],["exercicios","Exercícios","▦"]];
+function teamHtml(){ const tabs=[["painel","Painel","⌂"],["alunos","Alunos","◉"],["treino","Treino do Dia","✓"],["frequencia","Frequência","◷"],["exercicios","Exercícios","▦"]];
   if(isAdmin()){ tabs.push(["personais","Personais","★"]); tabs.push(["config","Configurações","⚙"]); }
   let body="";
   if(S.studentId&&studentById(S.studentId))body=detailHtml(studentById(S.studentId));
@@ -706,7 +704,7 @@ function teamHtml(){ const tabs=[["painel","Painel","⌂"],["alunos","Alunos","�
     body='<h1 style="font-size:24px">Treino do Dia</h1><p class="dim small">Acompanhe o treino de hoje e o checklist do aluno.</p>'
     +field("Aluno",'<select class="input mt" id="sel-treino-aluno" aria-label="Aluno do treino do dia">'+ativos.map(a=>'<option value="'+a.id+'"'+(st&&a.id===st.id?" selected":"")+'>'+esc(a.nome)+'</option>').join("")+'</select>')
     +'<div class="mt">'+(st?treinoDiaHtml(st,false):'<div class="card"><p class="dim">Nenhum aluno ativo.</p></div>')+'</div>'; }
-  else if(S.tab==="vencimentos")body=vencimentosHtml();
+  else if(S.tab==="frequencia")body=frequenciaHtml();
   else if(S.tab==="exercicios")body=exerciciosHtml();
   else if(S.tab==="personais"&&isAdmin())body=personaisHtml();
   else if(S.tab==="config"&&isAdmin())body=configHtml();
@@ -750,11 +748,6 @@ function bindTeam(){ document.querySelectorAll("[data-tab]").forEach(b=>b.onclic
     const bat=$("#btn-ativar"); if(bat)bat.onclick=async()=>{ try{ await setStudentActive(st,st.ativo===false); notice(st.ativo===false?"Aluno reativado.":"Aluno desativado (área do aluno cortada)."); }catch(e){ notice(friendlyError(e)); } };
     const btr=$("#btn-transferir"); if(btr)btr.onclick=()=>{ const opts=S.usuarios.filter(u=>u.ativo); openModal("Transferir aluno",'<form class="grid">'+field("Novo responsável",'<select class="input" name="dest" aria-label="Novo responsável"><option value="">Sem responsável</option>'+opts.map(u=>'<option value="'+u.uid+'"'+(st.responsavelUid===u.uid?" selected":"")+'>'+esc(u.nome)+" ("+(u.papel==="administrador"?"administrador":"personal")+')</option>').join("")+'</select>')+'<p class="err form-err"></p><button class="btn block" type="submit">Transferir</button></form>',
       async fd=>{ const dest=S.usuarios.find(u=>u.uid===String(fd.get("dest")))||null; await transferStudent(st,dest); closeModal(); notice("Aluno transferido."); }); };
-    const bnv=$("#btn-novo-venc"); if(bnv)bnv.onclick=()=>openModal("Lançar vencimento",'<form class="grid">'+inp("valor","Valor (R$)",'inputmode="decimal" required value="'+esc(st.mensalidadeCentavos?(st.mensalidadeCentavos/100).toFixed(2).replace(".",","):"")+'"')
-      +inp("vencimento","Vencimento",'type="date" required value="'+esc(st.proximoVencimento||todayStr())+'"')+inp("observacao","Observação",'maxlength="200"')
-      +'<p class="err form-err"></p><button class="btn block" type="submit">Lançar</button></form>',
-      async fd=>{ const id=newId(); await db.collection("vencimentos").doc(String(id)).set({id,alunoId:st.id,responsavelUid:st.responsavelUid||null,responsavelId:st.responsavelId||null,acessoUid:st.acessoUid||null,alunoAtivo:st.ativo!==false,valorCentavos:parseMoney(fd.get("valor")),vencimento:String(fd.get("vencimento")),pagoEm:null,observacao:String(fd.get("observacao")||""),criadoEm:nowMs(),atualizadoEm:nowMs()}); closeModal(); notice("Vencimento lançado."); });
-    document.querySelectorAll("[data-pay]").forEach(b=>b.onclick=async()=>{ try{ await db.collection("vencimentos").doc(b.dataset.pay).update({pagoEm:todayStr(),atualizadoEm:nowMs()}); notice("Marcado como pago."); }catch(e){ notice(friendlyError(e)); } });
     const bp=$("#btn-presenca"); if(bp)bp.onclick=async()=>{ const id=newId(); try{ await db.collection("frequencia").doc(String(id)).set({id,alunoId:st.id,responsavelUid:st.responsavelUid||null,responsavelId:st.responsavelId||null,acessoUid:st.acessoUid||null,alunoAtivo:st.ativo!==false,data:todayStr(),presente:true,criadoEm:nowMs(),atualizadoEm:nowMs()}); notice("Presença marcada hoje."); }catch(e){ notice(friendlyError(e)); } }; }
   const sel=$("#sel-treino-aluno"); if(sel)sel.onchange=()=>{ S.treinoAlunoId=Number(sel.value); render(); };
   document.querySelectorAll("[data-timer]").forEach(b=>b.onclick=()=>startTimer(Number(b.dataset.timer)||0));
