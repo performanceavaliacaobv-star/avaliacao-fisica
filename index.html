@@ -38,15 +38,19 @@ label.f{display:block}label.f>span{display:block;font-size:14px;font-weight:600;
 header.top{position:sticky;top:0;z-index:30;background:#111110;color:#f2eee3;border-bottom:1px solid #2b2921}
 header.top .dim{color:#a79d87}
 header.top .btn.ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:#f2eee3}
+header.top .gear{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:999px;flex-shrink:0}
+header.top .gear svg{width:20px;height:20px}
+header.top .gear.on{color:#e8c33c;border-color:rgba(232,195,60,.55)}
 header.top .in{max-width:1060px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
 .logo{height:44px;width:auto;max-width:150px;object-fit:contain}
 nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:6px;max-width:1060px;margin:12px auto 0;scrollbar-width:none;background:#141310;border:1px solid #2b2921;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-nav.tabs button{flex:1;border:1px solid transparent;background:transparent;border-radius:999px;padding:9px 14px;font-weight:700;white-space:nowrap;color:#cfc7ae}
-nav.tabs button.on{background:linear-gradient(180deg,#f0d06a,#c9a227);color:#1a1405;border-color:#e3b93c;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 4px 14px rgba(201,162,39,.45)}
+nav.tabs button{flex:1;border:1px solid transparent;background:transparent;border-radius:999px;padding:7px 10px;font-weight:700;white-space:nowrap;color:#cfc7ae;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px}
+nav.tabs .ic,nav.bottom .ic{display:flex;line-height:0}
+nav.tabs .ic svg,nav.bottom .ic svg{width:22px;height:22px}
+nav.tabs button.on{background:rgba(201,162,39,.14);color:#e8c33c;border-color:rgba(232,195,60,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
 nav.bottom{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;display:none;background:rgba(20,19,16,.72);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.22);border-radius:30px;padding:6px;box-shadow:0 14px 36px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25)}
 nav.bottom button{flex:1;background:none;border:none;font-size:11px;font-weight:700;color:#cfc7ae;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border-radius:24px}
-nav.bottom button.on{color:#1a1405;background:linear-gradient(180deg,#f0d06a,#c9a227);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 4px 14px rgba(201,162,39,.5)}
-nav.bottom .ic{font-size:19px;line-height:1}
+nav.bottom button.on{color:#e8c33c;background:rgba(201,162,39,.14);box-shadow:inset 0 0 0 1px rgba(232,195,60,.55),inset 0 1px 0 rgba(255,255,255,.18)}
 @media(max-width:760px){nav.bottom{display:flex}nav.tabs{display:none}.wrap{padding-bottom:120px}}
 .modal-bg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
 @media(min-width:640px){.modal-bg{align-items:center}}
@@ -312,11 +316,23 @@ function openModal(title,bodyHtml,onSubmit){ const m=$("#modal");
 function closeModal(){ $("#modal").innerHTML=""; }
 function confirmModal(title,text,confirmLabel,fn){ openModal(title,'<p>'+esc(text)+'</p><div class="grid g2 mt"><button type="button" class="btn ghost" data-close2>Cancelar</button><button type="button" class="btn danger" id="cf-ok">'+esc(confirmLabel)+'</button></div>');
   $("#modal [data-close2]").onclick=closeModal; $("#cf-ok").onclick=async()=>{ try{ await fn(); closeModal(); }catch(e){ notice(friendlyError(e)); } }; }
+const ICONS={
+casa:'<path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 9.5V20h11V9.5"/><path d="M10 20v-5h4v5"/>',
+pessoas:'<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><path d="M15.5 5.6a3.2 3.2 0 0 1 0 5.8"/><path d="M17.8 15.3c1.5.7 2.4 2.1 2.7 4.2"/>',
+pessoaMais:'<circle cx="10" cy="8.5" r="3.4"/><path d="M4.5 20c.6-3.4 2.8-5 5.5-5 1.6 0 3 .6 4 1.7"/><path d="M18.5 14.5v6M15.5 17.5h6"/>',
+pessoa:'<circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4"/>',
+halter:'<path d="M7 8v8M4 10v4M17 8v8M20 10v4M7 12h10"/>',
+calendario:'<rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><path d="m9.2 15.2 2 2 3.8-4"/>',
+prancheta:'<rect x="6" y="4.5" width="12" height="16.5" rx="2"/><path d="M9.5 4.5a2.5 2.5 0 0 1 5 0"/><path d="M9.5 11h5M9.5 14.5h5M9.5 18h3"/>',
+engrenagem:'<circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.6M12 17.9v2.6M3.5 12h2.6M17.9 12h2.6M6 6l1.8 1.8M16.2 16.2 18 18M18 6l-1.8 1.8M7.8 16.2 6 18"/>'};
+function icon(n){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||"")+'</svg>'; }
 function headerHtml(subtitle){ return '<header class="top"><div class="in"><img class="logo" alt="Academia Performance" src="'+logoSrc()+'"><div class="grow"><div class="bold trunc">'+esc(GYM.nome)+'</div><div class="tiny dim trunc">'+esc(subtitle||GYM.horario)+'</div></div>'
+  +(S.role==="equipe"&&isAdmin()?'<button type="button" class="btn ghost gear no-print'+(S.tab==="config"?" on":"")+'" data-tab="config" aria-label="Configurações" title="Configurações">'+icon("engrenagem")+'</button>':"")
   +'<button type="button" class="btn ghost small no-print" data-act="theme" aria-label="Alternar tema claro e escuro">◐ Tema</button>'
   +(S.user?'<button type="button" class="btn ghost small no-print" data-act="logout">Sair</button>':"")+'</div></header>'; }
-function tabsHtml(tabs,current,attr){ return '<nav class="tabs" aria-label="Menu principal">'+tabs.map(t=>'<button type="button" data-'+attr+'="'+t[0]+'" class="'+(current===t[0]?"on":"")+'">'+esc(t[1])+'</button>').join("")+'</nav>'
-  +'<nav class="bottom" aria-label="Menu inferior">'+tabs.slice(0,5).map(t=>'<button type="button" data-'+attr+'="'+t[0]+'" class="'+(current===t[0]?"on":"")+'"><span class="ic">'+t[2]+'</span>'+esc(t[1])+'</button>').join("")+'</nav>'; }
+function tabsHtml(tabs,current,attr){ const btn=t=>'<button type="button" data-'+attr+'="'+t[0]+'" class="'+(current===t[0]?"on":"")+'"><span class="ic">'+icon(t[2])+'</span>'+esc(t[1])+'</button>';
+  return '<nav class="tabs" aria-label="Menu principal">'+tabs.map(btn).join("")+'</nav>'
+  +'<nav class="bottom" aria-label="Menu inferior">'+tabs.map(btn).join("")+'</nav>'; }
 function lineChart(points,unit){ if(points.length<2)return '<p class="dim small">Registre pelo menos duas avaliações para ver o gráfico.</p>';
   const vals=points.map(p=>p.value),min=Math.min.apply(null,vals),max=Math.max.apply(null,vals),pad=(max-min)*0.15||1;
   const W=320,H=120,xy=points.map((p,i)=>[20+i*(W-40)/(points.length-1),H-18-((p.value-(min-pad))/((max+pad)-(min-pad)))*(H-36)]);
@@ -666,7 +682,7 @@ function configHtml(){ return '<h1 style="font-size:24px">Configurações</h1><p
   +'<details class="mt"><summary>Ver texto das regras ('+RULES_VERSION+')</summary><pre class="rules">'+esc(FIRESTORE_RULES)+'</pre></details>'
   +'<p class="tiny dim mt">Para publicar: Firebase Console → Firestore Database → Regras → colar → Publicar. Publique as regras novas junto ou antes desta página.</p></div>'; }
 
-function studentAreaHtml(st){ const tabs=[["inicio","Início","⌂"],["avaliacao","Avaliação","◎"],["treinos","Treinos","▦"],["checklist","Treino do Dia","✓"],["perfil","Perfil","◉"]];
+function studentAreaHtml(st){ const tabs=[["inicio","Início","casa"],["avaliacao","Avaliação","prancheta"],["treinos","Treinos","halter"],["checklist","Treino do Dia","calendario"],["perfil","Perfil","pessoa"]];
   const avs=assessmentsOf(st.id); const last=avs[avs.length-1]; const comp=last?assessmentComputed(st,last):null; let body="";
   if(S.alunoTab==="inicio"){ const tw=todayWorkout(st); const feitos=S.checklist.filter(c=>c.alunoId===st.id).length;
     body='<div class="hero"><img alt="Logo Academia Performance" src="'+logoSrc()+'"><h1 style="font-size:24px">Olá, '+esc(st.nome.split(" ")[0])+'!</h1><p class="dim small">'+esc(GYM.horario)+"<br>"+esc(GYM.endereco)+'</p></div>'
@@ -694,8 +710,9 @@ function studentAreaHtml(st){ const tabs=[["inicio","Início","⌂"],["avaliacao
     +[["Nascimento",fmtDate(st.nascimento)],["Academia",GYM.endereco+" · "+GYM.horario]].map(r=>'<tr><td class="dim">'+r[0]+'</td><td class="bold">'+esc(r[1])+'</td></tr>').join("")
     +'</table><a class="btn ghost block mt" target="_blank" rel="noopener" href="'+GYM.instagramUrl+'">Instagram '+esc(GYM.instagram)+'</a></div>'; }
   return headerHtml("Área do aluno")+tabsHtml(tabs,S.alunoTab,"aluno-tab")+'<main class="wrap">'+body+'</main>'; }
-function teamHtml(){ const tabs=[["painel","Painel","⌂"],["alunos","Alunos","◉"],["treino","Treino do Dia","✓"],["frequencia","Frequência","◷"],["exercicios","Exercícios","▦"]];
-  if(isAdmin()){ tabs.push(["personais","Personais","★"]); tabs.push(["config","Configurações","⚙"]); }
+function teamHtml(){ const tabs=[["painel","Painel","casa"],["alunos","Alunos","pessoas"]];
+  if(isAdmin())tabs.push(["personais","Personais","pessoaMais"]);
+  tabs.push(["treino","Treino","halter"],["frequencia","Frequência","calendario"],["exercicios","Exercícios","prancheta"]);
   let body="";
   if(S.studentId&&studentById(S.studentId))body=detailHtml(studentById(S.studentId));
   else if(S.tab==="painel")body=painelHtml();
