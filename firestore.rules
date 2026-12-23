@@ -1,11 +1,17 @@
 rules_version = '2';
 
 // Avaliação Física — Academia Performance
-// Regras versão 2026-12-22.2
+// Regras versão 2026-12-22.4
 // Sem login: só a leitura do documento de instalação (para a tela de
-// entrada saber se o sistema já foi instalado). Só perfil ativo em
-// usuarios/{uid} acessa os dados.
-// Administrador: tudo. Personal: lê tudo, mas só escreve nos alunos dele.
+// entrada saber se o sistema já foi instalado).
+// Equipe (administrador/personal com perfil ativo em usuarios/{uid}):
+// administrador tudo; personal lê tudo, mas só escreve nos alunos dele.
+// Aluno (área do aluno, login CPF + data de nascimento): conta própria
+// vinculada pelo campo acessoUid do cadastro dele. Só lê os próprios
+// dados e só escreve no próprio checklist de treino. Aluno desativado
+// não acessa nada. CPF único pelo índice cpfs/{cpf} e privado em
+// cpfAlunos/{alunoId} (só administrador e personal responsável leem;
+// nunca no documento do aluno, que a equipe inteira lê).
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -36,6 +42,9 @@ service cloud.firestore {
     function studentPath(alunoId) {
       return /databases/$(database)/documents/alunos/$(string(alunoId));
     }
+    function cpfPrivadoPath(alunoId) {
+      return /databases/$(database)/documents/cpfAlunos/$(string(alunoId));
+    }
     function studentExists(alunoId) {
       return alunoId is number && exists(studentPath(alunoId));
     }
@@ -49,6 +58,27 @@ service cloud.firestore {
         && studentData(alunoId).responsavelUid == request.auth.uid
         && studentData(alunoId).ativo == true;
     }
+    // Personal responsável pelo aluno (ativo ou não): só para ajustar os
+    // campos de vínculo de acesso (acessoUid/alunoAtivo) nos documentos
+    // do aluno dele, mesmo com o aluno desativado.
+    function personalOwnsStudent(alunoId) {
+      return isPersonal()
+        && studentExists(alunoId)
+        && studentData(alunoId).responsavelUid == request.auth.uid;
+    }
+    // Documento do próprio aluno logado na área do aluno: o vínculo é o
+    // acessoUid copiado no documento + alunoAtivo. A consulta do aluno
+    // filtra exatamente por esses dois campos.
+    function ownStudentDoc(d) {
+      return signedIn()
+        && d.get('acessoUid', null) == request.auth.uid
+        && d.get('alunoAtivo', false) == true;
+    }
+    // Só os campos de vínculo de acesso mudaram (backfill da equipe).
+    function onlyAccessLinkChanged() {
+      return request.resource.data.diff(resource.data).affectedKeys()
+        .hasOnly(['acessoUid', 'alunoAtivo', 'atualizadoEm']);
+    }
     function validUser(d) {
       return d.keys().hasOnly(['id', 'uid', 'nome', 'email', 'papel', 'telefone', 'cref', 'especialidade', 'fotoImagemId', 'ativo', 'criadoEm', 'atualizadoEm'])
         && d.id is number
@@ -59,14 +89,18 @@ service cloud.firestore {
         && d.ativo is bool;
     }
     function validStudent(d) {
-      return d.keys().hasOnly(['id', 'nome', 'sexo', 'nascimento', 'telefone', 'email', 'objetivo', 'nivel', 'observacoes', 'responsavelUid', 'responsavelId', 'ativo', 'criadoEm', 'atualizadoEm'])
+      return d.keys().hasOnly(['id', 'nome', 'sexo', 'nascimento', 'telefone', 'email', 'objetivo', 'nivel', 'observacoes', 'responsavelUid', 'responsavelId', 'responsavelNome', 'ativo', 'cpf', 'acessoUid', 'acessoVersao', 'criadoEm', 'atualizadoEm'])
         && d.id is number
         && d.nome is string && d.nome.size() > 0 && d.nome.size() <= 120
         && d.sexo in ['M', 'F']
         && d.ativo is bool
         && (d.responsavelUid == null || d.responsavelUid is string)
         && (d.responsavelId == null || d.responsavelId is number)
-        && ((d.responsavelUid == null) == (d.responsavelId == null));
+        && ((d.responsavelUid == null) == (d.responsavelId == null))
+        && (!('responsavelNome' in d) || d.responsavelNome == null || d.responsavelNome is string)
+        && (!('cpf' in d) || d.cpf == null)
+        && (!('acessoUid' in d) || d.acessoUid == null || d.acessoUid is string)
+        && (!('acessoVersao' in d) || d.acessoVersao is number);
     }
     // Responsável informado precisa existir, estar ativo e bater o id.
     function responsiblePairValid(d) {
@@ -76,38 +110,74 @@ service cloud.firestore {
           && get(/databases/$(database)/documents/usuarios/$(d.responsavelUid)).data.id == d.responsavelId);
     }
     function validAssessment(d) {
-      return d.keys().hasOnly(['id', 'alunoId', 'data', 'proximaData', 'dadosJson', 'avaliadorUid', 'avaliadorId', 'avaliadorNome', 'criadoEm', 'atualizadoEm'])
+      return d.keys().hasOnly(['id', 'alunoId', 'data', 'proximaData', 'dadosJson', 'avaliadorUid', 'avaliadorId', 'avaliadorNome', 'acessoUid', 'alunoAtivo', 'criadoEm', 'atualizadoEm'])
         && d.id is number
         && d.alunoId is number
         && d.data is string && d.data.size() == 10
         && d.dadosJson is string && d.dadosJson.size() <= 60000
         && (d.avaliadorUid == null || d.avaliadorUid is string)
-        && (d.avaliadorId == null || d.avaliadorId is number);
+        && (d.avaliadorId == null || d.avaliadorId is number)
+        && (!('acessoUid' in d) || d.acessoUid == null || d.acessoUid is string)
+        && (!('alunoAtivo' in d) || d.alunoAtivo is bool);
     }
     function validPlan(d) {
-      return d.keys().hasOnly(['id', 'alunoId', 'inicio', 'fim', 'dadosJson', 'criadoEm', 'atualizadoEm'])
+      return d.keys().hasOnly(['id', 'alunoId', 'inicio', 'fim', 'dadosJson', 'acessoUid', 'alunoAtivo', 'criadoEm', 'atualizadoEm'])
         && d.id is number
         && d.alunoId is number
-        && d.dadosJson is string && d.dadosJson.size() <= 120000;
+        && d.dadosJson is string && d.dadosJson.size() <= 120000
+        && (!('acessoUid' in d) || d.acessoUid == null || d.acessoUid is string)
+        && (!('alunoAtivo' in d) || d.alunoAtivo is bool);
     }
     function validPhoto(d) {
-      return d.keys().hasOnly(['id', 'avaliacaoId', 'alunoId', 'slot', 'imagemId', 'criadoEm', 'atualizadoEm'])
+      return d.keys().hasOnly(['id', 'avaliacaoId', 'alunoId', 'slot', 'imagemId', 'acessoUid', 'alunoAtivo', 'criadoEm', 'atualizadoEm'])
         && d.id is number
         && d.avaliacaoId is number
         && d.alunoId is number
         && d.slot in ['frente', 'costas', 'lateralDireita', 'lateralEsquerda', 'frenteContraido', 'costasContraido']
-        && d.imagemId is string;
+        && d.imagemId is string
+        && (!('acessoUid' in d) || d.acessoUid == null || d.acessoUid is string)
+        && (!('alunoAtivo' in d) || d.alunoAtivo is bool);
     }
     function validImage(d) {
-      return d.keys().hasOnly(['id', 'tipo', 'donoUid', 'alunoId', 'avaliacaoId', 'slot', 'mime', 'base64', 'criadoEm', 'atualizadoEm'])
+      return d.keys().hasOnly(['id', 'tipo', 'donoUid', 'alunoId', 'avaliacaoId', 'slot', 'mime', 'base64', 'acessoUid', 'alunoAtivo', 'criadoEm', 'atualizadoEm'])
         && d.id is string
         && d.tipo in ['logo', 'avatar', 'evolucao']
         && d.mime in ['image/jpeg', 'image/png', 'image/webp']
-        && d.base64 is string && d.base64.size() > 100 && d.base64.size() <= 750000;
+        && d.base64 is string && d.base64.size() > 100 && d.base64.size() <= 750000
+        && (!('acessoUid' in d) || d.acessoUid == null || d.acessoUid is string)
+        && (!('alunoAtivo' in d) || d.alunoAtivo is bool);
+    }
+    function validChecklist(d) {
+      return d.keys().hasOnly(['id', 'alunoId', 'acessoUid', 'alunoAtivo', 'responsavelUid', 'responsavelId', 'planoId', 'treinoIndice', 'treinoNome', 'data', 'concluidoEm', 'exerciciosJson', 'feitos', 'total', 'observacao', 'criadoEm', 'atualizadoEm'])
+        && d.id is number
+        && d.alunoId is number
+        && d.acessoUid is string
+        && d.alunoAtivo is bool
+        && (d.responsavelUid == null || d.responsavelUid is string)
+        && (d.responsavelId == null || d.responsavelId is number)
+        && d.planoId is number
+        && d.treinoIndice is number && d.treinoIndice >= 0 && d.treinoIndice < 20
+        && d.treinoNome is string && d.treinoNome.size() <= 120
+        && d.data is string && d.data.size() == 10
+        && d.concluidoEm is number
+        && d.exerciciosJson is string && d.exerciciosJson.size() <= 20000
+        && d.feitos is number && d.total is number
+        && d.total >= 1 && d.total <= 60
+        && d.feitos >= 0 && d.feitos <= d.total
+        && d.observacao is string && d.observacao.size() <= 500
+        && d.criadoEm is number && d.atualizadoEm is number;
+    }
+    // O aluno logado é o dono deste cadastro e está ativo.
+    function studentSelf(alunoId) {
+      return signedIn()
+        && studentExists(alunoId)
+        && studentData(alunoId).get('acessoUid', null) == request.auth.uid
+        && studentData(alunoId).ativo == true;
     }
 
-    // Usuários: perfil de cada conta. Personal não escreve aqui, nem no
-    // próprio perfil/foto — quem gerencia é o administrador.
+    // Usuários da equipe: perfil de cada conta. Personal não escreve
+    // aqui, nem no próprio perfil/foto — quem gerencia é o
+    // administrador. Aluno não lê nem escreve aqui.
     match /usuarios/{uid} {
       allow get: if signedIn() && (uid == request.auth.uid || activeProfile());
       allow list: if activeProfile();
@@ -154,14 +224,75 @@ service cloud.firestore {
     }
 
     // Demais configurações (logo, migração): leitura de quem tem perfil
-    // ativo, escrita só do administrador.
+    // ativo da equipe, escrita só do administrador. Aluno não lê aqui
+    // (a logo ele lê direto em imagens/logo).
     match /configuracoes/{docId} {
       allow get, list: if activeProfile();
       allow create, update, delete: if isAdmin() && docId != 'instalacao';
     }
 
+    // Índice de CPF único: cpfs/{cpf} -> alunoId. Leitura só do
+    // administrador (a chave do documento é o próprio CPF).
+    // Criar exige o documento privado cpfAlunos do mesmo aluno (no
+    // mesmo lote) já com esse CPF — o CPF nunca vai no documento do
+    // aluno, que a equipe inteira lê (validStudent proíbe). Se o CPF
+    // já estiver no índice de outro aluno, a criação vira
+    // "update" e é recusada — duplicado não entra nem fora da tela.
+    match /cpfs/{cpf} {
+      allow get, list: if isAdmin();
+      allow create: if activeProfile()
+        && cpf.matches('^[0-9]{11}$')
+        && request.resource.data.keys().hasOnly(['alunoId', 'criadoEm'])
+        && request.resource.data.alunoId is number
+        && existsAfter(studentPath(request.resource.data.alunoId))
+        && existsAfter(cpfPrivadoPath(request.resource.data.alunoId))
+        && getAfter(cpfPrivadoPath(request.resource.data.alunoId)).data.alunoId == request.resource.data.alunoId
+        && getAfter(cpfPrivadoPath(request.resource.data.alunoId)).data.cpf == cpf
+        && (
+          isAdmin()
+          || getAfter(studentPath(request.resource.data.alunoId)).data.responsavelUid == request.auth.uid
+        );
+      allow update: if false;
+      allow delete: if isAdmin()
+        || (
+          isPersonal()
+          && studentExists(resource.data.alunoId)
+          && studentData(resource.data.alunoId).responsavelUid == request.auth.uid
+        );
+    }
+
+    // CPF privado: cpfAlunos/{alunoId}. Só administrador e o personal
+    // responsável leem — personal de outro aluno não recebe o CPF nem
+    // pela consulta (a dele filtra por responsavelUid == uid dele).
+    match /cpfAlunos/{studentId} {
+      allow get, list: if isAdmin()
+        || (isPersonal() && resource.data.responsavelUid == request.auth.uid);
+      allow create, update: if request.resource.data.keys().hasOnly(['alunoId', 'cpf', 'responsavelUid', 'atualizadoEm'])
+        && request.resource.data.alunoId is number
+        && string(request.resource.data.alunoId) == studentId
+        && request.resource.data.cpf is string
+        && request.resource.data.cpf.matches('^[0-9]{11}$')
+        && (request.resource.data.responsavelUid == null
+          || request.resource.data.responsavelUid is string)
+        && existsAfter(studentPath(request.resource.data.alunoId))
+        && getAfter(studentPath(request.resource.data.alunoId)).data.responsavelUid == request.resource.data.responsavelUid
+        && (
+          isAdmin()
+          || (
+            isPersonal()
+            && request.resource.data.responsavelUid == request.auth.uid
+          )
+        );
+      allow delete: if isAdmin()
+        || (isPersonal() && resource.data.responsavelUid == request.auth.uid);
+    }
+
     match /alunos/{studentId} {
-      allow get, list: if activeProfile();
+      // Equipe lê todos; aluno lê só o próprio cadastro (a consulta
+      // filtra por acessoUid == uid dele), inclusive desativado, para
+      // a tela avisar que o acesso está desativado.
+      allow get, list: if activeProfile()
+        || (signedIn() && resource.data.get('acessoUid', null) == request.auth.uid);
       allow create: if validStudent(request.resource.data)
         && string(request.resource.data.id) == studentId
         && (
@@ -190,7 +321,7 @@ service cloud.firestore {
     }
 
     match /avaliacoes/{assessmentId} {
-      allow get, list: if activeProfile();
+      allow get, list: if activeProfile() || ownStudentDoc(resource.data);
       allow create: if validAssessment(request.resource.data)
         && string(request.resource.data.id) == assessmentId
         && studentExists(request.resource.data.alunoId)
@@ -212,12 +343,13 @@ service cloud.firestore {
             && request.resource.data.avaliadorUid == resource.data.avaliadorUid
             && request.resource.data.avaliadorId == resource.data.avaliadorId
           )
+          || (personalOwnsStudent(resource.data.alunoId) && onlyAccessLinkChanged())
         );
       allow delete: if isAdmin() || personalOwnsActiveStudent(resource.data.alunoId);
     }
 
     match /planos/{planId} {
-      allow get, list: if activeProfile();
+      allow get, list: if activeProfile() || ownStudentDoc(resource.data);
       allow create: if validPlan(request.resource.data)
         && string(request.resource.data.id) == planId
         && studentExists(request.resource.data.alunoId)
@@ -225,12 +357,16 @@ service cloud.firestore {
       allow update: if validPlan(request.resource.data)
         && request.resource.data.id == resource.data.id
         && request.resource.data.alunoId == resource.data.alunoId
-        && (isAdmin() || personalOwnsActiveStudent(resource.data.alunoId));
+        && (
+          isAdmin()
+          || personalOwnsActiveStudent(resource.data.alunoId)
+          || (personalOwnsStudent(resource.data.alunoId) && onlyAccessLinkChanged())
+        );
       allow delete: if isAdmin() || personalOwnsActiveStudent(resource.data.alunoId);
     }
 
     match /fotos/{photoId} {
-      allow get, list: if activeProfile();
+      allow get, list: if activeProfile() || ownStudentDoc(resource.data);
       allow create: if validPhoto(request.resource.data)
         && studentExists(request.resource.data.alunoId)
         && (isAdmin() || personalOwnsActiveStudent(request.resource.data.alunoId));
@@ -238,14 +374,22 @@ service cloud.firestore {
         && request.resource.data.id == resource.data.id
         && request.resource.data.alunoId == resource.data.alunoId
         && request.resource.data.avaliacaoId == resource.data.avaliacaoId
-        && (isAdmin() || personalOwnsActiveStudent(resource.data.alunoId));
+        && (
+          isAdmin()
+          || personalOwnsActiveStudent(resource.data.alunoId)
+          || (personalOwnsStudent(resource.data.alunoId) && onlyAccessLinkChanged())
+        );
       allow delete: if isAdmin() || personalOwnsActiveStudent(resource.data.alunoId);
     }
 
     // Imagens em documentos próprios (base64 comprimido): logo e avatar
-    // só o administrador; foto de evolução, o personal dono do aluno.
+    // só o administrador escreve; foto de evolução, o personal dono do
+    // aluno. Aluno lê a logo e as próprias fotos de evolução.
     match /imagens/{imageId} {
-      allow get, list: if activeProfile();
+      allow get: if activeProfile()
+        || (signedIn() && imageId == 'logo')
+        || ownStudentDoc(resource.data);
+      allow list: if activeProfile();
       allow create: if validImage(request.resource.data)
         && request.resource.data.id == imageId
         && (
@@ -265,14 +409,84 @@ service cloud.firestore {
             && request.resource.data.alunoId == resource.data.alunoId
             && personalOwnsActiveStudent(resource.data.alunoId)
           )
+          || (
+            resource.data.tipo == 'evolucao'
+            && personalOwnsStudent(resource.data.alunoId)
+            && onlyAccessLinkChanged()
+          )
         );
       allow delete: if isAdmin()
         || (resource.data.tipo == 'evolucao'
           && personalOwnsActiveStudent(resource.data.alunoId));
     }
 
-    // Histórico de transferências: leitura de perfil ativo, escrita só
-    // do administrador.
+    // Checklist de treino: o aluno conclui o treino dele e pode
+    // corrigir/excluir o registro nas primeiras 24h (mesmo dia).
+    // Administrador e personal responsável acompanham (somente
+    // leitura); a equipe só ajusta os campos de vínculo/responsável
+    // quando o acesso ou o responsável muda. Personal de outro aluno
+    // não lê nem escreve aqui.
+    match /checklistTreinos/{checklistId} {
+      allow get, list: if isAdmin()
+        || (isPersonal() && resource.data.responsavelUid == request.auth.uid)
+        || ownStudentDoc(resource.data);
+      allow create: if validChecklist(request.resource.data)
+        && string(request.resource.data.id) == checklistId
+        && request.resource.data.acessoUid == request.auth.uid
+        && request.resource.data.alunoAtivo == true
+        && studentSelf(request.resource.data.alunoId)
+        && request.resource.data.responsavelUid == studentData(request.resource.data.alunoId).responsavelUid
+        && request.resource.data.responsavelId == studentData(request.resource.data.alunoId).responsavelId
+        && exists(/databases/$(database)/documents/planos/$(string(request.resource.data.planoId)))
+        && get(/databases/$(database)/documents/planos/$(string(request.resource.data.planoId))).data.alunoId == request.resource.data.alunoId
+        && request.resource.data.criadoEm <= request.time.toMillis() + 600000
+        && request.resource.data.criadoEm >= request.time.toMillis() - 172800000;
+      allow update: if validChecklist(request.resource.data)
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.alunoId == resource.data.alunoId
+        && (
+          (
+            // Correção pelo próprio aluno, só nas primeiras 24h e sem
+            // trocar aluno, plano, data nem o momento da criação.
+            resource.data.acessoUid == request.auth.uid
+            && studentSelf(resource.data.alunoId)
+            && request.resource.data.acessoUid == resource.data.acessoUid
+            && request.resource.data.alunoAtivo == resource.data.alunoAtivo
+            && request.resource.data.responsavelUid == resource.data.responsavelUid
+            && request.resource.data.responsavelId == resource.data.responsavelId
+            && request.resource.data.planoId == resource.data.planoId
+            && request.resource.data.data == resource.data.data
+            && request.resource.data.criadoEm == resource.data.criadoEm
+            && request.time.toMillis() - resource.data.criadoEm <= 86400000
+          )
+          || (
+            // Equipe ajustando vínculo/responsável (troca de acesso,
+            // transferência, desativação): nenhum outro campo muda.
+            (
+              isAdmin()
+              || (isPersonal() && resource.data.responsavelUid == request.auth.uid)
+            )
+            && request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['acessoUid', 'alunoAtivo', 'responsavelUid', 'responsavelId', 'atualizadoEm'])
+          )
+        );
+      allow delete: if isAdmin()
+        || (
+          resource.data.acessoUid == request.auth.uid
+          && studentSelf(resource.data.alunoId)
+          && request.time.toMillis() - resource.data.criadoEm <= 86400000
+        )
+        || (
+          // Personal dono excluindo o aluno: o checklist sai junto, no
+          // mesmo lote em que o cadastro do aluno é apagado.
+          isPersonal()
+          && resource.data.responsavelUid == request.auth.uid
+          && !existsAfter(studentPath(resource.data.alunoId))
+        );
+    }
+
+    // Histórico de transferências: leitura de perfil ativo da equipe,
+    // escrita só do administrador. Aluno não lê aqui.
     match /transferencias/{transferId} {
       allow get, list: if activeProfile();
       allow create, update, delete: if isAdmin();
