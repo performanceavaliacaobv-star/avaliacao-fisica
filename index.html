@@ -15,7 +15,7 @@ button{cursor:pointer;min-height:2.5rem}
 input,select,textarea{font-size:16px}
 h1,h2,h3{font-family:"Archivo",system-ui,sans-serif;margin:0}
 a{color:var(--accent);font-weight:600}
-.wrap{max-width:1060px;margin:0 auto;padding:16px 16px 110px}
+.wrap{max-width:1060px;margin:0 auto;padding:16px 16px 128px}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
 .grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
 @media(max-width:640px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
@@ -43,15 +43,15 @@ header.top .gear svg{width:20px;height:20px}
 header.top .gear.on{color:#e8c33c;border-color:rgba(232,195,60,.55)}
 header.top .in{max-width:1060px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
 .logo{height:44px;width:auto;max-width:150px;object-fit:contain}
-nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:6px;max-width:1060px;margin:12px auto 0;scrollbar-width:none;background:#141310;border:1px solid #2b2921;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+nav.tabs{display:none;gap:6px;overflow-x:auto;padding:6px;max-width:1060px;margin:12px auto 0;scrollbar-width:none;background:#141310;border:1px solid #2b2921;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 nav.tabs button{flex:1;border:1px solid transparent;background:transparent;border-radius:999px;padding:7px 10px;font-weight:700;white-space:nowrap;color:#cfc7ae;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px}
 nav.tabs .ic,nav.bottom .ic{display:flex;line-height:0}
 nav.tabs .ic svg,nav.bottom .ic svg{width:22px;height:22px}
 nav.tabs button.on{background:rgba(201,162,39,.14);color:#e8c33c;border-color:rgba(232,195,60,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
-nav.bottom{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;display:none;background:rgba(20,19,16,.72);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.22);border-radius:30px;padding:6px;box-shadow:0 14px 36px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+nav.bottom{position:fixed;left:50%;transform:translateX(-50%);width:min(680px,calc(100% - 24px));bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;display:flex;background:rgba(20,19,16,.72);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.22);border-radius:30px;padding:6px;box-shadow:0 14px 36px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25)}
 nav.bottom button{flex:1;background:none;border:none;font-size:11px;font-weight:700;color:#cfc7ae;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border-radius:24px}
 nav.bottom button.on{color:#e8c33c;background:rgba(201,162,39,.14);box-shadow:inset 0 0 0 1px rgba(232,195,60,.55),inset 0 1px 0 rgba(255,255,255,.18)}
-@media(max-width:760px){nav.bottom{display:flex}nav.tabs{display:none}.wrap{padding-bottom:120px}}
+@media(max-width:760px){.wrap{padding-bottom:128px}}
 .modal-bg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
 @media(min-width:640px){.modal-bg{align-items:center}}
 .modal{background:var(--bg);width:100%;max-width:560px;max-height:92dvh;overflow-y:auto;border-radius:24px 24px 0 0;padding:20px;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
@@ -354,8 +354,7 @@ function headerHtml(subtitle){ return '<header class="top"><div class="in"><img 
   +'<button type="button" class="btn ghost small no-print" data-act="theme" aria-label="Alternar tema claro e escuro">◐ Tema</button>'
   +(S.user?'<button type="button" class="btn ghost small no-print" data-act="logout">Sair</button>':"")+'</div></header>'; }
 function tabsHtml(tabs,current,attr){ const btn=t=>'<button type="button" data-'+attr+'="'+t[0]+'" class="'+(current===t[0]?"on":"")+'"><span class="ic">'+icon(t[2])+'</span>'+esc(t[1])+'</button>';
-  return '<nav class="tabs" aria-label="Menu principal">'+tabs.map(btn).join("")+'</nav>'
-  +'<nav class="bottom" aria-label="Menu inferior">'+tabs.map(btn).join("")+'</nav>'; }
+  return '<nav class="bottom" aria-label="Menu principal">'+tabs.map(btn).join("")+'</nav>'; }
 function lineChart(points,unit){ if(points.length<2)return '<p class="dim small">Registre pelo menos duas avaliações para ver o gráfico.</p>';
   const vals=points.map(p=>p.value),min=Math.min.apply(null,vals),max=Math.max.apply(null,vals),pad=(max-min)*0.15||1;
   const W=320,H=120,xy=points.map((p,i)=>[20+i*(W-40)/(points.length-1),H-18-((p.value-(min-pad))/((max+pad)-(min-pad)))*(H-36)]);
