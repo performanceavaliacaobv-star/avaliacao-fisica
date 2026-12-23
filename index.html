@@ -113,6 +113,9 @@ function ageFrom(birth){ if(!birth) return null; const b=new Date(birth+"T00:00:
 function daysUntil(s){ if(!s) return null; const a=new Date(todayStr()+"T00:00:00"), b=new Date(String(s).slice(0,10)+"T00:00:00"); return Math.round((b-a)/86400000); }
 function fmtCpf(c){ c=digits(c); return c.length===11? c.slice(0,3)+"."+c.slice(3,6)+"."+c.slice(6,9)+"-"+c.slice(9) : c; }
 function validCpf(raw){ const d=digits(raw); if(d.length!==11||/^(\d)\1{10}$/.test(d)) return false; const dig=l=>{let s=0;for(let i=0;i<l;i++)s+=Number(d[i])*(l+1-i);const r=(s*10)%11;return r===10?0:r;}; return dig(9)===Number(d[9])&&dig(10)===Number(d[10]); }
+function maskCpf(v){ const d=digits(v).slice(0,11); return d.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2'); }
+function maskBirth(v){ const d=digits(v).slice(0,8); return d.length>4?d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4):d.length>2?d.slice(0,2)+'/'+d.slice(2):d; }
+function birthToIso(v){ const d=digits(v); if(d.length!==8)return null; const dd=Number(d.slice(0,2)),mm=Number(d.slice(2,4)),yy=Number(d.slice(4)); const dt=new Date(Date.UTC(yy,mm-1,dd)); if(yy<1900||dt.getUTCFullYear()!==yy||dt.getUTCMonth()!==mm-1||dt.getUTCDate()!==dd||dt.getTime()>Date.now())return null; return d.slice(4)+'-'+d.slice(2,4)+'-'+d.slice(0,2); }
 function parseJson(s,f){ try{ const v=JSON.parse(s||""); return v==null?f:v; }catch(e){ return f; } }
 function notice(msg){ const el=$("#notice"); el.innerHTML='<div class="notice" role="status">'+esc(msg)+'</div>'; clearTimeout(notice._t); notice._t=setTimeout(()=>el.innerHTML="",4200); }
 function friendlyError(e){ const c=e&&e.code?String(e.code):"";
@@ -170,9 +173,8 @@ function imcClass(imc){ if(imc==null)return"—"; if(imc<18.5)return"Abaixo do p
 
 /* ---------- estado ---------- */
 const S={user:null,profile:null,installed:null,role:null, // 'equipe' | 'aluno'
-  usuarios:[],alunos:[],avaliacoes:[],planos:[],fotos:[],checklist:[],pendentes:[],padroes:[],frequencia:[],feedbacks:[],anamneses:[],cpfMap:{},logoUrl:null,
+  usuarios:[],alunos:[],avaliacoes:[],planos:[],fotos:[],checklist:[],padroes:[],frequencia:[],feedbacks:[],anamneses:[],cpfMap:{},logoUrl:null,
   tab:"painel",studentId:null,sub:"resumo",alunoTab:"inicio",search:"",filter:"todos",catalogQ:"",treinoAlunoId:null,unsubs:[],ready:false,entryTab:"equipe",busy:false};
-if(location.hash==="#cadastro"||/[?&]cadastro=1/.test(location.search)) S.entryTab="cadastro";
 const isAdmin=()=>S.profile&&S.profile.papel==="administrador";
 const me=()=>S.profile;
 function studentById(id){ return S.alunos.find(a=>a.id===id)||null; }
@@ -194,7 +196,6 @@ function subscribeTeam(){ stopSubs(); const uid=S.profile.uid;
   listen(db.collection("padroesTreino"),s=>S.padroes=rows(s));
   const scoped=name=> isAdmin()? db.collection(name) : db.collection(name).where("responsavelUid","==",uid);
   listen(scoped("checklistTreinos"),s=>S.checklist=rows(s));
-  listen(scoped("cadastrosPendentes"),s=>S.pendentes=rows(s));
   listen(scoped("frequencia"),s=>S.frequencia=rows(s));
   listen(scoped("feedbacksTreino"),s=>S.feedbacks=rows(s));
   listen(scoped("anamneses"),s=>S.anamneses=rows(s));
@@ -345,41 +346,29 @@ function timerHtml(){ return '<div class="card"><h3>Cronômetro de descanso</h3>
 function startTimer(sec){ clearInterval(timerState.int); timerState.left=sec; const show=()=>{ const el=$("#timer-display"); if(el)el.textContent=String(Math.floor(timerState.left/60)).padStart(2,"0")+":"+String(timerState.left%60).padStart(2,"0"); }; show();
   if(sec>0)timerState.int=setInterval(()=>{ timerState.left--; show(); if(timerState.left<=0){ clearInterval(timerState.int); notice("Descanso acabou. Bora para a próxima série!"); try{navigator.vibrate&&navigator.vibrate(200);}catch(e){} } },1000); }
 
-function entryHtml(){ const tab=S.entryTab;
+function entryHtml(){ const tab=S.entryTab==="aluno"?"aluno":"equipe";
   let body="";
   if(tab==="equipe")body='<form id="form-equipe" class="grid">'+inp("email","E-mail da equipe",'type="email" required autocomplete="email" placeholder="voce@exemplo.com"')
     +inp("senha","Senha",'type="password" required autocomplete="current-password"')
     +'<p class="err form-err"></p><button class="btn block" type="submit">Entrar</button>'
     +'<button type="button" class="btn ghost block" id="btn-reset">Esqueci minha senha</button></form>'
     +(S.installed===false?'<div class="card mt"><h3>Primeira instalação</h3><p class="small dim">Nenhum administrador criado ainda neste banco.</p><button type="button" class="btn block mt" id="btn-criar-admin">Criar administrador</button></div>':"");
-  else if(tab==="aluno")body='<form id="form-aluno" class="grid">'+inp("cpf","CPF",'inputmode="numeric" required placeholder="000.000.000-00" autocomplete="off"')
-    +inp("nascimento","Data de nascimento",'type="date" required')+'<p class="err form-err"></p><button class="btn block" type="submit">Entrar na área do aluno</button>'
+  else if(tab==="aluno")body='<form id="form-aluno" class="grid">'+inp("cpf","CPF",'inputmode="numeric" required maxlength="14" placeholder="000.000.000-00" autocomplete="off"')
+    +inp("nascimento","Data de nascimento",'inputmode="numeric" required maxlength="10" placeholder="dd/mm/aaaa" autocomplete="bday"')+'<p class="err form-err"></p><button class="btn block" type="submit">Entrar na área do aluno</button>'
     +'<p class="tiny dim">Use o CPF e a data de nascimento cadastrados pela academia. Sem instalar aplicativo.</p></form>';
-  else body='<form id="form-cadastro" class="grid"><p class="small dim">Preencha para pedir seu cadastro. A academia confirma e libera seu acesso — o CPF é pedido depois, direto com a equipe.</p>'
-    +inp("nome","Nome completo",'required maxlength="120" autocomplete="name"')
-    +'<div class="grid g2">'+field("Sexo",'<select class="input" name="sexo" aria-label="Sexo"><option value="F">Feminino</option><option value="M">Masculino</option></select>')
-    +inp("nascimento","Nascimento",'type="date"')+'</div>'
-    +inp("telefone","WhatsApp / telefone",'inputmode="tel" required maxlength="30" placeholder="(98) 90000-0000"')
-    +inp("email","E-mail (opcional)",'type="email" maxlength="160"')
-    +field("Objetivo",'<select class="input" name="objetivo" aria-label="Objetivo">'+["Emagrecimento","Hipertrofia","Força","Condicionamento","Saúde e qualidade de vida","Outro"].map(o=>'<option>'+o+'</option>').join("")+'</select>')
-    +field("Nível",'<select class="input" name="nivel" aria-label="Nível"><option>Iniciante</option><option>Intermediário</option><option>Avançado</option></select>')
-    +field("Observações",'<textarea class="input" name="observacoes" aria-label="Observações" rows="2" maxlength="500" placeholder="Lesões, dores, restrições…"></textarea>')
-    +'<p class="err form-err"></p><button class="btn block" type="submit">Enviar cadastro</button></form>';
   return headerHtml()+'<main class="wrap"><div class="hero"><img alt="Logo Academia Performance" src="'+logoSrc()+'"><h1 style="font-size:26px">Academia Performance</h1><p class="dim small">'+esc(GYM.horario)+'<br>'+esc(GYM.endereco)+' · <a href="'+GYM.instagramUrl+'" target="_blank" rel="noopener">'+esc(GYM.instagram)+'</a></p></div>'
   +'<div class="card mt2" style="max-width:520px;margin-left:auto;margin-right:auto"><div class="chips" role="tablist">'
-  +[["equipe","Equipe"],["aluno","Área do aluno"],["cadastro","Quero me cadastrar"]].map(t=>'<button type="button" data-entry="'+t[0]+'" class="'+(tab===t[0]?"on":"")+'">'+t[1]+'</button>').join("")
+  +[["equipe","Equipe"],["aluno","Área do aluno"]].map(t=>'<button type="button" data-entry="'+t[0]+'" class="'+(tab===t[0]?"on":"")+'">'+t[1]+'</button>').join("")
   +'</div><div class="mt">'+body+'</div></div></main>'; }
 function bindEntry(){ document.querySelectorAll("[data-entry]").forEach(b=>b.onclick=()=>{ S.entryTab=b.dataset.entry; render(); });
   const fe=$("#form-equipe"); if(fe)fe.onsubmit=async e=>{ e.preventDefault(); const fd=new FormData(fe); try{ await auth.signInWithEmailAndPassword(String(fd.get("email")).trim(),String(fd.get("senha"))); }catch(err){ fe.querySelector(".form-err").textContent=friendlyError(err); } };
   const br=$("#btn-reset"); if(br)br.onclick=async()=>{ const email=($("#form-equipe [name=email]")||{}).value; if(!email){ notice("Digite seu e-mail primeiro."); return; } try{ await auth.sendPasswordResetEmail(email.trim()); notice("E-mail de redefinição enviado."); }catch(e){ notice(friendlyError(e)); } };
-  const fa=$("#form-aluno"); if(fa)fa.onsubmit=async e=>{ e.preventDefault(); const fd=new FormData(fa); const cpf=digits(fd.get("cpf")),birth=String(fd.get("nascimento")||"");
+  const fa=$("#form-aluno"); if(fa){ const ic=fa.querySelector("[name=cpf]"),ib=fa.querySelector("[name=nascimento]");
+    if(ic)ic.oninput=()=>{ ic.value=maskCpf(ic.value); }; if(ib)ib.oninput=()=>{ ib.value=maskBirth(ib.value); };
+    fa.onsubmit=async e=>{ e.preventDefault(); const fd=new FormData(fa); const cpf=digits(fd.get("cpf")),birth=birthToIso(fd.get("nascimento"));
     if(!validCpf(cpf)){ fa.querySelector(".form-err").textContent="CPF inválido: confira os números."; return; }
-    try{ const cred=await studentCredentials(cpf,birth); await auth.signInWithEmailAndPassword(cred.email,cred.password); }catch(err){ fa.querySelector(".form-err").textContent="CPF ou data de nascimento não conferem, ou o acesso ainda não foi liberado pela academia."; } };
-  const fc=$("#form-cadastro"); if(fc)fc.onsubmit=async e=>{ e.preventDefault(); const fd=new FormData(fc); const id=newId();
-    const respUid=new URLSearchParams(location.search).get("personal")||null;
-    try{ await db.collection("cadastrosPendentes").doc(String(id)).set({id,nome:String(fd.get("nome")).trim(),sexo:String(fd.get("sexo")),nascimento:String(fd.get("nascimento")||"")||null,telefone:String(fd.get("telefone")).trim(),email:String(fd.get("email")||"").trim(),objetivo:String(fd.get("objetivo")),nivel:String(fd.get("nivel")),observacoes:String(fd.get("observacoes")||"").trim(),responsavelUid:respUid,responsavelId:null,responsavelNome:null,status:"pendente",origem:"link",criadoEm:nowMs(),atualizadoEm:nowMs()});
-      fc.innerHTML='<h3>Cadastro enviado!</h3><p class="dim">A academia vai conferir e liberar seu acesso. Se precisar, chame no Instagram <a href="'+GYM.instagramUrl+'" target="_blank" rel="noopener">'+esc(GYM.instagram)+'</a>.</p>';
-    }catch(err){ fc.querySelector(".form-err").textContent=friendlyError(err); } };
+    if(!birth){ fa.querySelector(".form-err").textContent="Data de nascimento inválida: digite só os números, dia/mês/ano (ex.: 15/03/1990)."; return; }
+    try{ const cred=await studentCredentials(cpf,birth); await auth.signInWithEmailAndPassword(cred.email,cred.password); }catch(err){ fa.querySelector(".form-err").textContent="CPF ou data de nascimento não conferem, ou o acesso ainda não foi liberado pela academia."; } }; }
   const ba=$("#btn-criar-admin"); if(ba)ba.onclick=()=>{ openModal("Criar administrador",'<form class="grid">'+inp("nome","Seu nome",'required maxlength="120"')+inp("email","E-mail",'type="email" required')+inp("senha","Senha (mín. 6)",'type="password" required minlength="6"')+'<p class="err form-err"></p><button class="btn block" type="submit">Criar administrador</button></form>',
     async fd=>{ const cred=await auth.createUserWithEmailAndPassword(String(fd.get("email")).trim(),String(fd.get("senha"))); const batch=db.batch();
       batch.set(db.collection("usuarios").doc(cred.user.uid),{id:newId(),uid:cred.user.uid,nome:String(fd.get("nome")).trim(),email:String(fd.get("email")).trim().toLowerCase(),papel:"administrador",telefone:"",cref:"",especialidade:"",fotoImagemId:null,ativo:true,criadoEm:nowMs(),atualizadoEm:nowMs()});
@@ -395,14 +384,13 @@ function studentCard(st){ const mine=canEdit(st); const last=assessmentsOf(st.id
   +(mine&&st.telefone?'<a class="btn ghost small" target="_blank" rel="noopener" href="'+whatsappLink(st.telefone,"Olá, "+st.nome.split(" ")[0]+"! Aqui é da Academia Performance.")+'">WhatsApp</a>':'<button type="button" class="btn ghost small" data-open-student="'+st.id+'">Ver evolução</button>')
   +'</div></div>'; }
 function painelHtml(){ const ativos=S.alunos.filter(a=>a.ativo!==false); const meus=S.alunos.filter(a=>canEdit(a)&&a.ativo!==false);
-  const pend=S.pendentes.length; const hoje=todayStr(); const treinosHoje=S.checklist.filter(c=>c.data===hoje).length;
+  const hoje=todayStr(); const treinosHoje=S.checklist.filter(c=>c.data===hoje).length;
   const reaval=S.avaliacoes.filter(a=>a.proximaData&&daysUntil(a.proximaData)<=14).sort((a,b)=>a.proximaData<b.proximaData?-1:1);
   const freq={}; S.checklist.forEach(c=>{ if(daysUntil(c.data)>=-30)freq[c.alunoId]=(freq[c.alunoId]||0)+1; });
   const ranking=Object.keys(freq).map(id=>({st:studentById(Number(id)),n:freq[id]})).filter(x=>x.st).sort((a,b)=>b.n-a.n).slice(0,5);
   return '<h1 style="font-size:24px">Painel</h1><p class="dim small">Olá, '+esc(me().nome)+' ('+(isAdmin()?"administrador":"personal")+'). '+esc(GYM.horario)+'.</p>'
   +'<div class="grid g4 mt">'
-  +[["Alunos ativos",ativos.length],["Meus alunos",meus.length],["Cadastros pendentes",pend],["Treinos concluídos hoje",treinosHoje]].map(x=>'<div class="card stat"><div class="n">'+x[1]+'</div><div class="small dim">'+x[0]+'</div></div>').join("")+'</div>'
-  +(pend?'<div class="card mt"><div class="spread"><h3>Cadastros pendentes ('+pend+')</h3><button type="button" class="btn small" data-go="alunos">Revisar</button></div><p class="small dim">Alunos que se cadastraram pelo link aguardando aprovação.</p></div>':"")
+  +[["Alunos ativos",ativos.length],["Meus alunos",meus.length],["Reavaliações próximas",reaval.length],["Treinos concluídos hoje",treinosHoje]].map(x=>'<div class="card stat"><div class="n">'+x[1]+'</div><div class="small dim">'+x[0]+'</div></div>').join("")+'</div>'
   +'<div class="grid g2desk mt"><div class="card"><h3>Presença e treinos — 7 dias</h3><div class="grid g2 mt"><div class="stat"><div class="n">'+S.frequencia.filter(f=>daysUntil(f.data)>=-7&&daysUntil(f.data)<=0).length+'</div><div class="small dim">Presenças marcadas</div></div><div class="stat"><div class="n">'+S.checklist.filter(c=>daysUntil(c.data)>=-7&&daysUntil(c.data)<=0).length+'</div><div class="small dim">Treinos concluídos</div></div></div></div>'
   +'<div class="card"><h3>Reavaliações próximas</h3>'+(reaval.length?reaval.slice(0,6).map(a=>{const st=studentById(a.alunoId);return '<div class="spread mt"><span class="trunc">'+esc(st?st.nome:"Aluno")+'</span>'+badge(fmtDate(a.proximaData),daysUntil(a.proximaData)<0?"danger":"warn")+'</div>';}).join(""):'<p class="dim small mt">Nenhuma reavaliação marcada para os próximos 14 dias.</p>')+'</div></div>'
   +'<div class="card mt"><h3>Frequência — últimos 30 dias</h3>'+(ranking.length?ranking.map((x,i)=>'<div class="spread mt"><span>'+(i+1)+'. '+esc(x.st.nome)+'</span>'+badge(x.n+" treinos")+'</div>').join(""):'<p class="dim small mt">Nenhum treino concluído registrado ainda.</p>')+'</div>'
@@ -412,16 +400,13 @@ function alunosHtml(){ const q=S.search.toLowerCase();
   if(S.filter==="meus")list=list.filter(a=>canEdit(a)); if(S.filter==="ativos")list=list.filter(a=>a.ativo!==false);
   if(S.filter==="inativos")list=list.filter(a=>a.ativo===false); if(S.filter==="sem-avaliacao")list=list.filter(a=>assessmentsOf(a.id).length===0);
   list=list.sort((a,b)=>a.nome.localeCompare(b.nome));
-  const link=location.origin+location.pathname+"#cadastro"+(isAdmin()?"":"?personal="+me().uid);
   return '<div class="spread"><h1 style="font-size:24px">Alunos</h1><button type="button" class="btn" id="btn-novo-aluno">+ Novo aluno</button></div>'
-  +'<div class="card mt"><h3>Link de cadastro do aluno</h3><p class="small dim">O aluno preenche e entra como pendente para você aprovar. '+(isAdmin()?"":"Cadastros por este link chegam endereçados a você.")+'</p><div class="row mt"><input class="input grow" readonly aria-label="Link de cadastro" value="'+esc(link)+'" id="link-cadastro"><button type="button" class="btn ghost" id="btn-copiar-link">Copiar</button></div></div>'
-  +(S.pendentes.length?'<h2 class="mt2" style="font-size:19px">Pendentes de aprovação ('+S.pendentes.length+')</h2><div class="grid mt">'+S.pendentes.map(p=>'<div class="card"><div class="row">'+avatarHtml(p.nome,null)+'<div class="grow"><div class="bold">'+esc(p.nome)+'</div><div class="tiny dim">'+esc(p.objetivo||"")+" · "+esc(p.telefone||"")+(p.nascimento?" · nasc. "+fmtDate(p.nascimento):"")+'</div>'+(p.observacoes?'<p class="small dim">'+esc(p.observacoes)+'</p>':"")+'</div></div><div class="grid g2 mt"><button type="button" class="btn small" data-approve="'+p.id+'">Aprovar e cadastrar</button><button type="button" class="btn danger small" data-reject="'+p.id+'">Recusar</button></div></div>').join("")+'</div>':"")
   +'<div class="mt"><input class="input" id="busca-aluno" aria-label="Buscar aluno" placeholder="Buscar aluno pelo nome…" value="'+esc(S.search)+'"></div>'
   +'<div class="chips mt">'+[["todos","Todos"],["meus","Meus alunos"],["ativos","Ativos"],["inativos","Inativos"],["sem-avaliacao","Sem avaliação"]].map(f=>'<button type="button" data-filter="'+f[0]+'" class="'+(S.filter===f[0]?"on":"")+'">'+f[1]+'</button>').join("")+'</div>'
   +'<div class="grid g2desk mt">'+(list.length?list.map(studentCard).join(""):'<div class="card"><p class="dim">Nenhum aluno encontrado.</p></div>')+'</div>'; }
-function studentFormModal(st,pending){ const mine=!st||canEdit(st); const cpf=st?cpfOf(st):null;
+function studentFormModal(st){ const mine=!st||canEdit(st); const cpf=st?cpfOf(st):null;
   const personais=S.usuarios.filter(u=>u.papel==="personal"&&u.ativo);
-  const v=st||pending||{};
+  const v=st||{};
   openModal(st?"Editar aluno":"Novo aluno",'<form class="grid">'
   +inp("nome","Nome completo",'required maxlength="120" value="'+esc(v.nome||"")+'"')
   +'<div class="grid g2">'+field("Sexo",'<select class="input" name="sexo" aria-label="Sexo"><option value="F"'+(v.sexo==="F"?" selected":"")+'>Feminino</option><option value="M"'+(v.sexo==="M"?" selected":"")+'>Masculino</option></select>')
@@ -434,8 +419,7 @@ function studentFormModal(st,pending){ const mine=!st||canEdit(st); const cpf=st
   +(!st&&isAdmin()?field("Personal responsável",'<select class="input" name="personalUid" aria-label="Personal responsável"><option value="">Eu (administrador)</option>'+personais.map(p=>'<option value="'+p.uid+'">'+esc(p.nome)+'</option>').join("")+'</select>'):"")
   +field("Observações",'<textarea class="input" name="observacoes" aria-label="Observações" rows="2">'+esc(v.observacoes||"")+'</textarea>')
   +'<p class="tiny dim">Com CPF + nascimento, o acesso do aluno (área do aluno) é criado automaticamente.</p><p class="err form-err"></p><button class="btn block" type="submit">Salvar aluno</button></form>',
-  async fd=>{ const id=await saveStudent({id:st?st.id:null,nome:String(fd.get("nome")),sexo:String(fd.get("sexo")),nascimento:String(fd.get("nascimento")||"")||null,cpf:String(fd.get("cpf")||""),telefone:String(fd.get("telefone")||""),email:String(fd.get("email")||""),objetivo:String(fd.get("objetivo")),nivel:String(fd.get("nivel")),observacoes:String(fd.get("observacoes")||""),personalUid:String(fd.get("personalUid")||"")||null,origemCadastro:pending?"link":"equipe"});
-    if(pending)await db.collection("cadastrosPendentes").doc(String(pending.id)).delete();
+  async fd=>{ const id=await saveStudent({id:st?st.id:null,nome:String(fd.get("nome")),sexo:String(fd.get("sexo")),nascimento:String(fd.get("nascimento")||"")||null,cpf:String(fd.get("cpf")||""),telefone:String(fd.get("telefone")||""),email:String(fd.get("email")||""),objetivo:String(fd.get("objetivo")),nivel:String(fd.get("nivel")),observacoes:String(fd.get("observacoes")||""),personalUid:String(fd.get("personalUid")||"")||null,origemCadastro:"equipe"});
     closeModal(); S.studentId=id; S.sub="resumo"; notice("Aluno salvo."); render(); }); }
 
 function detailHtml(st){ const mine=canEdit(st); const cpf=cpfOf(st),cod=codigoOf(st); const avs=assessmentsOf(st.id); const last=avs[avs.length-1];
@@ -749,12 +733,9 @@ function bindTeam(){ document.querySelectorAll("[data-tab]").forEach(b=>b.onclic
   document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{ S.filter=b.dataset.filter; render(); });
   const busca=$("#busca-aluno"); if(busca)busca.oninput=()=>{ S.search=busca.value; const pos=busca.selectionStart; render(); const n=$("#busca-aluno"); if(n){ n.focus(); n.setSelectionRange(pos,pos); } };
   const bex=$("#busca-ex"); if(bex)bex.oninput=()=>{ S.catalogQ=bex.value; const pos=bex.selectionStart; render(); const n=$("#busca-ex"); if(n){ n.focus(); n.setSelectionRange(pos,pos); } };
-  const bn=$("#btn-novo-aluno"); if(bn)bn.onclick=()=>studentFormModal(null,null);
-  const bc=$("#btn-copiar-link"); if(bc)bc.onclick=async()=>{ try{ await navigator.clipboard.writeText($("#link-cadastro").value); notice("Link de cadastro copiado."); }catch(e){ $("#link-cadastro").select(); document.execCommand("copy"); notice("Link copiado."); } };
-  document.querySelectorAll("[data-approve]").forEach(b=>b.onclick=()=>{ const p=S.pendentes.find(x=>x.id===Number(b.dataset.approve)); if(p)studentFormModal(null,p); });
-  document.querySelectorAll("[data-reject]").forEach(b=>b.onclick=()=>confirmModal("Recusar cadastro","Excluir este cadastro pendente?","Recusar",async()=>{ await db.collection("cadastrosPendentes").doc(b.dataset.reject).delete(); notice("Cadastro recusado."); }));
+  const bn=$("#btn-novo-aluno"); if(bn)bn.onclick=()=>studentFormModal(null);
   const st=S.studentId?studentById(S.studentId):null;
-  if(st){ const be=$("#btn-editar-aluno"); if(be)be.onclick=()=>studentFormModal(st,null);
+  if(st){ const be=$("#btn-editar-aluno"); if(be)be.onclick=()=>studentFormModal(st);
     const ba=$("#btn-anamnese"); if(ba)ba.onclick=()=>anamneseModal(st);
     const bna=$("#btn-nova-avaliacao"); if(bna)bna.onclick=()=>assessmentModal(st,null);
     document.querySelectorAll("[data-edit-assessment]").forEach(b=>b.onclick=()=>assessmentModal(st,S.avaliacoes.find(a=>a.id===Number(b.dataset.editAssessment))));
