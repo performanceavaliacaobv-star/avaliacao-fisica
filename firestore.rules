@@ -1,8 +1,10 @@
 rules_version = '2';
 
 // Avaliação Física — Academia Performance
-// Regras versão 2026-12-22.1
-// Sem login: nenhum acesso. Só perfil ativo em usuarios/{uid} acessa.
+// Regras versão 2026-12-22.2
+// Sem login: só a leitura do documento de instalação (para a tela de
+// entrada saber se o sistema já foi instalado). Só perfil ativo em
+// usuarios/{uid} acessa os dados.
 // Administrador: tudo. Personal: lê tudo, mas só escreve nos alunos dele.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -137,9 +139,11 @@ service cloud.firestore {
     }
 
     // Instalação: nasce uma única vez, junto com o primeiro
-    // administrador, e nunca mais é alterada nem apagada.
+    // administrador, e nunca mais é alterada nem apagada. A leitura é
+    // liberada sem login só para a tela de entrada saber se o sistema
+    // já foi instalado (e esconder o "Criar administrador").
     match /configuracoes/instalacao {
-      allow get: if signedIn();
+      allow get: if true;
       allow list: if false;
       allow create: if signedIn()
         && request.resource.data.adminUid == request.auth.uid
