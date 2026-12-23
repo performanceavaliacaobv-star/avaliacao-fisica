@@ -1,0 +1,281 @@
+rules_version = '2';
+
+// Avaliação Física — Academia Performance
+// Regras versão 2026-12-22.1
+// Sem login: nenhum acesso. Só perfil ativo em usuarios/{uid} acessa.
+// Administrador: tudo. Personal: lê tudo, mas só escreve nos alunos dele.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function profilePath() {
+      return /databases/$(database)/documents/usuarios/$(request.auth.uid);
+    }
+    function instalacaoPath() {
+      return /databases/$(database)/documents/configuracoes/instalacao;
+    }
+    function hasProfile() {
+      return signedIn() && exists(profilePath());
+    }
+    function profile() {
+      return get(profilePath()).data;
+    }
+    function activeProfile() {
+      return hasProfile() && profile().ativo == true;
+    }
+    function isAdmin() {
+      return activeProfile() && profile().papel == 'administrador';
+    }
+    function isPersonal() {
+      return activeProfile() && profile().papel == 'personal';
+    }
+    function studentPath(alunoId) {
+      return /databases/$(database)/documents/alunos/$(string(alunoId));
+    }
+    function studentExists(alunoId) {
+      return alunoId is number && exists(studentPath(alunoId));
+    }
+    function studentData(alunoId) {
+      return get(studentPath(alunoId)).data;
+    }
+    // Personal só escreve em aluno dele e ativo (avaliação/plano/foto).
+    function personalOwnsActiveStudent(alunoId) {
+      return isPersonal()
+        && studentExists(alunoId)
+        && studentData(alunoId).responsavelUid == request.auth.uid
+        && studentData(alunoId).ativo == true;
+    }
+    function validUser(d) {
+      return d.keys().hasOnly(['id', 'uid', 'nome', 'email', 'papel', 'telefone', 'cref', 'especialidade', 'fotoImagemId', 'ativo', 'criadoEm', 'atualizadoEm'])
+        && d.id is number
+        && d.uid is string
+        && d.nome is string && d.nome.size() > 0 && d.nome.size() <= 120
+        && d.email is string && d.email.size() > 0 && d.email.size() <= 160
+        && d.papel in ['administrador', 'personal']
+        && d.ativo is bool;
+    }
+    function validStudent(d) {
+      return d.keys().hasOnly(['id', 'nome', 'sexo', 'nascimento', 'telefone', 'email', 'objetivo', 'nivel', 'observacoes', 'responsavelUid', 'responsavelId', 'ativo', 'criadoEm', 'atualizadoEm'])
+        && d.id is number
+        && d.nome is string && d.nome.size() > 0 && d.nome.size() <= 120
+        && d.sexo in ['M', 'F']
+        && d.ativo is bool
+        && (d.responsavelUid == null || d.responsavelUid is string)
+        && (d.responsavelId == null || d.responsavelId is number)
+        && ((d.responsavelUid == null) == (d.responsavelId == null));
+    }
+    // Responsável informado precisa existir, estar ativo e bater o id.
+    function responsiblePairValid(d) {
+      return d.responsavelUid == null
+        || (exists(/databases/$(database)/documents/usuarios/$(d.responsavelUid))
+          && get(/databases/$(database)/documents/usuarios/$(d.responsavelUid)).data.ativo == true
+          && get(/databases/$(database)/documents/usuarios/$(d.responsavelUid)).data.id == d.responsavelId);
+    }
+    function validAssessment(d) {
+      return d.keys().hasOnly(['id', 'alunoId', 'data', 'proximaData', 'dadosJson', 'avaliadorUid', 'avaliadorId', 'avaliadorNome', 'criadoEm', 'atualizadoEm'])
+        && d.id is number
+        && d.alunoId is number
+        && d.data is string && d.data.size() == 10
+        && d.dadosJson is string && d.dadosJson.size() <= 60000
+        && (d.avaliadorUid == null || d.avaliadorUid is string)
+        && (d.avaliadorId == null || d.avaliadorId is number);
+    }
+    function validPlan(d) {
+      return d.keys().hasOnly(['id', 'alunoId', 'inicio', 'fim', 'dadosJson', 'criadoEm', 'atualizadoEm'])
+        && d.id is number
+        && d.alunoId is number
+        && d.dadosJson is string && d.dadosJson.size() <= 120000;
+    }
+    function validPhoto(d) {
+      return d.keys().hasOnly(['id', 'avaliacaoId', 'alunoId', 'slot', 'imagemId', 'criadoEm', 'atualizadoEm'])
+        && d.id is number
+        && d.avaliacaoId is number
+        && d.alunoId is number
+        && d.slot in ['frente', 'costas', 'lateralDireita', 'lateralEsquerda', 'frenteContraido', 'costasContraido']
+        && d.imagemId is string;
+    }
+    function validImage(d) {
+      return d.keys().hasOnly(['id', 'tipo', 'donoUid', 'alunoId', 'avaliacaoId', 'slot', 'mime', 'base64', 'criadoEm', 'atualizadoEm'])
+        && d.id is string
+        && d.tipo in ['logo', 'avatar', 'evolucao']
+        && d.mime in ['image/jpeg', 'image/png', 'image/webp']
+        && d.base64 is string && d.base64.size() > 100 && d.base64.size() <= 750000;
+    }
+
+    // Usuários: perfil de cada conta. Personal não escreve aqui, nem no
+    // próprio perfil/foto — quem gerencia é o administrador.
+    match /usuarios/{uid} {
+      allow get: if signedIn() && (uid == request.auth.uid || activeProfile());
+      allow list: if activeProfile();
+      allow create: if validUser(request.resource.data)
+        && request.resource.data.uid == uid
+        && (
+          isAdmin()
+          || (
+            // Primeiro administrador: só junto com o documento de
+            // instalação, no mesmo lote, e só se ele ainda não existir.
+            signedIn()
+            && uid == request.auth.uid
+            && request.resource.data.papel == 'administrador'
+            && request.resource.data.ativo == true
+            && request.resource.data.email == request.auth.token.email
+            && !exists(instalacaoPath())
+            && getAfter(instalacaoPath()).data.adminUid == uid
+          )
+        );
+      allow update: if isAdmin()
+        && validUser(request.resource.data)
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.email == resource.data.email
+        && (uid != request.auth.uid
+          || (request.resource.data.papel == 'administrador'
+            && request.resource.data.ativo == true));
+      allow delete: if isAdmin() && uid != request.auth.uid;
+    }
+
+    // Instalação: nasce uma única vez, junto com o primeiro
+    // administrador, e nunca mais é alterada nem apagada.
+    match /configuracoes/instalacao {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn()
+        && request.resource.data.adminUid == request.auth.uid
+        && getAfter(profilePath()).data.papel == 'administrador'
+        && getAfter(profilePath()).data.ativo == true
+        && getAfter(profilePath()).data.uid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // Demais configurações (logo, migração): leitura de quem tem perfil
+    // ativo, escrita só do administrador.
+    match /configuracoes/{docId} {
+      allow get, list: if activeProfile();
+      allow create, update, delete: if isAdmin() && docId != 'instalacao';
+    }
+
+    match /alunos/{studentId} {
+      allow get, list: if activeProfile();
+      allow create: if validStudent(request.resource.data)
+        && string(request.resource.data.id) == studentId
+        && (
+          (isAdmin() && responsiblePairValid(request.resource.data))
+          || (
+            isPersonal()
+            && request.resource.data.responsavelUid == request.auth.uid
+            && request.resource.data.responsavelId == profile().id
+            && request.resource.data.ativo == true
+          )
+        );
+      allow update: if validStudent(request.resource.data)
+        && request.resource.data.id == resource.data.id
+        && (
+          (isAdmin() && responsiblePairValid(request.resource.data))
+          || (
+            isPersonal()
+            && resource.data.responsavelUid == request.auth.uid
+            && request.resource.data.responsavelUid == resource.data.responsavelUid
+            && request.resource.data.responsavelId == resource.data.responsavelId
+            && request.resource.data.ativo == resource.data.ativo
+          )
+        );
+      allow delete: if isAdmin()
+        || (isPersonal() && resource.data.responsavelUid == request.auth.uid);
+    }
+
+    match /avaliacoes/{assessmentId} {
+      allow get, list: if activeProfile();
+      allow create: if validAssessment(request.resource.data)
+        && string(request.resource.data.id) == assessmentId
+        && studentExists(request.resource.data.alunoId)
+        && (
+          isAdmin()
+          || (
+            personalOwnsActiveStudent(request.resource.data.alunoId)
+            && request.resource.data.avaliadorUid == request.auth.uid
+            && request.resource.data.avaliadorId == profile().id
+          )
+        );
+      allow update: if validAssessment(request.resource.data)
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.alunoId == resource.data.alunoId
+        && (
+          isAdmin()
+          || (
+            personalOwnsActiveStudent(resource.data.alunoId)
+            && request.resource.data.avaliadorUid == resource.data.avaliadorUid
+            && request.resource.data.avaliadorId == resource.data.avaliadorId
+          )
+        );
+      allow delete: if isAdmin() || personalOwnsActiveStudent(resource.data.alunoId);
+    }
+
+    match /planos/{planId} {
+      allow get, list: if activeProfile();
+      allow create: if validPlan(request.resource.data)
+        && string(request.resource.data.id) == planId
+        && studentExists(request.resource.data.alunoId)
+        && (isAdmin() || personalOwnsActiveStudent(request.resource.data.alunoId));
+      allow update: if validPlan(request.resource.data)
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.alunoId == resource.data.alunoId
+        && (isAdmin() || personalOwnsActiveStudent(resource.data.alunoId));
+      allow delete: if isAdmin() || personalOwnsActiveStudent(resource.data.alunoId);
+    }
+
+    match /fotos/{photoId} {
+      allow get, list: if activeProfile();
+      allow create: if validPhoto(request.resource.data)
+        && studentExists(request.resource.data.alunoId)
+        && (isAdmin() || personalOwnsActiveStudent(request.resource.data.alunoId));
+      allow update: if validPhoto(request.resource.data)
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.alunoId == resource.data.alunoId
+        && request.resource.data.avaliacaoId == resource.data.avaliacaoId
+        && (isAdmin() || personalOwnsActiveStudent(resource.data.alunoId));
+      allow delete: if isAdmin() || personalOwnsActiveStudent(resource.data.alunoId);
+    }
+
+    // Imagens em documentos próprios (base64 comprimido): logo e avatar
+    // só o administrador; foto de evolução, o personal dono do aluno.
+    match /imagens/{imageId} {
+      allow get, list: if activeProfile();
+      allow create: if validImage(request.resource.data)
+        && request.resource.data.id == imageId
+        && (
+          isAdmin()
+          || (
+            request.resource.data.tipo == 'evolucao'
+            && personalOwnsActiveStudent(request.resource.data.alunoId)
+          )
+        );
+      allow update: if validImage(request.resource.data)
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.tipo == resource.data.tipo
+        && (
+          isAdmin()
+          || (
+            resource.data.tipo == 'evolucao'
+            && request.resource.data.alunoId == resource.data.alunoId
+            && personalOwnsActiveStudent(resource.data.alunoId)
+          )
+        );
+      allow delete: if isAdmin()
+        || (resource.data.tipo == 'evolucao'
+          && personalOwnsActiveStudent(resource.data.alunoId));
+    }
+
+    // Histórico de transferências: leitura de perfil ativo, escrita só
+    // do administrador.
+    match /transferencias/{transferId} {
+      allow get, list: if activeProfile();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
