@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // Avaliação Física — Academia Performance
-// Regras versão 2026-12-23.1
+// Regras versão 2026-12-23.2
 // Sem login: só a leitura do documento de instalação (para a tela de
 // entrada saber se o sistema já foi instalado).
 // Equipe (administrador/personal com perfil ativo em usuarios/{uid}):
@@ -12,11 +12,11 @@ rules_version = '2';
 // não acessa nada. CPF único pelo índice cpfs/{cpf} e privado em
 // cpfAlunos/{alunoId} (só administrador e personal responsável leem;
 // nunca no documento do aluno, que a equipe inteira lê).
-// Nova versão (2026-12-23.1): mesmas coleções/campos antigos + coleções
-// novas aditivas (cadastrosPendentes, padroesTreino, feedbacksTreino,
-// vencimentos, frequencia, anamneses) e campos opcionais novos em
-// alunos (mensalidadeCentavos/proximoVencimento/origemCadastro) e em
-// cpfAlunos (codigoAcesso). Nada antigo foi removido ou renomeado.
+// Versão 2026-12-23.2: cadastro público de aluno fechado também no banco.
+// A tela já não tem "Quero me cadastrar" e só personal/administrador
+// cadastra aluno logado; agora ninguém cria cadastrosPendentes (nem sem
+// login). Leitura/exclusão dos pendentes antigos seguem só para a equipe,
+// para limpar o que já existir. Nada mais mudou em relação à 2026-12-23.1.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -504,31 +504,14 @@ service cloud.firestore {
 
     // ===== Coleções novas da versão 2026-12-23.1 (aditivas) =====
 
-    // Cadastro pelo link público: qualquer pessoa cria um pendente
-    // (sem CPF — CPF só entra depois, pela equipe, no documento
-    // privado). Ninguém sem perfil lê; administrador lê todos, personal
-    // lê os endereçados a ele. Aprovar = equipe cria o aluno e apaga o
-    // pendente. Campos e tamanhos travados contra abuso do link.
+    // Cadastro público de aluno FECHADO (2026-12-23.2): a tela não tem
+    // mais cadastro e só personal/administrador cadastra aluno logado.
+    // Ninguém cria pendente novo, nem sem login. Administrador lê todos
+    // e personal lê os endereçados a ele, só para limpar os antigos.
     match /cadastrosPendentes/{pendenteId} {
       allow get, list: if isAdmin()
         || (isPersonal() && resource.data.responsavelUid == request.auth.uid);
-      allow create: if request.resource.data.keys().hasOnly(['id', 'nome', 'sexo', 'nascimento', 'telefone', 'email', 'objetivo', 'nivel', 'observacoes', 'responsavelUid', 'responsavelId', 'responsavelNome', 'status', 'origem', 'criadoEm', 'atualizadoEm'])
-        && string(request.resource.data.id) == pendenteId
-        && request.resource.data.nome is string && request.resource.data.nome.size() > 0 && request.resource.data.nome.size() <= 120
-        && request.resource.data.sexo in ['M', 'F']
-        && (request.resource.data.nascimento == null || (request.resource.data.nascimento is string && request.resource.data.nascimento.size() == 10))
-        && request.resource.data.telefone is string && request.resource.data.telefone.size() <= 30
-        && request.resource.data.email is string && request.resource.data.email.size() <= 160
-        && request.resource.data.objetivo is string && request.resource.data.objetivo.size() <= 80
-        && request.resource.data.nivel is string && request.resource.data.nivel.size() <= 40
-        && request.resource.data.observacoes is string && request.resource.data.observacoes.size() <= 500
-        && (request.resource.data.responsavelUid == null || request.resource.data.responsavelUid is string)
-        && (request.resource.data.responsavelId == null || request.resource.data.responsavelId is number)
-        && request.resource.data.status == 'pendente'
-        && request.resource.data.origem == 'link'
-        && request.resource.data.criadoEm is number
-        && request.resource.data.criadoEm <= request.time.toMillis() + 600000
-        && request.resource.data.criadoEm >= request.time.toMillis() - 172800000;
+      allow create: if false;
       allow update: if isAdmin()
         || (isPersonal() && resource.data.responsavelUid == request.auth.uid);
       allow delete: if isAdmin()
