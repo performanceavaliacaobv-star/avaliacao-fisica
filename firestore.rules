@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // Avaliação Física — Academia Performance
-// Regras versão 2026-12-23.2
+// Regras versão 2026-12-23.3
 // Sem login: só a leitura do documento de instalação (para a tela de
 // entrada saber se o sistema já foi instalado).
 // Equipe (administrador/personal com perfil ativo em usuarios/{uid}):
@@ -16,7 +16,10 @@ rules_version = '2';
 // A tela já não tem "Quero me cadastrar" e só personal/administrador
 // cadastra aluno logado; agora ninguém cria cadastrosPendentes (nem sem
 // login). Leitura/exclusão dos pendentes antigos seguem só para a equipe,
-// para limpar o que já existir. Nada mais mudou em relação à 2026-12-23.1.
+// para limpar o que já existir.
+// Versão 2026-12-23.3: coleção nova exercicios (catálogo editável da
+// equipe, mesclado ao catálogo embutido). Equipe lê e cria; quem criou
+// ou o administrador edita/exclui. Nada mais mudou.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -621,6 +624,38 @@ service cloud.firestore {
             && request.resource.data.diff(resource.data).affectedKeys()
               .hasOnly(['acessoUid', 'alunoAtivo', 'responsavelUid', 'responsavelId', 'atualizadoEm'])));
       allow delete: if isAdmin() || personalOwnsActiveStudent(resource.data.alunoId);
+    }
+
+    // Exercícios criados/editados pela equipe (mesclados ao catálogo
+    // embutido na página; baseNome/excluido marcam edição/exclusão de
+    // exercício embutido, sem apagar treinos que já usam o nome).
+    // Equipe lê e cria; quem criou ou o administrador edita/exclui.
+    match /exercicios/{exercicioId} {
+      allow get, list: if activeProfile();
+      allow create: if activeProfile()
+        && request.resource.data.keys().hasOnly(['id', 'nome', 'grupo', 'apelidos', 'equipamento', 'descricao', 'video', 'baseNome', 'excluido', 'donoUid', 'donoId', 'criadoEm', 'atualizadoEm'])
+        && string(request.resource.data.id) == exercicioId
+        && request.resource.data.nome is string && request.resource.data.nome.size() > 0 && request.resource.data.nome.size() <= 120
+        && request.resource.data.grupo is string && request.resource.data.grupo.size() <= 60
+        && request.resource.data.apelidos is string && request.resource.data.apelidos.size() <= 200
+        && request.resource.data.equipamento is string && request.resource.data.equipamento.size() <= 80
+        && request.resource.data.descricao is string && request.resource.data.descricao.size() <= 1000
+        && request.resource.data.video is string && request.resource.data.video.size() <= 500
+        && (request.resource.data.baseNome == null || (request.resource.data.baseNome is string && request.resource.data.baseNome.size() <= 120))
+        && request.resource.data.excluido is bool
+        && request.resource.data.donoUid == request.auth.uid;
+      allow update: if (isAdmin() || resource.data.donoUid == request.auth.uid)
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.donoUid == resource.data.donoUid
+        && request.resource.data.keys().hasOnly(['id', 'nome', 'grupo', 'apelidos', 'equipamento', 'descricao', 'video', 'baseNome', 'excluido', 'donoUid', 'donoId', 'criadoEm', 'atualizadoEm'])
+        && request.resource.data.nome is string && request.resource.data.nome.size() > 0 && request.resource.data.nome.size() <= 120
+        && request.resource.data.grupo is string && request.resource.data.grupo.size() <= 60
+        && request.resource.data.apelidos is string && request.resource.data.apelidos.size() <= 200
+        && request.resource.data.equipamento is string && request.resource.data.equipamento.size() <= 80
+        && request.resource.data.descricao is string && request.resource.data.descricao.size() <= 1000
+        && request.resource.data.video is string && request.resource.data.video.size() <= 500
+        && request.resource.data.excluido is bool;
+      allow delete: if isAdmin() || resource.data.donoUid == request.auth.uid;
     }
 
     match /{document=**} {
