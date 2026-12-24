@@ -24,6 +24,18 @@ a{color:var(--accent);font-weight:600}
 .btn:disabled{opacity:.5}.btn.ghost{background:var(--surface);border-color:var(--border);color:var(--text)}
 .btn.danger{background:var(--danger-soft);color:var(--danger)}.btn.small{padding:6px 12px;min-height:2.25rem;font-size:14px}
 .btn.block{width:100%}
+.btn svg,a.btn svg{width:22px;height:22px;flex-shrink:0}
+.btn.small{min-height:2.75rem;padding:8px 14px}
+.btn.small svg{width:22px;height:22px}
+.btn.icon-btn{width:44px;height:44px;min-width:44px;padding:0;border-radius:999px;flex-shrink:0}
+.btn.icon-btn svg{width:24px;height:24px}
+header.top .btn svg{color:#e8c33c}
+input.search{padding-left:46px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9a227' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.8-3.8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:14px center;background-size:22px 22px}
+.check-ic{display:inline-flex;vertical-align:-5px;color:var(--ok)}
+.check-ic svg{width:22px;height:22px}
+.chips button{display:inline-flex;align-items:center;gap:7px;min-height:2.75rem}
+.chips button svg{width:20px;height:20px;flex-shrink:0}
+details>summary svg{width:20px;height:20px;vertical-align:-4px;margin-right:6px;color:var(--accent)}
 .input{width:100%;border-radius:12px;border:1px solid var(--border);background:var(--surface2);padding:10px 12px;outline:none}
 .input:focus{border-color:var(--accent)}
 label.f{display:block}label.f>span{display:block;font-size:14px;font-weight:600;color:var(--dim);margin-bottom:4px}
@@ -44,12 +56,12 @@ header.top .gear.on{color:#e8c33c;border-color:rgba(232,195,60,.55)}
 header.top .in{max-width:1060px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
 .logo{height:44px;width:auto;max-width:150px;object-fit:contain}
 nav.tabs{display:none;gap:6px;overflow-x:auto;padding:6px;max-width:1060px;margin:12px auto 0;scrollbar-width:none;background:#141310;border:1px solid #2b2921;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-nav.tabs button{flex:1;border:1px solid transparent;background:transparent;border-radius:999px;padding:7px 10px;font-weight:700;white-space:nowrap;color:#cfc7ae;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px}
+nav.tabs button{flex:1;border:1px solid transparent;background:transparent;border-radius:999px;padding:7px 10px;font-weight:800;white-space:nowrap;color:#efe8d2;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px}
 nav.tabs .ic,nav.bottom .ic{display:flex;line-height:0}
-nav.tabs .ic svg,nav.bottom .ic svg{width:22px;height:22px}
+nav.tabs .ic svg,nav.bottom .ic svg{width:25px;height:25px;flex-shrink:0}
 nav.tabs button.on{background:rgba(201,162,39,.14);color:#e8c33c;border-color:rgba(232,195,60,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
 nav.bottom{position:fixed;left:50%;transform:translateX(-50%);width:min(680px,calc(100% - 24px));bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;display:flex;background:rgba(20,19,16,.72);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.22);border-radius:30px;padding:6px;box-shadow:0 14px 36px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25)}
-nav.bottom button{flex:1;background:none;border:none;font-size:11px;font-weight:700;color:#cfc7ae;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border-radius:24px}
+nav.bottom button{flex:1;background:none;border:none;font-size:11.5px;font-weight:800;color:#efe8d2;min-height:3.4rem;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border-radius:24px}
 nav.bottom button.on{color:#e8c33c;background:rgba(201,162,39,.14);box-shadow:inset 0 0 0 1px rgba(232,195,60,.55),inset 0 1px 0 rgba(255,255,255,.18)}
 @media(max-width:760px){.wrap{padding-bottom:128px}}
 .modal-bg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
@@ -73,7 +85,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;b
 .hero{background:#111;color:#f2eee3;border-radius:20px;padding:22px;text-align:center}
 .hero img{height:96px;max-width:260px;object-fit:contain}
 .hero .dim{color:#a79d87}
-.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:6px 12px;font-weight:700;color:var(--text)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:8px 14px;font-weight:700;color:var(--text)}
 .chips button.on{background:var(--accent);color:var(--on-accent)}
 details>summary{cursor:pointer;font-weight:700;padding:8px 0}
 pre.rules{white-space:pre-wrap;word-break:break-word;font-size:11px;background:var(--surface2);border-radius:12px;padding:12px;max-height:300px;overflow:auto}
@@ -87,8 +99,8 @@ nav.bottom::-webkit-scrollbar{display:none}
 .side-brand img{height:72px;max-width:190px;object-fit:contain;filter:drop-shadow(0 6px 18px rgba(201,162,39,.35))}
 .side-brand .nome{font-family:"Archivo",system-ui,sans-serif;font-weight:800;font-size:19px;color:#f2eee3;letter-spacing:.2px}
 .side-brand .sub{font-size:12px;line-height:1.45;color:#a79d87}
-nav.bottom button{flex:none;flex-direction:row;justify-content:flex-start;gap:13px;padding:12px 14px;border-radius:14px;font-size:15px;color:#cfc7ae;text-align:left;transition:background .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease}
-nav.bottom button .ic svg{width:23px;height:23px}
+nav.bottom button{flex:none;flex-direction:row;justify-content:flex-start;gap:13px;padding:12px 14px;border-radius:14px;font-size:15px;color:#efe8d2;text-align:left;transition:background .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease}
+nav.bottom button .ic svg{width:25px;height:25px}
 nav.bottom button:hover{background:rgba(255,255,255,.07);color:#f2eee3;transform:translateX(3px)}
 nav.bottom button:focus-visible{outline:2px solid #e8c33c;outline-offset:2px}
 nav.bottom button.on{color:#e8c33c;background:linear-gradient(90deg,rgba(201,162,39,.22),rgba(201,162,39,.07));box-shadow:inset 0 0 0 1px rgba(232,195,60,.5),inset 3px 0 0 #e8c33c}
@@ -99,8 +111,9 @@ nav.bottom button.side-only{display:flex}
 .side-user .unome{font-weight:700;font-size:14px;color:#f2eee3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .side-user .upapel{font-size:12px;color:#a79d87}
 .side-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.side-actions button{flex:none;flex-direction:row;justify-content:center;gap:6px;padding:9px 6px;font-size:13px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04)}
+.side-actions button{flex:none;flex-direction:row;justify-content:center;gap:7px;padding:10px 6px;font-size:13.5px;color:#efe8d2;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04)}
 .side-actions button:hover{transform:none}
+.side-actions button svg{width:22px;height:22px;color:#e8c33c;flex-shrink:0}
 .wrap.logged{max-width:1240px;margin-left:calc(272px + max(0px,(100vw - 272px - 1240px)/2));margin-right:auto;padding:30px 34px 52px}
 main.wrap.logged>h1{font-size:30px!important;letter-spacing:-.3px}
 .card{transition:box-shadow .2s ease,transform .2s ease}
@@ -381,15 +394,31 @@ function badge(text,tone){ return '<span class="badge '+(tone||"")+'">'+esc(text
 function field(label,inner){ return '<label class="f"><span>'+esc(label)+'</span>'+inner+'</label>'; }
 function inp(name,label,attrs){ return field(label,'<input class="input" name="'+name+'" aria-label="'+esc(label)+'" '+(attrs||"")+'>'); }
 function openModal(title,bodyHtml,onSubmit){ const m=$("#modal");
-  m.innerHTML='<div class="modal-bg" role="dialog" aria-label="'+esc(title)+'"><div class="modal"><div class="spread"><h2 style="font-size:20px">'+esc(title)+'</h2><button type="button" class="btn ghost small" data-close aria-label="Fechar">✕</button></div><div class="mt">'+bodyHtml+'</div></div></div>';
+  m.innerHTML='<div class="modal-bg" role="dialog" aria-label="'+esc(title)+'"><div class="modal"><div class="spread"><h2 style="font-size:20px">'+esc(title)+'</h2><button type="button" class="btn ghost icon-btn" data-close aria-label="Fechar" title="Fechar">'+icon("fechar")+'</button></div><div class="mt">'+bodyHtml+'</div></div></div>';
   m.querySelector("[data-close]").onclick=closeModal; m.querySelector(".modal-bg").addEventListener("click",e=>{ if(e.target.classList.contains("modal-bg"))closeModal(); });
   const form=m.querySelector("form"); if(form&&onSubmit)form.addEventListener("submit",async e=>{ e.preventDefault(); const btn=form.querySelector("[type=submit]"); if(btn)btn.disabled=true;
     try{ await onSubmit(new FormData(form),form); }catch(err){ const box=form.querySelector(".form-err"); if(box)box.textContent=friendlyError(err); else notice(friendlyError(err)); if(btn)btn.disabled=false; } });
   return m; }
 function closeModal(){ $("#modal").innerHTML=""; }
-function confirmModal(title,text,confirmLabel,fn){ openModal(title,'<p>'+esc(text)+'</p><div class="grid g2 mt"><button type="button" class="btn ghost" data-close2>Cancelar</button><button type="button" class="btn danger" id="cf-ok">'+esc(confirmLabel)+'</button></div>');
+function confirmModal(title,text,confirmLabel,fn){ openModal(title,'<p>'+esc(text)+'</p><div class="grid g2 mt"><button type="button" class="btn ghost" data-close2>'+icon("fechar")+' Cancelar</button><button type="button" class="btn danger" id="cf-ok">'+esc(confirmLabel)+'</button></div>');
   $("#modal [data-close2]").onclick=closeModal; $("#cf-ok").onclick=async()=>{ try{ await fn(); closeModal(); }catch(e){ notice(friendlyError(e)); } }; }
 const ICONS={
+lapis:'<path d="M16.8 4.2a2.3 2.3 0 0 1 3.2 3.2L8.5 19l-4.2 1.2L5.5 16z"/><path d="m14.5 6.5 3 3"/>',
+lixeira:'<path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/><path d="M10 11v5M14 11v5"/>',
+mais:'<path d="M12 5v14M5 12h14"/>',
+check:'<path d="m4.5 12.5 5 5L19.5 7"/>',
+fechar:'<path d="M6 6l12 12M18 6L6 18"/>',
+voltar:'<path d="M19 12H5"/><path d="m11 6-6 6 6 6"/>',
+play:'<circle cx="12" cy="12" r="8.5"/><path d="M10 8.8v6.4L15.4 12z"/>',
+chat:'<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M8.8 10.2c.3 2.6 2.4 4.7 5 5"/>',
+instagram:'<rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17" cy="7" r="1.1" fill="currentColor" stroke="none"/>',
+camera:'<path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2L9.5 4.5h5L16.5 7h2A1.5 1.5 0 0 1 20 8.5v9A1.5 1.5 0 0 1 18.5 19h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.6"/>',
+lua:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>',
+sair:'<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M3.5 12H15"/><path d="m11 7.5 4.5 4.5L11 16.5"/>',
+copiar:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" transform="translate(2 2)"/>',
+olho:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3.2"/>',
+enviar:'<path d="M21 3 10.5 13.5"/><path d="M21 3l-6.8 18-3.7-7.5L3 9.8z"/>',
+lista:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 4.8M3.5 12l1.2 1.2L7 10.8M3.5 18l1.2 1.2L7 16.8"/>',
 casa:'<path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 9.5V20h11V9.5"/><path d="M10 20v-5h4v5"/>',
 pessoas:'<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><path d="M15.5 5.6a3.2 3.2 0 0 1 0 5.8"/><path d="M17.8 15.3c1.5.7 2.4 2.1 2.7 4.2"/>',
 pessoaMais:'<circle cx="10" cy="8.5" r="3.4"/><path d="M4.5 20c.6-3.4 2.8-5 5.5-5 1.6 0 3 .6 4 1.7"/><path d="M18.5 14.5v6M15.5 17.5h6"/>',
@@ -398,11 +427,11 @@ halter:'<path d="M7 8v8M4 10v4M17 8v8M20 10v4M7 12h10"/>',
 calendario:'<rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><path d="m9.2 15.2 2 2 3.8-4"/>',
 prancheta:'<rect x="6" y="4.5" width="12" height="16.5" rx="2"/><path d="M9.5 4.5a2.5 2.5 0 0 1 5 0"/><path d="M9.5 11h5M9.5 14.5h5M9.5 18h3"/>',
 engrenagem:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>'};
-function icon(n){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||"")+'</svg>'; }
+function icon(n){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||"")+'</svg>'; }
 function headerHtml(subtitle){ return '<header class="top'+(S.user?' logged':'')+'"><div class="in"><img class="logo" alt="Academia Performance" src="'+logoSrc()+'"><div class="grow"><div class="bold trunc">'+esc(GYM.nome)+'</div><div class="tiny dim trunc">'+esc(subtitle||GYM.horario)+'</div></div>'
   +(S.role==="equipe"&&isAdmin()?'<button type="button" class="btn ghost gear no-print'+(S.tab==="config"?" on":"")+'" data-tab="config" aria-label="Configurações" title="Configurações">'+icon("engrenagem")+'</button>':"")
-  +'<button type="button" class="btn ghost small no-print" data-act="theme" aria-label="Alternar tema claro e escuro">◐ Tema</button>'
-  +(S.user?'<button type="button" class="btn ghost small no-print" data-act="logout">Sair</button>':"")+'</div></header>'; }
+  +'<button type="button" class="btn ghost small no-print" data-act="theme" aria-label="Alternar tema claro e escuro">'+icon("lua")+' Tema</button>'
+  +(S.user?'<button type="button" class="btn ghost small no-print" data-act="logout">'+icon("sair")+' Sair</button>':"")+'</div></header>'; }
 function tabsHtml(tabs,current,attr){ const btn=t=>'<button type="button" data-'+attr+'="'+t[0]+'" class="'+(current===t[0]?"on":"")+'"'+(current===t[0]?' aria-current="page"':"")+'>'+'<span class="ic">'+icon(t[2])+'</span><span>'+esc(t[1])+'</span></button>';
   const equipe=attr==="tab"; const pessoa=equipe?me():(S.alunos&&S.alunos[0]);
   const nome=pessoa?pessoa.nome:""; const papel=equipe?(isAdmin()?"Administrador":"Personal"):"Aluno";
@@ -412,7 +441,7 @@ function tabsHtml(tabs,current,attr){ const btn=t=>'<button type="button" data-'
     +'<div class="side-brand"><img alt="Logo Academia Performance" src="'+logoSrc()+'"><div class="nome">'+esc(GYM.nome)+'</div><div class="sub">'+esc(GYM.horario)+'<br>'+esc(GYM.endereco)+'</div></div>'
     +tabs.map(btn).join("")+config
     +'<div class="side-foot"><div class="side-user">'+avatar+'<div class="grow"><div class="unome">'+esc(nome)+'</div><div class="upapel">'+papel+'</div></div></div>'
-    +'<div class="side-actions"><button type="button" data-act="theme" aria-label="Alternar tema claro e escuro">◐ Tema</button><button type="button" data-act="logout">Sair</button></div></div>'
+    +'<div class="side-actions"><button type="button" data-act="theme" aria-label="Alternar tema claro e escuro">'+icon("lua")+' Tema</button><button type="button" data-act="logout">'+icon("sair")+' Sair</button></div></div>'
     +'</nav>'; }
 function lineChart(points,unit){ if(points.length<2)return '<p class="dim small">Registre pelo menos duas avaliações para ver o gráfico.</p>';
   const vals=points.map(p=>p.value),min=Math.min.apply(null,vals),max=Math.max.apply(null,vals),pad=(max-min)*0.15||1;
@@ -422,7 +451,7 @@ function lineChart(points,unit){ if(points.length<2)return '<p class="dim small"
 let timerState={left:0,total:0,int:null};
 function timerHtml(){ return '<div class="card"><h3>Cronômetro de descanso</h3><div class="timer" id="timer-display">00:00</div><div class="wrapflex" style="justify-content:center">'
   +[30,45,60,90,120].map(s=>'<button type="button" class="btn ghost small" data-timer="'+s+'">'+s+'s</button>').join("")
-  +'<button type="button" class="btn danger small" data-timer="0">Parar</button></div></div>'; }
+  +'<button type="button" class="btn danger small" data-timer="0">'+icon("fechar")+' Parar</button></div></div>'; }
 function startTimer(sec){ clearInterval(timerState.int); timerState.left=sec; const show=()=>{ const el=$("#timer-display"); if(el)el.textContent=String(Math.floor(timerState.left/60)).padStart(2,"0")+":"+String(timerState.left%60).padStart(2,"0"); }; show();
   if(sec>0)timerState.int=setInterval(()=>{ timerState.left--; show(); if(timerState.left<=0){ clearInterval(timerState.int); notice("Descanso acabou. Bora para a próxima série!"); try{navigator.vibrate&&navigator.vibrate(200);}catch(e){} } },1000); }
 
@@ -430,11 +459,11 @@ function entryHtml(){ const tab=S.entryTab==="aluno"?"aluno":"equipe";
   let body="";
   if(tab==="equipe")body='<form id="form-equipe" class="grid">'+inp("email","E-mail da equipe",'type="email" required autocomplete="email" placeholder="voce@exemplo.com"')
     +inp("senha","Senha",'type="password" required autocomplete="current-password"')
-    +'<p class="err form-err"></p><button class="btn block" type="submit">Entrar</button>'
-    +'<button type="button" class="btn ghost block" id="btn-reset">Esqueci minha senha</button></form>'
-    +(S.installed===false?'<div class="card mt"><h3>Primeira instalação</h3><p class="small dim">Nenhum administrador criado ainda neste banco.</p><button type="button" class="btn block mt" id="btn-criar-admin">Criar administrador</button></div>':"");
+    +'<p class="err form-err"></p><button class="btn block" type="submit">'+icon("sair")+' Entrar</button>'
+    +'<button type="button" class="btn ghost block" id="btn-reset">'+icon("chat")+' Esqueci minha senha</button></form>'
+    +(S.installed===false?'<div class="card mt"><h3>Primeira instalação</h3><p class="small dim">Nenhum administrador criado ainda neste banco.</p><button type="button" class="btn block mt" id="btn-criar-admin">'+icon("mais")+' Criar administrador</button></div>':"");
   else if(tab==="aluno")body='<form id="form-aluno" class="grid">'+inp("cpf","CPF",'inputmode="numeric" required maxlength="14" placeholder="000.000.000-00" autocomplete="off"')
-    +inp("nascimento","Data de nascimento",'inputmode="numeric" required maxlength="10" placeholder="dd/mm/aaaa" autocomplete="bday"')+'<p class="err form-err"></p><button class="btn block" type="submit">Entrar na área do aluno</button>'
+    +inp("nascimento","Data de nascimento",'inputmode="numeric" required maxlength="10" placeholder="dd/mm/aaaa" autocomplete="bday"')+'<p class="err form-err"></p><button class="btn block" type="submit">'+icon("sair")+' Entrar na área do aluno</button>'
     +'<p class="tiny dim">Use o CPF e a data de nascimento cadastrados pela academia. Sem instalar aplicativo.</p></form>';
   return headerHtml()+'<main class="wrap"><div class="hero"><img alt="Logo Academia Performance" src="'+logoSrc()+'"><h1 style="font-size:26px">Academia Performance</h1><p class="dim small">'+esc(GYM.horario)+'<br>'+esc(GYM.endereco)+' · <a href="'+GYM.instagramUrl+'" target="_blank" rel="noopener">'+esc(GYM.instagram)+'</a></p></div>'
   +'<div class="card mt2" style="max-width:520px;margin-left:auto;margin-right:auto"><div class="chips" role="tablist">'
@@ -450,7 +479,7 @@ function bindEntry(){ document.querySelectorAll("[data-entry]").forEach(b=>b.onc
     if(!birth){ fa.querySelector(".form-err").textContent="Data de nascimento inválida: digite só os números, dia/mês/ano (ex.: 15/03/1990)."; return; }
     const btn=fa.querySelector("button[type=submit]"); if(btn){btn.disabled=true;btn.textContent="Entrando…";}
     try{ const cred=await studentCredentials(cpf,birth); await withTimeout(auth.signInWithEmailAndPassword(cred.email,cred.password),20000,"demorou"); if(document.activeElement)document.activeElement.blur(); }catch(err){ fa.querySelector(".form-err").textContent=(err&&/demorou/.test(err.message||""))?"O login demorou demais. Confira a internet e tente de novo.":"CPF ou data de nascimento não conferem, ou o acesso ainda não foi liberado pela academia."; if(btn){btn.disabled=false;btn.textContent="Entrar na área do aluno";} } }; }
-  const ba=$("#btn-criar-admin"); if(ba)ba.onclick=()=>{ openModal("Criar administrador",'<form class="grid">'+inp("nome","Seu nome",'required maxlength="120"')+inp("email","E-mail",'type="email" required')+inp("senha","Senha (mín. 6)",'type="password" required minlength="6"')+'<p class="err form-err"></p><button class="btn block" type="submit">Criar administrador</button></form>',
+  const ba=$("#btn-criar-admin"); if(ba)ba.onclick=()=>{ openModal("Criar administrador",'<form class="grid">'+inp("nome","Seu nome",'required maxlength="120"')+inp("email","E-mail",'type="email" required')+inp("senha","Senha (mín. 6)",'type="password" required minlength="6"')+'<p class="err form-err"></p><button class="btn block" type="submit">'+icon("mais")+' Criar administrador</button></form>',
     async fd=>{ const cred=await auth.createUserWithEmailAndPassword(String(fd.get("email")).trim(),String(fd.get("senha"))); const batch=db.batch();
       batch.set(db.collection("usuarios").doc(cred.user.uid),{id:newId(),uid:cred.user.uid,nome:String(fd.get("nome")).trim(),email:String(fd.get("email")).trim().toLowerCase(),papel:"administrador",telefone:"",cref:"",especialidade:"",fotoImagemId:null,ativo:true,criadoEm:nowMs(),atualizadoEm:nowMs()});
       batch.set(db.collection("configuracoes").doc("instalacao"),{adminUid:cred.user.uid,regrasVersao:RULES_VERSION,criadoEm:nowMs()});
@@ -461,8 +490,8 @@ function studentCard(st){ const mine=canEdit(st); const last=assessmentsOf(st.id
   +esc(st.objetivo||"Sem objetivo")+" · "+esc(st.responsavelNome||"Sem responsável")+'</div><div class="wrapflex mt" style="margin-top:6px">'
   +(st.ativo===false?badge("Inativo","dim"):badge("Ativo","ok"))+(mine?badge("Seu aluno"):badge("De outro personal","dim"))
   +(last?badge("Aval. "+fmtDate(last.data),"dim"):badge("Sem avaliação","warn"))
-  +'</div></div></div><div class="grid g2 mt"><button type="button" class="btn ghost small" data-open-student="'+st.id+'">Abrir ficha</button>'
-  +(mine&&st.telefone?'<a class="btn ghost small" target="_blank" rel="noopener" href="'+whatsappLink(st.telefone,"Olá, "+st.nome.split(" ")[0]+"! Aqui é da Academia Performance.")+'">WhatsApp</a>':'<button type="button" class="btn ghost small" data-open-student="'+st.id+'">Ver evolução</button>')
+  +'</div></div></div><div class="grid g2 mt"><button type="button" class="btn ghost small" data-open-student="'+st.id+'">'+icon("olho")+' Abrir ficha</button>'
+  +(mine&&st.telefone?'<a class="btn ghost small" target="_blank" rel="noopener" href="'+whatsappLink(st.telefone,"Olá, "+st.nome.split(" ")[0]+"! Aqui é da Academia Performance.")+'">'+icon("chat")+' WhatsApp</a>':'<button type="button" class="btn ghost small" data-open-student="'+st.id+'">'+icon("olho")+' Ver evolução</button>')
   +'</div></div>'; }
 function painelHtml(){ const ativos=S.alunos.filter(a=>a.ativo!==false); const meus=S.alunos.filter(a=>canEdit(a)&&a.ativo!==false);
   const hoje=todayStr(); const treinosHoje=S.checklist.filter(c=>c.data===hoje).length;
@@ -481,8 +510,8 @@ function alunosHtml(){ const q=S.search.toLowerCase();
   if(S.filter==="meus")list=list.filter(a=>canEdit(a)); if(S.filter==="ativos")list=list.filter(a=>a.ativo!==false);
   if(S.filter==="inativos")list=list.filter(a=>a.ativo===false); if(S.filter==="sem-avaliacao")list=list.filter(a=>assessmentsOf(a.id).length===0);
   list=list.sort((a,b)=>a.nome.localeCompare(b.nome));
-  return '<div class="spread"><h1 style="font-size:24px">Alunos</h1><button type="button" class="btn" id="btn-novo-aluno">+ Novo aluno</button></div>'
-  +'<div class="mt"><input class="input" id="busca-aluno" aria-label="Buscar aluno" placeholder="Buscar aluno pelo nome…" value="'+esc(S.search)+'"></div>'
+  return '<div class="spread"><h1 style="font-size:24px">Alunos</h1><button type="button" class="btn" id="btn-novo-aluno">'+icon("mais")+' Novo aluno</button></div>'
+  +'<div class="mt"><input class="input search" id="busca-aluno" aria-label="Buscar aluno" placeholder="Buscar aluno pelo nome…" value="'+esc(S.search)+'"></div>'
   +'<div class="chips mt">'+[["todos","Todos"],["meus","Meus alunos"],["ativos","Ativos"],["inativos","Inativos"],["sem-avaliacao","Sem avaliação"]].map(f=>'<button type="button" data-filter="'+f[0]+'" class="'+(S.filter===f[0]?"on":"")+'">'+f[1]+'</button>').join("")+'</div>'
   +'<div class="grid g2desk cards-desk mt">'+(list.length?list.map(studentCard).join(""):'<div class="card"><p class="dim">Nenhum aluno encontrado.</p></div>')+'</div>'; }
 function studentFormModal(st){ const mine=!st||canEdit(st); const cpf=st?cpfOf(st):null;
@@ -499,7 +528,7 @@ function studentFormModal(st){ const mine=!st||canEdit(st); const cpf=st?cpfOf(s
   +field("Nível",'<select class="input" name="nivel" aria-label="Nível">'+["Iniciante","Intermediário","Avançado"].map(o=>'<option'+(v.nivel===o?" selected":"")+'>'+o+'</option>').join("")+'</select>')+'</div>'
   +(!st&&isAdmin()?field("Personal responsável",'<select class="input" name="personalUid" aria-label="Personal responsável"><option value="">Eu (administrador)</option>'+personais.map(p=>'<option value="'+p.uid+'">'+esc(p.nome)+'</option>').join("")+'</select>'):"")
   +field("Observações",'<textarea class="input" name="observacoes" aria-label="Observações" rows="2">'+esc(v.observacoes||"")+'</textarea>')
-  +'<p class="tiny dim">Com CPF + nascimento, o acesso do aluno (área do aluno) é criado automaticamente.</p><p class="err form-err"></p><button class="btn block" type="submit">Salvar aluno</button></form>',
+  +'<p class="tiny dim">Com CPF + nascimento, o acesso do aluno (área do aluno) é criado automaticamente.</p><p class="err form-err"></p><button class="btn block" type="submit">'+icon("check")+' Salvar aluno</button></form>',
   async fd=>{ const id=await saveStudent({id:st?st.id:null,nome:String(fd.get("nome")),sexo:String(fd.get("sexo")),nascimento:String(fd.get("nascimento")||"")||null,cpf:String(fd.get("cpf")||""),telefone:String(fd.get("telefone")||""),email:String(fd.get("email")||""),objetivo:String(fd.get("objetivo")),nivel:String(fd.get("nivel")),observacoes:String(fd.get("observacoes")||""),personalUid:String(fd.get("personalUid")||"")||null,origemCadastro:"equipe"});
     closeModal(); S.studentId=id; S.sub="resumo"; notice("Aluno salvo."); render(); }); }
 
@@ -514,7 +543,7 @@ function detailHtml(st){ const mine=canEdit(st); const cpf=cpfOf(st),cod=codigoO
       ["Área do aluno",st.acessoUid&&st.ativo!==false?"Ativa (CPF + nascimento)":"Inativa — cadastre CPF + nascimento"],
       ["Observações",st.observacoes||"—"]]
       .map(r=>'<tr><td class="dim">'+r[0]+'</td><td class="bold">'+esc(r[1])+'</td></tr>').join("")+'</table>'
-    +(mine&&st.telefone?'<a class="btn ghost block mt" target="_blank" rel="noopener" href="'+whatsappLink(st.telefone,"Olá, "+st.nome.split(" ")[0]+"! Sua área do aluno da Academia Performance: "+location.origin+location.pathname+" — entre com seu CPF e data de nascimento.")+'">Enviar acesso no WhatsApp</a>':"")
+    +(mine&&st.telefone?'<a class="btn ghost block mt" target="_blank" rel="noopener" href="'+whatsappLink(st.telefone,"Olá, "+st.nome.split(" ")[0]+"! Sua área do aluno da Academia Performance: "+location.origin+location.pathname+" — entre com seu CPF e data de nascimento.")+'">'+icon("chat")+' Enviar acesso no WhatsApp</a>':"")
     +'</div><div class="card"><h3>Última avaliação</h3>'+(comp?'<div class="grid g2 mt">'
       +[["Peso",comp.weightKg!=null?comp.weightKg.toLocaleString("pt-BR")+" kg":"—"],["IMC",comp.imc!=null?comp.imc.toFixed(1)+" · "+imcClass(comp.imc):"—"],
         ["% Gordura",comp.bodyFat!=null?comp.bodyFat.toFixed(1)+"%":"—"],["Massa magra",comp.leanMass!=null?comp.leanMass.toFixed(1)+" kg":"—"]]
@@ -524,15 +553,15 @@ function detailHtml(st){ const mine=canEdit(st); const cpf=cpfOf(st),cod=codigoO
     +'</div></div>'; }
   else if(S.sub==="anamnese"){ const an=S.anamneses.find(a=>a.alunoId===st.id); const dados=an?parseJson(an.dadosJson,{}):(last?parseJson(last.dadosJson,{}).anamnese||{}:{});
     const fields=[["objetivo","Objetivo principal"],["historico","Histórico de atividade"],["lesoes","Lesões/dores"],["doencas","Doenças"],["medicamentos","Medicamentos"],["parq","PAR-Q (algum SIM?)"],["sono","Sono"],["estresse","Estresse"],["alimentacao","Alimentação"],["habitos","Hábitos (fumo/álcool)"]];
-    body='<div class="card"><div class="spread"><h3>Anamnese</h3>'+(mine?'<button type="button" class="btn small" id="btn-anamnese">Editar anamnese</button>':badge("Somente leitura","dim"))+'</div>'
+    body='<div class="card"><div class="spread"><h3>Anamnese</h3>'+(mine?'<button type="button" class="btn small" id="btn-anamnese">'+icon("lapis")+' Editar anamnese</button>':badge("Somente leitura","dim"))+'</div>'
     +(Object.keys(dados).length?'<table class="mt">'+fields.filter(f=>dados[f[0]]).map(f=>'<tr><td class="dim">'+f[1]+'</td><td>'+esc(dados[f[0]])+'</td></tr>').join("")+'</table>':'<p class="dim small mt">Anamnese ainda não preenchida.</p>')+'</div>'; }
-  else if(S.sub==="avaliacoes"){ body='<div class="spread"><h3>Avaliações ('+avs.length+')</h3>'+(mine?'<button type="button" class="btn small" id="btn-nova-avaliacao">+ Nova avaliação</button>':"")+'</div><div class="grid mt">'
+  else if(S.sub==="avaliacoes"){ body='<div class="spread"><h3>Avaliações ('+avs.length+')</h3>'+(mine?'<button type="button" class="btn small" id="btn-nova-avaliacao">'+icon("mais")+' Nova avaliação</button>':"")+'</div><div class="grid mt">'
     +(avs.length?avs.slice().reverse().map(a=>{ const c=assessmentComputed(st,a); return '<div class="card"><div class="spread"><b>'+fmtDate(a.data)+'</b>'+badge((PROTOCOLS.find(p=>p.id===c.proto)||{}).label||c.proto,"dim")+'</div>'
       +'<p class="small dim mt">Peso '+(c.weightKg!=null?c.weightKg+" kg":"—")+" · IMC "+(c.imc!=null?c.imc.toFixed(1):"—")+" · Gordura "+(c.bodyFat!=null?c.bodyFat.toFixed(1)+"%":"—")+" · Massa magra "+(c.leanMass!=null?c.leanMass.toFixed(1)+" kg":"—")+(a.avaliadorNome?" · por "+esc(a.avaliadorNome):"")+(a.proximaData?" · reavaliação "+fmtDate(a.proximaData):"")+'</p>'
       +(c.data.observacoes?'<p class="small">'+esc(c.data.observacoes)+'</p>':"")
-      +(mine?'<div class="wrapflex mt"><button type="button" class="btn ghost small" data-edit-assessment="'+a.id+'">Editar</button><button type="button" class="btn danger small" data-del-assessment="'+a.id+'">Excluir</button></div>':"")+'</div>'; }).join(""):'<div class="card"><p class="dim">Nenhuma avaliação.</p></div>')+'</div>'; }
+      +(mine?'<div class="wrapflex mt"><button type="button" class="btn ghost small" data-edit-assessment="'+a.id+'">'+icon("lapis")+' Editar</button><button type="button" class="btn danger small" data-del-assessment="'+a.id+'">'+icon("lixeira")+' Excluir</button></div>':"")+'</div>'; }).join(""):'<div class="card"><p class="dim">Nenhuma avaliação.</p></div>')+'</div>'; }
   else if(S.sub==="treino"){ const pd=planData(st.id); const ws=pd.data.workouts||[];
-    body='<div class="spread"><h3>Treino por dia da semana</h3>'+(mine?'<button type="button" class="btn small" id="btn-editar-treino">Editar treino</button>':badge("Somente leitura","dim"))+'</div>'
+    body='<div class="spread"><h3>Treino por dia da semana</h3>'+(mine?'<button type="button" class="btn small" id="btn-editar-treino">'+icon("lapis")+' Editar treino</button>':badge("Somente leitura","dim"))+'</div>'
     +(ws.length?'<div class="grid g2desk mt">'+ws.map((w,i)=>'<div class="card"><div class="spread"><b>'+esc(w.name||("Treino "+(i+1)))+'</b>'+(w.weekday!=null&&w.weekday!==""?badge(WEEK[w.weekday]):badge("Sem dia fixo","dim"))+'</div>'
       +(w.focus?'<p class="small dim">'+esc(w.focus)+'</p>':"")+'<table class="mt">'+(w.exercises||[]).map(e=>'<tr><td>'+esc(e.name)+'</td><td class="dim">'+esc(e.sets||"")+"x"+esc(e.reps||"")+(e.loadKg?" · "+esc(e.loadKg)+"kg":"")+(e.rest?" · descanso "+esc(e.rest)+"s":"")+'</td></tr>').join("")+'</table></div>').join("")+'</div>'
       :'<div class="card mt"><p class="dim">Nenhum treino montado ainda.</p></div>')
@@ -540,7 +569,7 @@ function detailHtml(st){ const mine=canEdit(st); const cpf=cpfOf(st),cod=codigoO
   else if(S.sub==="evolucao"){ const pts=k=>avs.map(a=>{const c=assessmentComputed(st,a);return c[k]!=null?{label:fmtDate(a.data).slice(0,5),value:c[k]}:null;}).filter(Boolean);
     body='<div class="grid g2desk"><div class="card"><h3>Peso (kg)</h3>'+lineChart(pts("weightKg"),"")+'</div><div class="card"><h3>% de gordura</h3>'+lineChart(pts("bodyFat"),"%")+'</div>'
     +'<div class="card"><h3>Massa magra (kg)</h3>'+lineChart(pts("leanMass"),"")+'</div><div class="card"><h3>IMC</h3>'+lineChart(pts("imc"),"")+'</div></div>'
-    +'<button type="button" class="btn block mt" id="btn-relatorio">Gerar relatório com a marca (imprimir / salvar PDF)</button>'; }
+    +'<button type="button" class="btn block mt" id="btn-relatorio">'+icon("prancheta")+' Gerar relatório com a marca (imprimir / salvar PDF)</button>'; }
   else if(S.sub==="fotos"){ const fotos=S.fotos.filter(f=>f.alunoId===st.id);
     body='<div class="card"><h3>Fotos de evolução</h3><p class="small dim">As fotos são anexadas na avaliação (frente, costas, laterais e contraídos), com autorização do aluno.</p><div class="grid g3 mt" id="fotos-grid">'
     +(fotos.length?fotos.map(f=>'<figure style="margin:0"><img class="photo" alt="Foto '+esc(f.slot)+'" data-img="'+esc(f.imagemId)+'"><figcaption class="tiny dim">'+esc((PHOTO_SLOTS.find(s=>s[0]===f.slot)||[])[1]||f.slot)+'</figcaption></figure>').join(""):'<p class="dim small">Nenhuma foto ainda.</p>')+'</div></div>'; }
@@ -550,22 +579,22 @@ function detailHtml(st){ const mine=canEdit(st); const cpf=cpfOf(st),cod=codigoO
     body='<div class="grid g3"><div class="card stat"><div class="n">'+fr.filter(f=>f.data.slice(0,7)===mes).length+'</div><div class="small dim">Presenças no mês</div></div>'
     +'<div class="card stat"><div class="n">'+treinos.filter(c=>c.data.slice(0,7)===mes).length+'</div><div class="small dim">Treinos no mês</div></div>'
     +'<div class="card stat"><div class="n">'+treinos.length+'</div><div class="small dim">Treinos concluídos (total)</div></div></div>'
-    +'<div class="grid g2desk mt"><div class="card"><div class="spread"><h3>Frequência</h3>'+(mine?'<button type="button" class="btn small" id="btn-presenca">Marcar hoje</button>':"")+'</div>'
-    +(fr.length?fr.slice(0,14).map(f=>'<p class="small mt">'+fmtDate(f.data)+" · "+(f.presente?"Presente ✓":"Falta")+'</p>').join(""):'<p class="dim small mt">Nenhuma frequência marcada pela equipe. O checklist do Treino do Dia também conta como frequência.</p>')
+    +'<div class="grid g2desk mt"><div class="card"><div class="spread"><h3>Frequência</h3>'+(mine?'<button type="button" class="btn small" id="btn-presenca">'+icon("check")+' Marcar hoje</button>':"")+'</div>'
+    +(fr.length?fr.slice(0,14).map(f=>'<p class="small mt">'+fmtDate(f.data)+" · "+(f.presente?'Presente <span class="check-ic">'+icon("check")+'</span>':"Falta")+'</p>').join(""):'<p class="dim small mt">Nenhuma frequência marcada pela equipe. O checklist do Treino do Dia também conta como frequência.</p>')
     +'</div><div class="card"><h3>Treinos concluídos</h3>'
     +(treinos.length?treinos.slice(0,14).map(c=>'<p class="small mt">'+fmtDate(c.data)+" · "+esc(c.treinoNome)+" · "+c.feitos+"/"+c.total+" exercícios</p>").join(""):'<p class="dim small mt">Nenhum treino concluído pelo aluno ainda.</p>')
     +'</div></div>'; }
-  return '<button type="button" class="btn ghost small" data-go="alunos">← Alunos</button>'
+  return '<button type="button" class="btn ghost small" data-go="alunos">'+icon("voltar")+' Alunos</button>'
   +'<div class="card mt"><div class="row">'+avatarHtml(st.nome,null,true)+'<div class="grow"><h1 style="font-size:22px">'+esc(st.nome)+'</h1><p class="small dim">'+esc(st.objetivo||"")+" · "+esc(st.responsavelNome||"Sem responsável")+'</p><div class="wrapflex" style="margin-top:6px">'
   +(st.ativo===false?badge("Inativo","dim"):badge("Ativo","ok"))+(mine?badge("Você pode editar"):badge("Somente leitura — aluno de outro personal","warn"))+'</div></div></div>'
-  +(mine?'<div class="wrapflex mt"><button type="button" class="btn ghost small" id="btn-editar-aluno">Editar cadastro</button>'
-    +(isAdmin()?'<button type="button" class="btn ghost small" id="btn-transferir">Transferir personal</button><button type="button" class="btn ghost small" id="btn-ativar">'+(st.ativo===false?"Reativar aluno":"Desativar aluno")+'</button>':"")
-    +'<button type="button" class="btn danger small" id="btn-excluir-aluno">Excluir aluno</button></div>':"")
+  +(mine?'<div class="wrapflex mt"><button type="button" class="btn ghost small" id="btn-editar-aluno">'+icon("lapis")+' Editar cadastro</button>'
+    +(isAdmin()?'<button type="button" class="btn ghost small" id="btn-transferir">'+icon("pessoaMais")+' Transferir personal</button><button type="button" class="btn ghost small" id="btn-ativar">'+icon("check")+' '+(st.ativo===false?"Reativar aluno":"Desativar aluno")+'</button>':"")
+    +'<button type="button" class="btn danger small" id="btn-excluir-aluno">'+icon("lixeira")+' Excluir aluno</button></div>':"")
   +'</div><div class="chips mt">'+subs.map(s=>'<button type="button" data-sub="'+s[0]+'" class="'+(S.sub===s[0]?"on":"")+'">'+s[1]+'</button>').join("")+'</div><div class="mt">'+body+'</div>'; }
 function anamneseModal(st){ const an=S.anamneses.find(a=>a.alunoId===st.id); const dados=an?parseJson(an.dadosJson,{}):{};
   const fields=[["objetivo","Objetivo principal","Ex.: perder 8 kg"],["historico","Histórico de atividade física","Já treinou? Por quanto tempo?"],["lesoes","Lesões, dores ou limitações","Joelho, lombar, ombro…"],["doencas","Doenças / condições de saúde","Hipertensão, diabetes, asma…"],["medicamentos","Medicamentos em uso","Nome e frequência"],["parq","PAR-Q — alguma resposta SIM?","Dor no peito, tontura, problema articular…"],["sono","Sono","Ex.: 7h por noite"],["estresse","Nível de estresse","Baixo, moderado ou alto"],["alimentacao","Alimentação atual","Refeições, restrições…"],["habitos","Hábitos (fumo, álcool)","Frequência"]];
   openModal("Anamnese — "+st.nome,'<form class="grid">'+fields.map(f=>field(f[1],'<textarea class="input" name="'+f[0]+'" aria-label="'+esc(f[1])+'" rows="2" placeholder="'+esc(f[2])+'">'+esc(dados[f[0]]||"")+'</textarea>')).join("")
-  +'<p class="err form-err"></p><button class="btn block" type="submit">Salvar anamnese</button></form>',
+  +'<p class="err form-err"></p><button class="btn block" type="submit">'+icon("check")+' Salvar anamnese</button></form>',
   async fd=>{ const obj={}; fields.forEach(f=>obj[f[0]]=String(fd.get(f[0])||"").trim());
     const data={alunoId:st.id,dadosJson:JSON.stringify(obj),responsavelUid:st.responsavelUid||null,responsavelId:st.responsavelId||null,acessoUid:st.acessoUid||null,alunoAtivo:st.ativo!==false,atualizadoEm:nowMs()};
     if(an)await db.collection("anamneses").doc(String(st.id)).update(data); else await db.collection("anamneses").doc(String(st.id)).set(Object.assign({},data,{criadoEm:nowMs()}));
@@ -589,7 +618,7 @@ function assessmentModal(st,existing){ const d=existing?parseJson(existing.dados
   +field("Observações",'<textarea class="input" name="observacoes" aria-label="Observações" rows="2">'+esc(d.observacoes||"")+'</textarea>')
   +'<h3>Fotos de evolução (opcional)</h3><div class="grid g2">'+PHOTO_SLOTS.map(s=>field(s[1],'<input class="input" type="file" accept="image/*" name="foto_'+s[0]+'" aria-label="Foto '+esc(s[1])+'">')).join("")+'</div>'
   +field("Autorização de fotos",'<label class="row small"><input type="checkbox" name="photosAuthorized" '+(d.photosAuthorized?"checked":"")+'> Aluno autorizou as fotos para acompanhamento</label>')
-  +'<p class="err form-err"></p><button class="btn block" type="submit">Salvar avaliação e calcular</button></form>',
+  +'<p class="err form-err"></p><button class="btn block" type="submit">'+icon("check")+' Salvar avaliação e calcular</button></form>',
   async (fd,form)=>{ const weight=num(fd.get("weightKg")),height=num(fd.get("heightCm"));
     if(weight<20||height<80)throw new Error("Informe peso (kg) e altura (cm) válidos.");
     const protocolo=String(fd.get("protocolo")); const age=ageFrom(st.nascimento); const imc=weight/Math.pow(height/100,2);
@@ -621,9 +650,9 @@ function workoutEditorModal(st,initial){ const pd=planData(st.id); let workouts=
       +'<div style="width:76px">'+field("Reps",'<input class="input" data-w="'+wi+'" data-e="'+ei+'" data-k="reps" aria-label="Repetições" value="'+esc(e.reps||"")+'">')+'</div>'
       +'<div style="width:76px">'+field("Carga kg",'<input class="input" data-w="'+wi+'" data-e="'+ei+'" data-k="loadKg" aria-label="Carga" value="'+esc(e.loadKg||"")+'">')+'</div>'
       +'<div style="width:76px">'+field("Desc. s",'<input class="input" data-w="'+wi+'" data-e="'+ei+'" data-k="rest" aria-label="Descanso" value="'+esc(e.rest||"")+'">')+'</div>'
-      +'<button type="button" class="btn danger small" data-del-ex="'+wi+":"+ei+'" aria-label="Remover exercício">✕</button></div>').join("")+'</div>'
-    +'<div class="wrapflex mt"><button type="button" class="btn ghost small" data-add-ex="'+wi+'">+ Exercício</button><button type="button" class="btn ghost small" data-catalog="'+wi+'">Catálogo (apelido)</button>'
-    +'<button type="button" class="btn ghost small" data-save-template="'+wi+'">Salvar como padrão</button><button type="button" class="btn danger small" data-del-workout="'+wi+'">Remover treino</button></div>'
+      +'<button type="button" class="btn danger icon-btn" data-del-ex="'+wi+":"+ei+'" aria-label="Remover exercício" title="Remover exercício">'+icon("lixeira")+'</button></div>').join("")+'</div>'
+    +'<div class="wrapflex mt"><button type="button" class="btn ghost small" data-add-ex="'+wi+'">'+icon("mais")+' Exercício</button><button type="button" class="btn ghost small" data-catalog="'+wi+'">'+icon("lista")+' Catálogo (apelido)</button>'
+    +'<button type="button" class="btn ghost small" data-save-template="'+wi+'">'+icon("check")+' Salvar como padrão</button><button type="button" class="btn danger small" data-del-workout="'+wi+'">'+icon("lixeira")+' Remover treino</button></div>'
     +'<div class="mt" data-templates="'+wi+'"></div></div>').join("");
     box.querySelectorAll("[data-w]").forEach(el=>el.oninput=()=>{ const wi=Number(el.dataset.w),k=el.dataset.k;
       if(el.dataset.e!=null)workouts[wi].exercises[Number(el.dataset.e)][k]=el.value; else workouts[wi][k]=k==="weekday"?(el.value===""?null:Number(el.value)):el.value; });
@@ -634,10 +663,10 @@ function workoutEditorModal(st,initial){ const pd=planData(st.id); let workouts=
     box.querySelectorAll("[data-save-template]").forEach(b=>b.onclick=async()=>{ const w=workouts[Number(b.dataset.saveTemplate)]; const id=newId();
       try{ await db.collection("padroesTreino").doc(String(id)).set({id,nome:w.name||"Padrão",titulo:w.focus||w.name||"",exerciciosJson:JSON.stringify(w.exercises||[]),donoUid:me().uid,donoId:me().id,criadoEm:nowMs(),atualizadoEm:nowMs()}); notice("Padrão salvo."); }catch(e){ notice(friendlyError(e)); } });
     box.querySelectorAll("[data-templates]").forEach(slot=>{ const wi=Number(slot.dataset.templates); const all=S.padroes.concat(SUGGESTED.map((t,i)=>({id:"sug"+i,nome:t.name,titulo:t.title,exerciciosJson:JSON.stringify(t.exercises),sugerido:true})));
-      slot.innerHTML='<details><summary class="small">Aplicar padrão de treino</summary><div class="wrapflex mt">'+all.map(t=>'<button type="button" class="btn ghost small" data-apply-template="'+wi+":"+t.id+'">'+esc(t.nome)+'</button>').join("")+'</div></details>';
+      slot.innerHTML='<details><summary class="small">'+icon("lista")+' Aplicar padrão de treino</summary><div class="wrapflex mt">'+all.map(t=>'<button type="button" class="btn ghost small" data-apply-template="'+wi+":"+t.id+'">'+esc(t.nome)+'</button>').join("")+'</div></details>';
       slot.querySelectorAll("[data-apply-template]").forEach(b=>b.onclick=()=>{ const tid=b.dataset.applyTemplate.split(":")[1]; const t=all.find(x=>String(x.id)===tid); if(t){ workouts[wi].exercises=parseJson(t.exerciciosJson,[]); if(t.titulo)workouts[wi].focus=t.titulo; draw(); } }); }); };
-  openModal("Treino — "+st.nome,'<div class="grid" id="workouts-box"></div><button type="button" class="btn ghost block mt" id="btn-add-workout">+ Adicionar treino (outro dia)</button>'
-  +'<p class="err form-err mt"></p><button type="button" class="btn block mt" id="btn-save-plan">Salvar treino</button>');
+  openModal("Treino — "+st.nome,'<div class="grid" id="workouts-box"></div><button type="button" class="btn ghost block mt" id="btn-add-workout">'+icon("mais")+' Adicionar treino (outro dia)</button>'
+  +'<p class="err form-err mt"></p><button type="button" class="btn block mt" id="btn-save-plan">'+icon("check")+' Salvar treino</button>');
   draw(); $("#btn-add-workout").onclick=()=>{ workouts.push({name:"Treino "+String.fromCharCode(65+workouts.length),focus:"",weekday:null,exercises:[]}); draw(); };
   $("#btn-save-plan").onclick=async()=>{ try{ const data=Object.assign({},pd.data,{goal:st.objetivo||pd.data.goal||"",level:st.nivel||pd.data.level||"",daysPerWeek:workouts.length,split:pd.data.split||"",weeks:pd.data.weeks||"",deload:!!pd.data.deload,workouts,aerobic:pd.data.aerobic||{type:"",minutes:"",timesPerWeek:"",intensity:""},warmup:pd.data.warmup||"",notes:pd.data.notes||""});
     await savePlan(st,data); closeModal(); notice("Treino salvo."); }catch(e){ notice(friendlyError(e)); } }; }
@@ -687,10 +716,10 @@ function openVideoModal(nome,url){ let c=$("#video-modal");
     ? '<div class="video-frame mt">'+(embed.tipo==="iframe"
         ? '<iframe src="'+esc(embed.src)+'" title="Vídeo do exercício '+esc(nome)+'" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'
         : '<video src="'+esc(embed.src)+'" controls playsinline preload="metadata"></video>')+'</div>'
-    : (parsed?'<p class="dim small mt">Este link não abre no player daqui.</p><a class="btn block mt" href="'+esc(parsed.href)+'" target="_blank" rel="noopener">Abrir o vídeo em nova aba</a>'
+    : (parsed?'<p class="dim small mt">Este link não abre no player daqui.</p><a class="btn block mt" href="'+esc(parsed.href)+'" target="_blank" rel="noopener">'+icon("play")+' Abrir o vídeo em nova aba</a>'
              :'<p class="err mt">Link do vídeo inválido. Peça para a equipe conferir o cadastro do exercício.</p>');
   c.innerHTML='<div class="video-bg" role="dialog" aria-modal="true" aria-label="Vídeo do exercício '+esc(nome)+'"><div class="video-modal">'
-    +'<div class="spread"><h2 style="font-size:20px">Vídeo — '+esc(nome)+'</h2><button type="button" class="btn ghost small" data-close-video aria-label="Fechar vídeo">✕</button></div>'
+    +'<div class="spread"><h2 style="font-size:20px">Vídeo — '+esc(nome)+'</h2><button type="button" class="btn ghost icon-btn" data-close-video aria-label="Fechar vídeo" title="Fechar vídeo">'+icon("fechar")+'</button></div>'
     +player
     +(isDrive?'<p class="tiny dim mt">Se o Drive pedir acesso, o vídeo precisa estar compartilhado como “Qualquer pessoa com o link”.</p>':"")
     +'</div></div>';
@@ -718,7 +747,7 @@ function videoForExercise(nome){ const n=normTxt(nome); if(!n)return "";
   return ""; }
 function videoButtonHtml(nome,url){ const v=url===undefined?videoForExercise(nome):url;
   if(!v||!parseVideoUrl(v))return "";
-  return '<button type="button" class="btn ghost small" data-video-exercise="'+esc(nome)+'" data-video-url="'+esc(v)+'">Ver vídeo</button>'; }
+  return '<button type="button" class="btn ghost small" data-video-exercise="'+esc(nome)+'" data-video-url="'+esc(v)+'">'+icon("play")+' Ver vídeo</button>'; }
 function bindVideoButtons(root){ (root||document).querySelectorAll("[data-video-exercise]").forEach(b=>{
   if(b.dataset.videoBound)return; b.dataset.videoBound="1";
   b.onclick=()=>openVideoModal(b.dataset.videoExercise,b.dataset.videoUrl||videoForExercise(b.dataset.videoExercise)); }); }
@@ -772,8 +801,8 @@ function exerciseModal(item){ const groups=[...new Set(catalogItems().map(c=>c.g
   +field("Descrição / instruções",'<textarea class="input" name="descricao" aria-label="Descrição" rows="3" maxlength="1000">'+esc(item?item.descricao||"":"")+'</textarea>')
   +inp("video","Vídeo do exercício (link do Google Drive)",'type="url" maxlength="500" value="'+esc(item?item.video||"":"")+'" placeholder="https://drive.google.com/file/d/…"')
   +'<p class="tiny dim">Suba o vídeo no Google Drive, compartilhe como “Qualquer pessoa com o link” e cole o link aqui. Também aceita YouTube, Vimeo ou arquivo .mp4/.webm/.mov.</p>'
-  +'<div><button type="button" class="btn ghost small" id="btn-testar-video">Testar vídeo</button></div>' 
-  +'<p class="err form-err"></p><button class="btn block" type="submit">'+(item?"Salvar alterações":"Criar exercício")+'</button></form>',
+  +'<div><button type="button" class="btn ghost small" id="btn-testar-video">'+icon("play")+' Testar vídeo</button></div>' 
+  +'<p class="err form-err"></p><button class="btn block" type="submit">'+icon("check")+' '+(item?"Salvar alterações":"Criar exercício")+'</button></form>',
   async fd=>{ const nome=String(fd.get("nome")||"").trim(); if(!nome)throw new Error("Informe o nome do exercício.");
     const dup=catalogItems().find(c=>normTxt(c.name)===normTxt(nome)&&(!item||normTxt(c.name)!==normTxt(item.name)));
     if(dup)throw new Error("Já existe um exercício com esse nome no catálogo.");
@@ -807,10 +836,10 @@ async function deleteExercise(item){ const now=nowMs();
   catch(e){ console.warn("Espelho do vídeo do exercício:",e);
     const batch=db.batch(); writeExercise(batch); await batch.commit(); return; }
   applyVideoMirrorLocal(null,item.name,"",me().uid,now); }
-function catalogModal(onPick){ openModal("Catálogo de exercícios",'<input class="input" id="cat-q" aria-label="Buscar exercício por nome ou apelido" placeholder="Buscar por nome ou apelido (ex.: peck deck, stiff…)"><div class="grid mt" id="cat-list"></div>');
+function catalogModal(onPick){ openModal("Catálogo de exercícios",'<input class="input search" id="cat-q" aria-label="Buscar exercício por nome ou apelido" placeholder="Buscar por nome ou apelido (ex.: peck deck, stiff…)"><div class="grid mt" id="cat-list"></div>');
   const draw=()=>{ const q=($("#cat-q").value||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
     const res=catalogItems().filter(c=>!q||normTxt(c.name+" "+c.group+" "+c.aliases+" "+(c.equipamento||"")).includes(q));
-    $("#cat-list").innerHTML=res.length?res.map(c=>'<div class="spread card" style="padding:10px 14px"><div><b>'+esc(c.name)+'</b><div class="tiny dim">'+esc(c.group)+'</div></div><button type="button" class="btn small" data-pick="'+esc(c.name)+'">Adicionar</button></div>').join(""):'<p class="dim">Nenhum exercício encontrado.</p>';
+    $("#cat-list").innerHTML=res.length?res.map(c=>'<div class="spread card" style="padding:10px 14px"><div><b>'+esc(c.name)+'</b><div class="tiny dim">'+esc(c.group)+'</div></div><button type="button" class="btn small" data-pick="'+esc(c.name)+'">'+icon("mais")+' Adicionar</button></div>').join(""):'<p class="dim">Nenhum exercício encontrado.</p>';
     document.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{ closeModal(); onPick(b.dataset.pick); }); };
   $("#cat-q").oninput=draw; draw(); }
 function reportHtml(st){ const avs=assessmentsOf(st.id); const pd=planData(st.id);
@@ -839,17 +868,17 @@ function treinoDiaHtml(st,interactive){ const tw=todayWorkout(st);
     +(interactive?'<div class="grid g2 mt">'+inp("load_"+i,"Carga usada (kg)",'inputmode="decimal" placeholder="Ex.: 40" value="'+esc(it.load)+'"')
       +inp("note_"+i,"Observação",'maxlength="120" value="'+esc(it.note)+'"')+'</div>':"")
     +((it.video||(interactive&&it.rest))?'<div class="wrapflex mt">'+videoButtonHtml(it.name,it.video)
-      +(interactive&&it.rest?'<button type="button" class="btn ghost small" data-timer="'+esc(it.rest)+'">Descanso '+esc(it.rest)+'s</button>':"")+'</div>':"")
+      +(interactive&&it.rest?'<button type="button" class="btn ghost small" data-timer="'+esc(it.rest)+'">'+icon("calendario")+' Descanso '+esc(it.rest)+'s</button>':"")+'</div>':"")
     +'</div>').join("")
   +(interactive?field("Como foi o treino?",'<textarea class="input" name="observacao" aria-label="Observação do treino" rows="2" maxlength="500">'+esc(existing?existing.observacao||"":"")+'</textarea>')
-    +'<p class="err form-err"></p><button class="btn block" type="submit">'+(existing?"Salvar correção de hoje":"Concluir treino")+'</button>':"")
+    +'<p class="err form-err"></p><button class="btn block" type="submit">'+icon("check")+' '+(existing?"Salvar correção de hoje":"Concluir treino")+'</button>':"")
   +'</form></div><div class="mt">'+timerHtml()+'</div>'
   +(interactive?'<div class="card mt"><h3>Feedback do treino</h3><form id="form-feedback" class="grid mt">'
     +field("Nota (1 a 5)",'<select class="input" name="nota" aria-label="Nota">'+[5,4,3,2,1].map(n=>'<option value="'+n+'">'+n+" estrela"+(n>1?"s":"")+'</option>').join("")+'</select>')
     +'<div class="grid g2">'+field("Energia",'<select class="input" name="energia" aria-label="Energia"><option>Alta</option><option>Normal</option><option>Baixa</option></select>')
     +inp("dor","Dor ou desconforto",'maxlength="200" placeholder="Ex.: joelho direito"')+'</div>'
     +field("Mensagem para o personal",'<textarea class="input" name="mensagem" aria-label="Mensagem" rows="2" maxlength="1000"></textarea>')
-    +'<button class="btn block" type="submit">Enviar feedback</button></form></div>':""); }
+    +'<button class="btn block" type="submit">'+icon("enviar")+' Enviar feedback</button></form></div>':""); }
 function bindTreinoDia(st){ bindVideoButtons(document); const form=$("#form-treino-dia"); const tw=todayWorkout(st); if(!tw)return;
   document.querySelectorAll("[data-timer]").forEach(b=>b.onclick=()=>startTimer(Number(b.dataset.timer)||0));
   if(form)form.onsubmit=async e=>{ e.preventDefault(); const fd=new FormData(form);
@@ -872,13 +901,13 @@ function frequenciaHtml(){ const mes=todayStr().slice(0,7);
   +'<div class="card stat"><div class="n">'+treMes.length+'</div><div class="small dim">Treinos concluídos no mês</div></div>'
   +'<div class="card stat"><div class="n">'+list.length+'</div><div class="small dim">Alunos ativos no mês</div></div></div>'
   +'<div class="card mt"><h3>Por aluno — este mês</h3>'+(list.length?list.map(x=>'<div class="spread mt"><span class="trunc">'+esc(x.st.nome)+'</span><span class="wrapflex">'+badge(x.p+" presenças","dim")+badge(x.t+" treinos")+'</span></div>').join(""):'<p class="dim small mt">Nenhuma presença ou treino registrado neste mês ainda.</p>')+'</div>'
-  +'<div class="card mt"><h3>Presenças recentes</h3>'+(recentes.length?recentes.map(f=>{const st=studentById(f.alunoId);return '<p class="small mt">'+fmtDate(f.data)+" · "+esc(st?st.nome:"Aluno")+" · "+(f.presente?"Presente ✓":"Falta")+'</p>';}).join(""):'<p class="dim small mt">Nenhuma presença marcada ainda. Marque na ficha do aluno, aba Frequência.</p>')+'</div>'; }
+  +'<div class="card mt"><h3>Presenças recentes</h3>'+(recentes.length?recentes.map(f=>{const st=studentById(f.alunoId);return '<p class="small mt">'+fmtDate(f.data)+" · "+esc(st?st.nome:"Aluno")+" · "+(f.presente?'Presente <span class="check-ic">'+icon("check")+'</span>':"Falta")+'</p>';}).join(""):'<p class="dim small mt">Nenhuma presença marcada ainda. Marque na ficha do aluno, aba Frequência.</p>')+'</div>'; }
 function exerciciosHtml(){ const q=normTxt(S.catalogQ); const all=catalogItems(); S._catalogCache=all;
   const res=all.filter(c=>!q||normTxt(c.name+" "+c.group+" "+c.aliases+" "+(c.equipamento||"")).includes(q));
   const groups={}; res.forEach(c=>{(groups[c.group]=groups[c.group]||[]).push(c);});
-  return '<div class="spread"><h1 style="font-size:24px">Exercícios</h1><button type="button" class="btn" id="btn-novo-exercicio">+ Novo exercício</button></div>'
+  return '<div class="spread"><h1 style="font-size:24px">Exercícios</h1><button type="button" class="btn" id="btn-novo-exercicio">'+icon("mais")+' Novo exercício</button></div>'
   +'<p class="dim small mt">Catálogo com busca por apelido (ex.: peck deck, stiff, pulley). Crie, edite e exclua exercícios pelos botões de cada card.</p>'
-  +'<div class="mt"><input class="input" id="busca-ex" aria-label="Buscar exercício" placeholder="Buscar por nome ou apelido…" value="'+esc(S.catalogQ)+'"></div>'
+  +'<div class="mt"><input class="input search" id="busca-ex" aria-label="Buscar exercício" placeholder="Buscar por nome ou apelido…" value="'+esc(S.catalogQ)+'"></div>'
   +Object.keys(groups).sort().map(g=>'<h2 class="mt2" style="font-size:18px">'+esc(g)+'</h2><div class="grid g2desk cards-desk mt">'+groups[g].map(c=>{ const idx=all.indexOf(c);
       return '<div class="card" style="padding:12px 16px"><div class="spread"><b>'+esc(c.name)+'</b>'+(c.custom?badge("Da equipe","dim"):"")+'</div>'
       +(c.aliases?'<div class="tiny dim mt">'+esc(c.aliases)+'</div>':"")
@@ -886,20 +915,20 @@ function exerciciosHtml(){ const q=normTxt(S.catalogQ); const all=catalogItems()
       +(c.descricao?'<p class="small dim mt">'+esc(c.descricao)+'</p>':"")
       +'<div class="wrapflex mt">'
       +videoButtonHtml(c.name,c.video)
-      +(canEditExercise(c)?'<button type="button" class="btn ghost small" data-edit-exercise="'+idx+'">Editar</button><button type="button" class="btn danger small" data-del-exercise="'+idx+'">Excluir</button>':"")
+      +(canEditExercise(c)?'<button type="button" class="btn ghost small" data-edit-exercise="'+idx+'">'+icon("lapis")+' Editar</button><button type="button" class="btn danger small" data-del-exercise="'+idx+'">'+icon("lixeira")+' Excluir</button>':"")
       +'</div></div>'; }).join("")+'</div>').join("")
   +(res.length?"":'<div class="card mt"><p class="dim">Nenhum exercício encontrado.</p></div>')
   +'<h2 class="mt2" style="font-size:18px">Padrões de treino</h2><div class="grid g2desk cards-desk mt">'
   +SUGGESTED.map(t=>'<div class="card"><b>'+esc(t.name)+'</b><p class="small dim mt">'+t.exercises.map(e=>esc(e.name)).join(" · ")+'</p>'+badge("Sugerido","dim")+'</div>').join("")
-  +S.padroes.map(t=>'<div class="card"><b>'+esc(t.nome)+'</b><p class="small dim mt">'+parseJson(t.exerciciosJson,[]).map(e=>esc(e.name)).join(" · ")+'</p><div class="wrapflex mt">'+badge("Da equipe")+(isAdmin()||t.donoUid===me().uid?'<button type="button" class="btn danger small" data-del-template="'+t.id+'">Excluir padrão</button>':"")+'</div></div>').join("")
+  +S.padroes.map(t=>'<div class="card"><b>'+esc(t.nome)+'</b><p class="small dim mt">'+parseJson(t.exerciciosJson,[]).map(e=>esc(e.name)).join(" · ")+'</p><div class="wrapflex mt">'+badge("Da equipe")+(isAdmin()||t.donoUid===me().uid?'<button type="button" class="btn danger small" data-del-template="'+t.id+'">'+icon("lixeira")+' Excluir padrão</button>':"")+'</div></div>').join("")
   +'</div>'; }
 function personaisHtml(){ const list=S.usuarios.slice().sort((a,b)=>(a.papel===b.papel?a.nome.localeCompare(b.nome):a.papel==="administrador"?-1:1));
-  return '<div class="spread"><h1 style="font-size:24px">Personais e equipe</h1><button type="button" class="btn" id="btn-novo-personal">+ Cadastrar personal</button></div>'
+  return '<div class="spread"><h1 style="font-size:24px">Personais e equipe</h1><button type="button" class="btn" id="btn-novo-personal">'+icon("mais")+' Cadastrar personal</button></div>'
   +'<p class="dim small mt">Personal entra com e-mail e senha próprios, só avalia/edita os alunos dele e não vê Configurações.</p><div class="grid g2desk cards-desk mt">'
   +list.map(u=>{ const n=S.alunos.filter(a=>a.responsavelUid===u.uid&&a.ativo!==false).length;
     return '<div class="card"><div class="row"><div data-avatar-user="'+u.uid+'">'+avatarHtml(u.nome,null)+'</div><div class="grow"><b>'+esc(u.nome)+'</b><div class="tiny dim">'+esc(u.email)+(u.especialidade?" · "+esc(u.especialidade):"")+(u.cref?" · CREF "+esc(u.cref):"")+'</div><div class="wrapflex" style="margin-top:6px">'
     +badge(u.papel==="administrador"?"Administrador":"Personal")+(u.ativo?badge("Ativo","ok"):badge("Inativo","danger"))+badge(n+" alunos","dim")+'</div></div></div>'
-    +(u.papel==="personal"?'<div class="wrapflex mt"><button type="button" class="btn ghost small" data-edit-personal="'+u.uid+'">Editar</button><button type="button" class="btn ghost small" data-toggle-personal="'+u.uid+'">'+(u.ativo?"Desativar":"Ativar")+'</button><button type="button" class="btn ghost small" data-photo-personal="'+u.uid+'">Foto</button><button type="button" class="btn danger small" data-del-personal="'+u.uid+'">Excluir</button></div>':"")
+    +(u.papel==="personal"?'<div class="wrapflex mt"><button type="button" class="btn ghost small" data-edit-personal="'+u.uid+'">'+icon("lapis")+' Editar</button><button type="button" class="btn ghost small" data-toggle-personal="'+u.uid+'">'+icon("check")+' '+(u.ativo?"Desativar":"Ativar")+'</button><button type="button" class="btn ghost small" data-photo-personal="'+u.uid+'">'+icon("camera")+' Foto</button><button type="button" class="btn danger small" data-del-personal="'+u.uid+'">'+icon("lixeira")+' Excluir</button></div>':"")
     +'</div>'; }).join("")+'</div>'; }
 function personalModal(u){ openModal(u?"Editar personal":"Cadastrar personal",'<form class="grid">'
   +inp("nome","Nome completo",'required maxlength="120" value="'+esc(u?u.nome:"")+'"')
@@ -908,18 +937,18 @@ function personalModal(u){ openModal(u?"Editar personal":"Cadastrar personal",'<
   +inp("cref","CREF",'maxlength="30" value="'+esc(u?u.cref||"":"")+'"')+'</div>'
   +inp("especialidade","Especialidade",'maxlength="80" placeholder="Ex.: hipertrofia, emagrecimento" value="'+esc(u?u.especialidade||"":"")+'"')
   +field("Situação",'<label class="row small"><input type="checkbox" name="ativo" '+(!u||u.ativo?"checked":"")+'> Ativo (pode entrar no sistema)</label>')
-  +'<p class="err form-err"></p><button class="btn block" type="submit">Salvar personal</button></form>',
+  +'<p class="err form-err"></p><button class="btn block" type="submit">'+icon("check")+' Salvar personal</button></form>',
   async fd=>{ await savePersonal({uid:u?u.uid:null,nome:String(fd.get("nome")),email:String(fd.get("email")||""),senha:String(fd.get("senha")||""),telefone:String(fd.get("telefone")||""),cref:String(fd.get("cref")||""),especialidade:String(fd.get("especialidade")||""),ativo:!!fd.get("ativo")});
     closeModal(); notice("Personal salvo."); }); }
 function configHtml(){ return '<h1 style="font-size:24px">Configurações</h1><p class="dim small">Somente administrador.</p>'
   +'<div class="grid g2desk mt"><div class="card"><h3>Academia</h3><div class="hero mt"><img alt="Logo" src="'+logoSrc()+'"><p class="dim small">'+esc(GYM.horario)+"<br>"+esc(GYM.endereco)+" · "+esc(GYM.instagram)+'</p></div>'
   +field("Trocar logo",'<input class="input" type="file" accept="image/*" id="logo-file" aria-label="Arquivo da logo">')
-  +'<div class="wrapflex mt"><button type="button" class="btn small" id="btn-logo">Salvar logo</button><button type="button" class="btn ghost small" id="btn-logo-remover">Voltar à logo padrão</button></div></div>'
+  +'<div class="wrapflex mt"><button type="button" class="btn small" id="btn-logo">'+icon("check")+' Salvar logo</button><button type="button" class="btn ghost small" id="btn-logo-remover">'+icon("voltar")+' Voltar à logo padrão</button></div></div>'
   +'<div class="card"><h3>Minha conta</h3><p class="small dim mt">'+esc(me().nome)+" · "+esc(me().email)+'</p>'
   +'<form id="form-senha" class="grid mt">'+inp("senhaAtual","Senha atual",'type="password" required autocomplete="current-password"')+inp("senhaNova","Nova senha (mín. 6)",'type="password" required minlength="6" autocomplete="new-password"')
-  +'<p class="err form-err"></p><button class="btn block" type="submit">Trocar minha senha</button></form></div></div>'
+  +'<p class="err form-err"></p><button class="btn block" type="submit">'+icon("check")+' Trocar minha senha</button></form></div></div>'
   +'<div class="card mt"><h3>Banco de dados</h3><p class="small dim mt">Projeto Firestore <b>sistema-de-avaliacao-a5886</b> (o mesmo do sistema antigo). Regras versão <b>'+RULES_VERSION+'</b>. Coleções antigas preservadas; novas: cadastrosPendentes, padroesTreino, feedbacksTreino, frequencia, anamneses, exercicios, videosExercicios (espelho público só com nome e link do vídeo do exercício).</p>'
-  +'<div class="wrapflex mt"><button type="button" class="btn" id="btn-copiar-regras">Copiar regras</button></div>'
+  +'<div class="wrapflex mt"><button type="button" class="btn" id="btn-copiar-regras">'+icon("copiar")+' Copiar regras</button></div>'
   +'<details class="mt" id="regras-detalhes"><summary>Ver texto das regras ('+RULES_VERSION+')</summary><pre class="rules" id="regras-texto">Toque para carregar…</pre></details>'
   +'<p class="tiny dim mt">Para publicar: Firebase Console → Firestore Database → Regras → colar → Publicar. Publique as regras novas junto ou antes desta página.</p></div>'; }
 
@@ -931,7 +960,7 @@ function studentAreaHtml(st){ const tabs=[["inicio","Início","casa"],["avaliaca
     +'<div class="card stat"><div class="n">'+(comp&&comp.weightKg!=null?comp.weightKg:"—")+'</div><div class="small dim">Peso atual (kg)</div></div>'
     +'<div class="card stat"><div class="n">'+(comp&&comp.bodyFat!=null?comp.bodyFat.toFixed(1)+"%":"—")+'</div><div class="small dim">% de gordura</div></div></div>'
     +'<div class="card mt"><h3>Treino sugerido de hoje</h3><p class="mt">'+(tw?"<b>"+esc(tw.workout.name||"Treino")+"</b> — "+(tw.workout.exercises||[]).length+" exercícios":"Nenhum treino montado ainda.")+'</p>'
-    +'<button type="button" class="btn block mt" data-aluno-tab="checklist">Abrir Treino do Dia</button></div>'
+    +'<button type="button" class="btn block mt" data-aluno-tab="checklist">'+icon("play")+' Abrir Treino do Dia</button></div>'
     +(last&&last.proximaData?'<div class="card mt"><h3>Reavaliação</h3><p class="small mt">Marcada para <b>'+fmtDate(last.proximaData)+'</b>.</p></div>':""); }
   else if(S.alunoTab==="avaliacao"){ body='<h1 style="font-size:24px">Minha avaliação</h1>'+(comp?'<div class="grid g2 mt">'
     +[["Peso",comp.weightKg!=null?comp.weightKg+" kg":"—"],["Altura",comp.heightCm!=null?comp.heightCm+" cm":"—"],["IMC",comp.imc!=null?comp.imc.toFixed(1)+" · "+imcClass(comp.imc):"—"],
@@ -949,7 +978,7 @@ function studentAreaHtml(st){ const tabs=[["inicio","Início","casa"],["avaliaca
   else if(S.alunoTab==="checklist"){ body='<h1 style="font-size:24px">Treino do Dia</h1><div class="mt">'+treinoDiaHtml(st,true)+'</div>'; }
   else { body='<h1 style="font-size:24px">Perfil</h1><div class="card mt"><div class="row">'+avatarHtml(st.nome,null,true)+'<div><b>'+esc(st.nome)+'</b><p class="small dim">'+esc(st.objetivo||"")+" · Personal: "+esc(st.responsavelNome||"—")+'</p></div></div><table class="mt">'
     +[["Nascimento",fmtDate(st.nascimento)],["Academia",GYM.endereco+" · "+GYM.horario]].map(r=>'<tr><td class="dim">'+r[0]+'</td><td class="bold">'+esc(r[1])+'</td></tr>').join("")
-    +'</table><a class="btn ghost block mt" target="_blank" rel="noopener" href="'+GYM.instagramUrl+'">Instagram '+esc(GYM.instagram)+'</a></div>'; }
+    +'</table><a class="btn ghost block mt" target="_blank" rel="noopener" href="'+GYM.instagramUrl+'">'+icon("instagram")+' Instagram '+esc(GYM.instagram)+'</a></div>'; }
   return headerHtml("Área do aluno")+tabsHtml(tabs,S.alunoTab,"aluno-tab")+'<main class="wrap logged">'+body+'</main>'; }
 function teamHtml(){ const tabs=[["painel","Painel","casa"],["alunos","Alunos","pessoas"]];
   if(isAdmin())tabs.push(["personais","Personais","pessoaMais"]);
@@ -1017,7 +1046,7 @@ function bindTeam(){ bindVideoButtons(document); document.querySelectorAll("[dat
   document.querySelectorAll("[data-edit-personal]").forEach(b=>b.onclick=()=>personalModal(S.usuarios.find(u=>u.uid===b.dataset.editPersonal)));
   document.querySelectorAll("[data-toggle-personal]").forEach(b=>b.onclick=async()=>{ const u=S.usuarios.find(x=>x.uid===b.dataset.togglePersonal); try{ await db.collection("usuarios").doc(u.uid).update({ativo:!u.ativo,atualizadoEm:nowMs()}); notice(u.ativo?"Personal desativado (não entra mais).":"Personal ativado."); }catch(e){ notice(friendlyError(e)); } });
   document.querySelectorAll("[data-photo-personal]").forEach(b=>b.onclick=()=>{ const u=S.usuarios.find(x=>x.uid===b.dataset.photoPersonal);
-    openModal("Foto de "+u.nome,'<form class="grid">'+field("Foto",'<input class="input" type="file" accept="image/*" name="foto" aria-label="Foto do personal">')+'<p class="err form-err"></p><button class="btn block" type="submit">Salvar foto</button></form>',
+    openModal("Foto de "+u.nome,'<form class="grid">'+field("Foto",'<input class="input" type="file" accept="image/*" name="foto" aria-label="Foto do personal">')+'<p class="err form-err"></p><button class="btn block" type="submit">'+icon("check")+' Salvar foto</button></form>',
     async (fd,form)=>{ const f=form.querySelector('[name=foto]').files[0]; if(!f)throw new Error("Escolha uma foto."); const b64=await compressImage(f,512); const iid="avatar-"+u.uid; delete imageCache[iid];
       const batch=db.batch(); batch.set(db.collection("imagens").doc(iid),imageDoc(iid,"avatar","image/jpeg",b64,{donoUid:u.uid})); batch.update(db.collection("usuarios").doc(u.uid),{fotoImagemId:iid,atualizadoEm:nowMs()}); await batch.commit(); closeModal(); notice("Foto salva."); }); });
   document.querySelectorAll("[data-del-personal]").forEach(b=>b.onclick=()=>{ const u=S.usuarios.find(x=>x.uid===b.dataset.delPersonal); const own=S.alunos.filter(a=>a.responsavelUid===u.uid);
