@@ -38,8 +38,8 @@ label.f{display:block}label.f>span{display:block;font-size:14px;font-weight:600;
 header.top{position:sticky;top:0;z-index:30;background:#111110;color:#f2eee3;border-bottom:1px solid #2b2921}
 header.top .dim{color:#a79d87}
 header.top .btn.ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:#f2eee3}
-header.top .gear{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:999px;flex-shrink:0}
-header.top .gear svg{width:20px;height:20px}
+header.top .gear{display:flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;padding:0;border-radius:999px;flex-shrink:0;color:#e8c33c}
+header.top .gear svg{width:24px;height:24px;flex-shrink:0}
 header.top .gear.on{color:#e8c33c;border-color:rgba(232,195,60,.55)}
 header.top .in{max-width:1060px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
 .logo{height:44px;width:auto;max-width:150px;object-fit:contain}
@@ -397,7 +397,7 @@ pessoa:'<circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.
 halter:'<path d="M7 8v8M4 10v4M17 8v8M20 10v4M7 12h10"/>',
 calendario:'<rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><path d="m9.2 15.2 2 2 3.8-4"/>',
 prancheta:'<rect x="6" y="4.5" width="12" height="16.5" rx="2"/><path d="M9.5 4.5a2.5 2.5 0 0 1 5 0"/><path d="M9.5 11h5M9.5 14.5h5M9.5 18h3"/>',
-engrenagem:'<circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.6M12 17.9v2.6M3.5 12h2.6M17.9 12h2.6M6 6l1.8 1.8M16.2 16.2 18 18M18 6l-1.8 1.8M7.8 16.2 6 18"/>'};
+engrenagem:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>'};
 function icon(n){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||"")+'</svg>'; }
 function headerHtml(subtitle){ return '<header class="top'+(S.user?' logged':'')+'"><div class="in"><img class="logo" alt="Academia Performance" src="'+logoSrc()+'"><div class="grow"><div class="bold trunc">'+esc(GYM.nome)+'</div><div class="tiny dim trunc">'+esc(subtitle||GYM.horario)+'</div></div>'
   +(S.role==="equipe"&&isAdmin()?'<button type="button" class="btn ghost gear no-print'+(S.tab==="config"?" on":"")+'" data-tab="config" aria-label="Configurações" title="Configurações">'+icon("engrenagem")+'</button>':"")
