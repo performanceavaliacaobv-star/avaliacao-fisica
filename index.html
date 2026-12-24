@@ -77,7 +77,46 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;b
 .chips button.on{background:var(--accent);color:var(--on-accent)}
 details>summary{cursor:pointer;font-weight:700;padding:8px 0}
 pre.rules{white-space:pre-wrap;word-break:break-word;font-size:11px;background:var(--surface2);border-radius:12px;padding:12px;max-height:300px;overflow:auto}
-@media print{nav.bottom,nav.tabs,header.top .no-print,.notice,.video-bg{display:none!important}.wrap{padding-bottom:16px}}
+.side-brand,.side-foot,nav.bottom button.side-only{display:none}
+nav.bottom,.wrap,header.top{transition:all .25s ease}
+@media(min-width:900px){
+header.top.logged{display:none}
+nav.bottom{left:0;top:0;bottom:0;transform:none;width:272px;height:100dvh;flex-direction:column;align-items:stretch;gap:4px;padding:24px 16px 18px;border-radius:0;border:none;border-right:1px solid rgba(232,195,60,.22);background:linear-gradient(180deg,#141310 0%,#111110 55%,#191712 100%);box-shadow:18px 0 44px rgba(0,0,0,.28);backdrop-filter:none;-webkit-backdrop-filter:none;overflow-y:auto;scrollbar-width:none}
+nav.bottom::-webkit-scrollbar{display:none}
+.side-brand{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:2px 8px 20px;margin-bottom:14px;border-bottom:1px solid rgba(255,255,255,.09)}
+.side-brand img{height:72px;max-width:190px;object-fit:contain;filter:drop-shadow(0 6px 18px rgba(201,162,39,.35))}
+.side-brand .nome{font-family:"Archivo",system-ui,sans-serif;font-weight:800;font-size:19px;color:#f2eee3;letter-spacing:.2px}
+.side-brand .sub{font-size:12px;line-height:1.45;color:#a79d87}
+nav.bottom button{flex:none;flex-direction:row;justify-content:flex-start;gap:13px;padding:12px 14px;border-radius:14px;font-size:15px;color:#cfc7ae;text-align:left;transition:background .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease}
+nav.bottom button .ic svg{width:23px;height:23px}
+nav.bottom button:hover{background:rgba(255,255,255,.07);color:#f2eee3;transform:translateX(3px)}
+nav.bottom button:focus-visible{outline:2px solid #e8c33c;outline-offset:2px}
+nav.bottom button.on{color:#e8c33c;background:linear-gradient(90deg,rgba(201,162,39,.22),rgba(201,162,39,.07));box-shadow:inset 0 0 0 1px rgba(232,195,60,.5),inset 3px 0 0 #e8c33c}
+nav.bottom button.side-only{display:flex}
+.side-foot{display:block;margin-top:auto;padding-top:16px}
+.side-user{display:flex;align-items:center;gap:11px;padding:12px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09)}
+.side-user .avatar{width:42px;height:42px;background:rgba(201,162,39,.18);color:#e8c33c}
+.side-user .unome{font-weight:700;font-size:14px;color:#f2eee3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side-user .upapel{font-size:12px;color:#a79d87}
+.side-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.side-actions button{flex:none;flex-direction:row;justify-content:center;gap:6px;padding:9px 6px;font-size:13px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04)}
+.side-actions button:hover{transform:none}
+.wrap.logged{max-width:1240px;margin-left:calc(272px + max(0px,(100vw - 272px - 1240px)/2));margin-right:auto;padding:30px 34px 52px}
+main.wrap.logged>h1{font-size:30px!important;letter-spacing:-.3px}
+.card{transition:box-shadow .2s ease,transform .2s ease}
+.grid>.card:hover{box-shadow:0 10px 28px rgba(0,0,0,.09)}
+.btn{transition:filter .15s ease,transform .15s ease}
+.btn:hover{filter:brightness(1.06)}
+.hero{padding:30px}
+.modal-bg,.video-bg{padding-left:272px}
+.modal{max-width:760px}
+.modal form.grid{grid-template-columns:1fr 1fr}
+.modal form.grid>*:not(label.f){grid-column:1/-1}
+.notice{left:296px;right:auto;bottom:24px}
+}
+@media(min-width:1280px){.cards-desk{grid-template-columns:repeat(3,1fr)!important}}
+@media(prefers-reduced-motion:reduce){nav.bottom,.wrap,header.top,nav.bottom button,.card,.btn{transition:none}}
+@media print{nav.bottom,nav.tabs,header.top .no-print,.notice,.video-bg{display:none!important}header.top.logged{display:block}.wrap,.wrap.logged{margin:0 auto;max-width:none;padding:16px}}
 </style>
 </head>
 <body>
@@ -360,12 +399,21 @@ calendario:'<rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h
 prancheta:'<rect x="6" y="4.5" width="12" height="16.5" rx="2"/><path d="M9.5 4.5a2.5 2.5 0 0 1 5 0"/><path d="M9.5 11h5M9.5 14.5h5M9.5 18h3"/>',
 engrenagem:'<circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.6M12 17.9v2.6M3.5 12h2.6M17.9 12h2.6M6 6l1.8 1.8M16.2 16.2 18 18M18 6l-1.8 1.8M7.8 16.2 6 18"/>'};
 function icon(n){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||"")+'</svg>'; }
-function headerHtml(subtitle){ return '<header class="top"><div class="in"><img class="logo" alt="Academia Performance" src="'+logoSrc()+'"><div class="grow"><div class="bold trunc">'+esc(GYM.nome)+'</div><div class="tiny dim trunc">'+esc(subtitle||GYM.horario)+'</div></div>'
+function headerHtml(subtitle){ return '<header class="top'+(S.user?' logged':'')+'"><div class="in"><img class="logo" alt="Academia Performance" src="'+logoSrc()+'"><div class="grow"><div class="bold trunc">'+esc(GYM.nome)+'</div><div class="tiny dim trunc">'+esc(subtitle||GYM.horario)+'</div></div>'
   +(S.role==="equipe"&&isAdmin()?'<button type="button" class="btn ghost gear no-print'+(S.tab==="config"?" on":"")+'" data-tab="config" aria-label="Configurações" title="Configurações">'+icon("engrenagem")+'</button>':"")
   +'<button type="button" class="btn ghost small no-print" data-act="theme" aria-label="Alternar tema claro e escuro">◐ Tema</button>'
   +(S.user?'<button type="button" class="btn ghost small no-print" data-act="logout">Sair</button>':"")+'</div></header>'; }
-function tabsHtml(tabs,current,attr){ const btn=t=>'<button type="button" data-'+attr+'="'+t[0]+'" class="'+(current===t[0]?"on":"")+'"><span class="ic">'+icon(t[2])+'</span>'+esc(t[1])+'</button>';
-  return '<nav class="bottom" aria-label="Menu principal">'+tabs.map(btn).join("")+'</nav>'; }
+function tabsHtml(tabs,current,attr){ const btn=t=>'<button type="button" data-'+attr+'="'+t[0]+'" class="'+(current===t[0]?"on":"")+'"'+(current===t[0]?' aria-current="page"':"")+'>'+'<span class="ic">'+icon(t[2])+'</span><span>'+esc(t[1])+'</span></button>';
+  const equipe=attr==="tab"; const pessoa=equipe?me():(S.alunos&&S.alunos[0]);
+  const nome=pessoa?pessoa.nome:""; const papel=equipe?(isAdmin()?"Administrador":"Personal"):"Aluno";
+  const avatar=(equipe&&pessoa&&pessoa.uid)?'<span data-avatar-user="'+esc(pessoa.uid)+'">'+avatarHtml(nome)+'</span>':avatarHtml(nome);
+  const config=(equipe&&isAdmin())?'<button type="button" data-tab="config" class="side-only'+(S.tab==="config"?" on":"")+'"'+(S.tab==="config"?' aria-current="page"':"")+'>'+'<span class="ic">'+icon("engrenagem")+'</span><span>Configurações</span></button>':"";
+  return '<nav class="bottom" aria-label="Menu principal">'
+    +'<div class="side-brand"><img alt="Logo Academia Performance" src="'+logoSrc()+'"><div class="nome">'+esc(GYM.nome)+'</div><div class="sub">'+esc(GYM.horario)+'<br>'+esc(GYM.endereco)+'</div></div>'
+    +tabs.map(btn).join("")+config
+    +'<div class="side-foot"><div class="side-user">'+avatar+'<div class="grow"><div class="unome">'+esc(nome)+'</div><div class="upapel">'+papel+'</div></div></div>'
+    +'<div class="side-actions"><button type="button" data-act="theme" aria-label="Alternar tema claro e escuro">◐ Tema</button><button type="button" data-act="logout">Sair</button></div></div>'
+    +'</nav>'; }
 function lineChart(points,unit){ if(points.length<2)return '<p class="dim small">Registre pelo menos duas avaliações para ver o gráfico.</p>';
   const vals=points.map(p=>p.value),min=Math.min.apply(null,vals),max=Math.max.apply(null,vals),pad=(max-min)*0.15||1;
   const W=320,H=120,xy=points.map((p,i)=>[20+i*(W-40)/(points.length-1),H-18-((p.value-(min-pad))/((max+pad)-(min-pad)))*(H-36)]);
@@ -436,7 +484,7 @@ function alunosHtml(){ const q=S.search.toLowerCase();
   return '<div class="spread"><h1 style="font-size:24px">Alunos</h1><button type="button" class="btn" id="btn-novo-aluno">+ Novo aluno</button></div>'
   +'<div class="mt"><input class="input" id="busca-aluno" aria-label="Buscar aluno" placeholder="Buscar aluno pelo nome…" value="'+esc(S.search)+'"></div>'
   +'<div class="chips mt">'+[["todos","Todos"],["meus","Meus alunos"],["ativos","Ativos"],["inativos","Inativos"],["sem-avaliacao","Sem avaliação"]].map(f=>'<button type="button" data-filter="'+f[0]+'" class="'+(S.filter===f[0]?"on":"")+'">'+f[1]+'</button>').join("")+'</div>'
-  +'<div class="grid g2desk mt">'+(list.length?list.map(studentCard).join(""):'<div class="card"><p class="dim">Nenhum aluno encontrado.</p></div>')+'</div>'; }
+  +'<div class="grid g2desk cards-desk mt">'+(list.length?list.map(studentCard).join(""):'<div class="card"><p class="dim">Nenhum aluno encontrado.</p></div>')+'</div>'; }
 function studentFormModal(st){ const mine=!st||canEdit(st); const cpf=st?cpfOf(st):null;
   const personais=S.usuarios.filter(u=>u.papel==="personal"&&u.ativo);
   const v=st||{};
@@ -831,7 +879,7 @@ function exerciciosHtml(){ const q=normTxt(S.catalogQ); const all=catalogItems()
   return '<div class="spread"><h1 style="font-size:24px">Exercícios</h1><button type="button" class="btn" id="btn-novo-exercicio">+ Novo exercício</button></div>'
   +'<p class="dim small mt">Catálogo com busca por apelido (ex.: peck deck, stiff, pulley). Crie, edite e exclua exercícios pelos botões de cada card.</p>'
   +'<div class="mt"><input class="input" id="busca-ex" aria-label="Buscar exercício" placeholder="Buscar por nome ou apelido…" value="'+esc(S.catalogQ)+'"></div>'
-  +Object.keys(groups).sort().map(g=>'<h2 class="mt2" style="font-size:18px">'+esc(g)+'</h2><div class="grid g2desk mt">'+groups[g].map(c=>{ const idx=all.indexOf(c);
+  +Object.keys(groups).sort().map(g=>'<h2 class="mt2" style="font-size:18px">'+esc(g)+'</h2><div class="grid g2desk cards-desk mt">'+groups[g].map(c=>{ const idx=all.indexOf(c);
       return '<div class="card" style="padding:12px 16px"><div class="spread"><b>'+esc(c.name)+'</b>'+(c.custom?badge("Da equipe","dim"):"")+'</div>'
       +(c.aliases?'<div class="tiny dim mt">'+esc(c.aliases)+'</div>':"")
       +(c.equipamento?'<div class="small dim mt">Equipamento: '+esc(c.equipamento)+'</div>':"")
@@ -841,13 +889,13 @@ function exerciciosHtml(){ const q=normTxt(S.catalogQ); const all=catalogItems()
       +(canEditExercise(c)?'<button type="button" class="btn ghost small" data-edit-exercise="'+idx+'">Editar</button><button type="button" class="btn danger small" data-del-exercise="'+idx+'">Excluir</button>':"")
       +'</div></div>'; }).join("")+'</div>').join("")
   +(res.length?"":'<div class="card mt"><p class="dim">Nenhum exercício encontrado.</p></div>')
-  +'<h2 class="mt2" style="font-size:18px">Padrões de treino</h2><div class="grid g2desk mt">'
+  +'<h2 class="mt2" style="font-size:18px">Padrões de treino</h2><div class="grid g2desk cards-desk mt">'
   +SUGGESTED.map(t=>'<div class="card"><b>'+esc(t.name)+'</b><p class="small dim mt">'+t.exercises.map(e=>esc(e.name)).join(" · ")+'</p>'+badge("Sugerido","dim")+'</div>').join("")
   +S.padroes.map(t=>'<div class="card"><b>'+esc(t.nome)+'</b><p class="small dim mt">'+parseJson(t.exerciciosJson,[]).map(e=>esc(e.name)).join(" · ")+'</p><div class="wrapflex mt">'+badge("Da equipe")+(isAdmin()||t.donoUid===me().uid?'<button type="button" class="btn danger small" data-del-template="'+t.id+'">Excluir padrão</button>':"")+'</div></div>').join("")
   +'</div>'; }
 function personaisHtml(){ const list=S.usuarios.slice().sort((a,b)=>(a.papel===b.papel?a.nome.localeCompare(b.nome):a.papel==="administrador"?-1:1));
   return '<div class="spread"><h1 style="font-size:24px">Personais e equipe</h1><button type="button" class="btn" id="btn-novo-personal">+ Cadastrar personal</button></div>'
-  +'<p class="dim small mt">Personal entra com e-mail e senha próprios, só avalia/edita os alunos dele e não vê Configurações.</p><div class="grid g2desk mt">'
+  +'<p class="dim small mt">Personal entra com e-mail e senha próprios, só avalia/edita os alunos dele e não vê Configurações.</p><div class="grid g2desk cards-desk mt">'
   +list.map(u=>{ const n=S.alunos.filter(a=>a.responsavelUid===u.uid&&a.ativo!==false).length;
     return '<div class="card"><div class="row"><div data-avatar-user="'+u.uid+'">'+avatarHtml(u.nome,null)+'</div><div class="grow"><b>'+esc(u.nome)+'</b><div class="tiny dim">'+esc(u.email)+(u.especialidade?" · "+esc(u.especialidade):"")+(u.cref?" · CREF "+esc(u.cref):"")+'</div><div class="wrapflex" style="margin-top:6px">'
     +badge(u.papel==="administrador"?"Administrador":"Personal")+(u.ativo?badge("Ativo","ok"):badge("Inativo","danger"))+badge(n+" alunos","dim")+'</div></div></div>'
@@ -902,7 +950,7 @@ function studentAreaHtml(st){ const tabs=[["inicio","Início","casa"],["avaliaca
   else { body='<h1 style="font-size:24px">Perfil</h1><div class="card mt"><div class="row">'+avatarHtml(st.nome,null,true)+'<div><b>'+esc(st.nome)+'</b><p class="small dim">'+esc(st.objetivo||"")+" · Personal: "+esc(st.responsavelNome||"—")+'</p></div></div><table class="mt">'
     +[["Nascimento",fmtDate(st.nascimento)],["Academia",GYM.endereco+" · "+GYM.horario]].map(r=>'<tr><td class="dim">'+r[0]+'</td><td class="bold">'+esc(r[1])+'</td></tr>').join("")
     +'</table><a class="btn ghost block mt" target="_blank" rel="noopener" href="'+GYM.instagramUrl+'">Instagram '+esc(GYM.instagram)+'</a></div>'; }
-  return headerHtml("Área do aluno")+tabsHtml(tabs,S.alunoTab,"aluno-tab")+'<main class="wrap">'+body+'</main>'; }
+  return headerHtml("Área do aluno")+tabsHtml(tabs,S.alunoTab,"aluno-tab")+'<main class="wrap logged">'+body+'</main>'; }
 function teamHtml(){ const tabs=[["painel","Painel","casa"],["alunos","Alunos","pessoas"]];
   if(isAdmin())tabs.push(["personais","Personais","pessoaMais"]);
   tabs.push(["treino","Treino","halter"],["frequencia","Frequência","calendario"],["exercicios","Exercícios","prancheta"]);
@@ -919,15 +967,15 @@ function teamHtml(){ const tabs=[["painel","Painel","casa"],["alunos","Alunos","
   else if(S.tab==="personais"&&isAdmin())body=personaisHtml();
   else if(S.tab==="config"&&isAdmin())body=configHtml();
   else body=painelHtml();
-  return headerHtml((isAdmin()?"Administrador":"Personal")+" · "+me().nome)+tabsHtml(tabs,S.studentId?"alunos":S.tab,"tab")+'<main class="wrap">'+body+'</main>'; }
+  return headerHtml((isAdmin()?"Administrador":"Personal")+" · "+me().nome)+tabsHtml(tabs,S.studentId?"alunos":S.tab,"tab")+'<main class="wrap logged">'+body+'</main>'; }
 function render(){ const app=$("#app"); if(!app)return;
   const ae=document.activeElement; const typingInApp=ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)&&ae.id!=="busca-aluno"&&ae.id!=="busca-ex"&&!$("#modal").innerHTML&&!ae.closest("#form-equipe,#form-aluno,#form-admin");
   if(typingInApp&&S.role&&app.dataset.screen===S.role) return; /* não apaga o que está digitando já dentro do sistema */
   if(!S.user){ app.dataset.screen="entrada"; app.innerHTML=entryHtml(); bindEntry(); bindCommon(); return; }
   if(S.role==="equipe"&&S.profile){ app.dataset.screen="equipe"; app.innerHTML=teamHtml(); bindTeam(); bindCommon(); hydrateImages(); return; }
   if(S.role==="aluno"){ app.dataset.screen="aluno"; const st=S.alunos[0];
-    if(!st){ app.innerHTML=headerHtml("Área do aluno")+'<main class="wrap"><div class="card"><p class="dim">Carregando seus dados… Se demorar, confira CPF e nascimento ou fale com a academia.</p></div></main>'; bindCommon(); return; }
-    if(st.ativo===false){ app.innerHTML=headerHtml("Área do aluno")+'<main class="wrap"><div class="card"><h2>Acesso desativado</h2><p class="dim mt">Seu cadastro está inativo. Fale com a Academia Performance para reativar.</p></div></main>'; bindCommon(); return; }
+    if(!st){ app.innerHTML=headerHtml("Área do aluno")+'<main class="wrap logged"><div class="card"><p class="dim">Carregando seus dados… Se demorar, confira CPF e nascimento ou fale com a academia.</p></div></main>'; bindCommon(); return; }
+    if(st.ativo===false){ app.innerHTML=headerHtml("Área do aluno")+'<main class="wrap logged"><div class="card"><h2>Acesso desativado</h2><p class="dim mt">Seu cadastro está inativo. Fale com a Academia Performance para reativar.</p></div></main>'; bindCommon(); return; }
     app.innerHTML=studentAreaHtml(st); bindStudent(st); bindCommon(); hydrateImages(); return; }
   app.innerHTML='<div class="wrap"><p class="dim">Carregando…</p></div>'; }
 function hydrateImages(){ document.querySelectorAll("[data-img]").forEach(async img=>{ const url=await loadImage(img.dataset.img); if(url)img.src=url; });
