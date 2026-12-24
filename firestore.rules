@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // Avaliação Física — Academia Performance
-// Regras versão 2026-12-23.3
+// Regras versão 2026-12-24.1
 // Sem login: só a leitura do documento de instalação (para a tela de
 // entrada saber se o sistema já foi instalado).
 // Equipe (administrador/personal com perfil ativo em usuarios/{uid}):
@@ -20,6 +20,14 @@ rules_version = '2';
 // Versão 2026-12-23.3: coleção nova exercicios (catálogo editável da
 // equipe, mesclado ao catálogo embutido). Equipe lê e cria; quem criou
 // ou o administrador edita/exclui. Nada mais mudou.
+// Versão 2026-12-24.1: coleção nova videosExercicios, espelho público
+// mínimo do vídeo demonstrativo do exercício (só nome, nomeNorm, link
+// https do vídeo — ex.: Google Drive compartilhado "qualquer pessoa com
+// o link" —, dono e data; nenhum dado de aluno). Leitura pública só
+// dessa coleção, para o aluno assistir no plano/Treino do Dia sem ler
+// exercicios (que continua só da equipe). Escrita só da equipe ativa,
+// com schema validado; atualizar/excluir só administrador ou dono do
+// espelho, sem trocar o dono. Nada mais mudou.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -656,6 +664,37 @@ service cloud.firestore {
         && request.resource.data.video is string && request.resource.data.video.size() <= 500
         && request.resource.data.excluido is bool;
       allow delete: if isAdmin() || resource.data.donoUid == request.auth.uid;
+    }
+
+    // Espelho público mínimo do vídeo do exercício: só nome + link https
+    // do vídeo demonstrativo. Leitura pública (sem dado de aluno) para a
+    // área do aluno mostrar o player; escrita só da equipe ativa.
+    match /videosExercicios/{videoId} {
+      allow get, list: if true;
+      allow create: if activeProfile()
+        && request.resource.data.keys().hasOnly(['id', 'nome', 'nomeNorm', 'video', 'donoUid', 'atualizadoEm'])
+        && request.resource.data.id == videoId
+        && request.resource.data.id is string && request.resource.data.id.size() > 0 && request.resource.data.id.size() <= 220
+        && request.resource.data.nome is string && request.resource.data.nome.size() > 0 && request.resource.data.nome.size() <= 120
+        && request.resource.data.nomeNorm is string && request.resource.data.nomeNorm.size() > 0 && request.resource.data.nomeNorm.size() <= 200
+        && request.resource.data.video is string && request.resource.data.video.size() > 0 && request.resource.data.video.size() <= 500
+        && request.resource.data.video.matches('https://.+')
+        && request.resource.data.donoUid is string && request.resource.data.donoUid.size() > 0 && request.resource.data.donoUid.size() <= 128
+        && (request.resource.data.donoUid == request.auth.uid || isAdmin())
+        && request.resource.data.atualizadoEm is number;
+      allow update: if activeProfile()
+        && (isAdmin() || resource.data.donoUid == request.auth.uid)
+        && request.resource.data.keys().hasOnly(['id', 'nome', 'nomeNorm', 'video', 'donoUid', 'atualizadoEm'])
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.id == videoId
+        && request.resource.data.donoUid == resource.data.donoUid
+        && request.resource.data.nome is string && request.resource.data.nome.size() > 0 && request.resource.data.nome.size() <= 120
+        && request.resource.data.nomeNorm is string && request.resource.data.nomeNorm.size() > 0 && request.resource.data.nomeNorm.size() <= 200
+        && request.resource.data.video is string && request.resource.data.video.size() > 0 && request.resource.data.video.size() <= 500
+        && request.resource.data.video.matches('https://.+')
+        && request.resource.data.atualizadoEm is number;
+      allow delete: if activeProfile()
+        && (isAdmin() || resource.data.donoUid == request.auth.uid);
     }
 
     match /{document=**} {
