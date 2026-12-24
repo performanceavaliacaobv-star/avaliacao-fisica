@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Academia Performance — Avaliação</title>
+<meta name="app-version" content="2026-12-24-menu-3-modos">
 <meta name="description" content="Avaliação física, treinos e evolução dos alunos da Academia Performance.">
 <style>
 :root{--bg:#f2f0ea;--surface:#fff;--surface2:#f6f3ec;--text:#171410;--dim:#6b6353;--border:#e2dccb;--accent:#8a6d00;--accent-soft:#f7ecc8;--on-accent:#fff;--gold:#c9a227;--danger:#dc2626;--danger-soft:#fee2e2;--warn:#b45309;--warn-soft:#fef3c7;--ok:#15803d;--ok-soft:#dcfce7;--radius:16px;color-scheme:light}
@@ -129,7 +130,53 @@ main.wrap.logged>h1{font-size:30px!important;letter-spacing:-.3px}
 }
 @media(min-width:1280px){.cards-desk{grid-template-columns:repeat(3,1fr)!important}}
 @media(prefers-reduced-motion:reduce){nav.bottom,.wrap,header.top,nav.bottom button,.card,.btn{transition:none}}
-@media print{nav.bottom,nav.tabs,header.top .no-print,.notice,.video-bg{display:none!important}header.top.logged{display:block}.wrap,.wrap.logged{margin:0 auto;max-width:none;padding:16px}}
+
+/* Menu 3 modos (aberto / recolhido / dock) — 2026-12-24 */
+.menu-modos{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22)}
+.menu-modos button{width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:none;border-radius:999px;background:transparent;color:#efe8d2;display:flex;align-items:center;justify-content:center}
+.menu-modos button svg{width:23px;height:23px}
+.menu-modos button.on{background:rgba(201,162,39,.22);color:#e8c33c;box-shadow:inset 0 0 0 1px rgba(232,195,60,.55)}
+nav.bottom .menu-modos{display:none}
+@media(max-width:899px){
+ body[data-menu="aberto"] nav.bottom{left:0;right:0;width:100%;transform:none;bottom:0;border-radius:20px 20px 0 0;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+ body[data-menu="recolhido"] nav.bottom{width:min(520px,calc(100% - 24px))}
+ body[data-menu="recolhido"] nav.bottom button .lbl{display:none}
+ body[data-menu="recolhido"] nav.bottom button{min-height:52px;padding:8px 2px}
+ body[data-menu="dock"] nav.bottom{width:min(620px,calc(100% - 32px));bottom:calc(16px + env(safe-area-inset-bottom));border-radius:32px;padding:8px}
+ body[data-menu="dock"] .wrap{padding-bottom:148px}
+ header.top .menu-modos{flex-shrink:0}
+ header.top .btn[data-act="theme"],header.top .btn[data-act="logout"]{padding-left:10px;padding-right:10px}
+}
+@media(max-width:560px){header.top .logo{height:36px;max-width:84px}header.top .btn[data-act="theme"],header.top .btn[data-act="logout"]{font-size:0;gap:0}header.top .in{gap:8px;padding-left:10px;padding-right:10px}}
+@media(min-width:900px){
+ nav.bottom .menu-modos{display:flex;justify-content:center;margin-top:14px}
+ body[data-menu="recolhido"] nav.bottom{width:92px;padding:20px 12px 16px}
+ body[data-menu="recolhido"] nav.bottom button{justify-content:center;padding:12px 0}
+ body[data-menu="recolhido"] nav.bottom button .lbl,body[data-menu="recolhido"] .side-brand .nome,body[data-menu="recolhido"] .side-brand .sub,body[data-menu="recolhido"] .side-user .grow{display:none}
+ body[data-menu="recolhido"] .side-brand img{height:46px}
+ body[data-menu="recolhido"] .side-user{justify-content:center;padding:8px}
+ body[data-menu="recolhido"] .side-actions{grid-template-columns:1fr}
+ body[data-menu="recolhido"] .side-actions button .lbl{display:none}
+ body[data-menu="recolhido"] nav.bottom .menu-modos{flex-direction:column;align-items:center}
+ body[data-menu="recolhido"] .wrap.logged{margin-left:calc(92px + max(0px,(100vw - 92px - 1240px)/2))}
+ body[data-menu="recolhido"] .modal-bg,body[data-menu="recolhido"] .video-bg{padding-left:92px}
+ body[data-menu="recolhido"] .notice{left:116px}
+ body[data-menu="dock"] nav.bottom{left:16px;top:50%;bottom:auto;transform:translateY(-50%);width:104px;height:auto;max-height:calc(100dvh - 32px);padding:16px 10px;border-radius:30px;border:1px solid rgba(232,195,60,.3);background:rgba(20,19,16,.82);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 18px 44px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.18)}
+ body[data-menu="dock"] .side-brand{padding-bottom:12px;margin-bottom:10px}
+ body[data-menu="dock"] .side-brand img{height:48px}
+ body[data-menu="dock"] .side-brand .nome,body[data-menu="dock"] .side-brand .sub,body[data-menu="dock"] .side-user .grow{display:none}
+ body[data-menu="dock"] nav.bottom button{flex-direction:column;justify-content:center;gap:3px;padding:10px 2px;font-size:11px;text-align:center;border-radius:20px}
+ body[data-menu="dock"] nav.bottom button:hover{transform:none}
+ body[data-menu="dock"] .side-user{justify-content:center;padding:8px}
+ body[data-menu="dock"] .side-actions{grid-template-columns:1fr}
+ body[data-menu="dock"] .side-actions button{flex-direction:column;gap:3px;font-size:11px;padding:9px 2px}
+ body[data-menu="dock"] nav.bottom .menu-modos{flex-direction:column;align-items:center}
+ body[data-menu="dock"] .wrap.logged{margin-left:calc(136px + max(0px,(100vw - 136px - 1240px)/2))}
+ body[data-menu="dock"] .modal-bg,body[data-menu="dock"] .video-bg{padding-left:136px}
+ body[data-menu="dock"] .notice{left:152px}
+}
+@media(prefers-reduced-motion:reduce){.menu-modos button{transition:none}}
+@media print{nav.bottom,.menu-modos,nav.tabs,header.top .no-print,.notice,.video-bg{display:none!important}header.top.logged{display:block}.wrap,.wrap.logged{margin:0 auto;max-width:none;padding:16px}}
 </style>
 </head>
 <body>
@@ -426,22 +473,30 @@ pessoa:'<circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.
 halter:'<path d="M7 8v8M4 10v4M17 8v8M20 10v4M7 12h10"/>',
 calendario:'<rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><path d="m9.2 15.2 2 2 3.8-4"/>',
 prancheta:'<rect x="6" y="4.5" width="12" height="16.5" rx="2"/><path d="M9.5 4.5a2.5 2.5 0 0 1 5 0"/><path d="M9.5 11h5M9.5 14.5h5M9.5 18h3"/>',
+menuAberto:'<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15"/>',
+menuRecolhido:'<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M8 4.5v15M13.5 9.5 11 12l2.5 2.5"/>',
+menuDock:'<rect x="4" y="15" width="16" height="5" rx="2.5"/><path d="M8 17.5h.01M12 17.5h.01M16 17.5h.01" stroke-width="3"/>',
 engrenagem:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>'};
 function icon(n){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||"")+'</svg>'; }
+
+const MENU_MODOS=[["aberto","Menu aberto","menuAberto"],["recolhido","Menu recolhido só ícones","menuRecolhido"],["dock","Menu dock flutuante","menuDock"]];
+function menuMode(){ try{ const m=localStorage.getItem("performance-menu"); if(MENU_MODOS.some(x=>x[0]===m))return m; }catch(e){} return (window.innerWidth>=900?"aberto":"dock"); }
+function applyMenuMode(m){ document.body.dataset.menu=m; document.querySelectorAll("[data-menu-mode]").forEach(b=>{ const on=b.dataset.menuMode===m; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on?"true":"false"); }); }
+function menuModosHtml(){ const cur=menuMode(); return '<div class="menu-modos no-print" role="group" aria-label="Jeito do menu">'+MENU_MODOS.map(x=>'<button type="button" data-menu-mode="'+x[0]+'" class="'+(cur===x[0]?"on":"")+'" aria-pressed="'+(cur===x[0])+'" aria-label="'+x[1]+'" title="'+x[1]+'">'+icon(x[2])+'</button>').join("")+'</div>'; }
 function headerHtml(subtitle){ return '<header class="top'+(S.user?' logged':'')+'"><div class="in"><img class="logo" alt="Academia Performance" src="'+logoSrc()+'"><div class="grow"><div class="bold trunc">'+esc(GYM.nome)+'</div><div class="tiny dim trunc">'+esc(subtitle||GYM.horario)+'</div></div>'
-  +(S.role==="equipe"&&isAdmin()?'<button type="button" class="btn ghost gear no-print'+(S.tab==="config"?" on":"")+'" data-tab="config" aria-label="Configurações" title="Configurações">'+icon("engrenagem")+'</button>':"")
+  +(S.user?menuModosHtml():"")+(S.role==="equipe"&&isAdmin()?'<button type="button" class="btn ghost gear no-print'+(S.tab==="config"?" on":"")+'" data-tab="config" aria-label="Configurações" title="Configurações">'+icon("engrenagem")+'</button>':"")
   +'<button type="button" class="btn ghost small no-print" data-act="theme" aria-label="Alternar tema claro e escuro">'+icon("lua")+' Tema</button>'
   +(S.user?'<button type="button" class="btn ghost small no-print" data-act="logout">'+icon("sair")+' Sair</button>':"")+'</div></header>'; }
-function tabsHtml(tabs,current,attr){ const btn=t=>'<button type="button" data-'+attr+'="'+t[0]+'" class="'+(current===t[0]?"on":"")+'"'+(current===t[0]?' aria-current="page"':"")+'>'+'<span class="ic">'+icon(t[2])+'</span><span>'+esc(t[1])+'</span></button>';
+function tabsHtml(tabs,current,attr){ const btn=t=>'<button type="button" title="'+esc(t[1])+'" aria-label="'+esc(t[1])+'" data-'+attr+'="'+t[0]+'" class="'+(current===t[0]?"on":"")+'"'+(current===t[0]?' aria-current="page"':"")+'>'+'<span class="ic">'+icon(t[2])+'</span><span class="lbl">'+esc(t[1])+'</span></button>';
   const equipe=attr==="tab"; const pessoa=equipe?me():(S.alunos&&S.alunos[0]);
   const nome=pessoa?pessoa.nome:""; const papel=equipe?(isAdmin()?"Administrador":"Personal"):"Aluno";
   const avatar=(equipe&&pessoa&&pessoa.uid)?'<span data-avatar-user="'+esc(pessoa.uid)+'">'+avatarHtml(nome)+'</span>':avatarHtml(nome);
-  const config=(equipe&&isAdmin())?'<button type="button" data-tab="config" class="side-only'+(S.tab==="config"?" on":"")+'"'+(S.tab==="config"?' aria-current="page"':"")+'>'+'<span class="ic">'+icon("engrenagem")+'</span><span>Configurações</span></button>':"";
+  const config=(equipe&&isAdmin())?'<button type="button" data-tab="config" class="side-only'+(S.tab==="config"?" on":"")+'"'+(S.tab==="config"?' aria-current="page"':"")+'>'+'<span class="ic">'+icon("engrenagem")+'</span><span class="lbl">Configurações</span></button>':"";
   return '<nav class="bottom" aria-label="Menu principal">'
     +'<div class="side-brand"><img alt="Logo Academia Performance" src="'+logoSrc()+'"><div class="nome">'+esc(GYM.nome)+'</div><div class="sub">'+esc(GYM.horario)+'<br>'+esc(GYM.endereco)+'</div></div>'
     +tabs.map(btn).join("")+config
     +'<div class="side-foot"><div class="side-user">'+avatar+'<div class="grow"><div class="unome">'+esc(nome)+'</div><div class="upapel">'+papel+'</div></div></div>'
-    +'<div class="side-actions"><button type="button" data-act="theme" aria-label="Alternar tema claro e escuro">'+icon("lua")+' Tema</button><button type="button" data-act="logout">'+icon("sair")+' Sair</button></div></div>'
+    +'<div class="side-actions"><button type="button" data-act="theme" aria-label="Alternar tema claro e escuro">'+icon("lua")+'<span class="lbl">Tema</span></button><button type="button" data-act="logout" aria-label="Sair">'+icon("sair")+'<span class="lbl">Sair</span></button></div></div>'+menuModosHtml()
     +'</nav>'; }
 function lineChart(points,unit){ if(points.length<2)return '<p class="dim small">Registre pelo menos duas avaliações para ver o gráfico.</p>';
   const vals=points.map(p=>p.value),min=Math.min.apply(null,vals),max=Math.max.apply(null,vals),pad=(max-min)*0.15||1;
@@ -1009,7 +1064,8 @@ function render(){ const app=$("#app"); if(!app)return;
   app.innerHTML='<div class="wrap"><p class="dim">Carregando…</p></div>'; }
 function hydrateImages(){ document.querySelectorAll("[data-img]").forEach(async img=>{ const url=await loadImage(img.dataset.img); if(url)img.src=url; });
   document.querySelectorAll("[data-avatar-user]").forEach(async box=>{ const u=S.usuarios.find(x=>x.uid===box.dataset.avatarUser); if(u&&u.fotoImagemId){ const url=await loadImage(u.fotoImagemId); if(url)box.innerHTML=avatarHtml(u.nome,url); } }); }
-function bindCommon(){ document.querySelectorAll("[data-act=theme]").forEach(b=>b.onclick=()=>{ const cur=document.documentElement.dataset.theme==="dark"?"light":"dark"; document.documentElement.dataset.theme=cur; try{localStorage.setItem("performance-tema",cur);}catch(e){} });
+function bindCommon(){ applyMenuMode(menuMode()); document.querySelectorAll("[data-menu-mode]").forEach(b=>b.onclick=()=>{ const m=b.dataset.menuMode; try{localStorage.setItem("performance-menu",m);}catch(e){} applyMenuMode(m); });
+  document.querySelectorAll("[data-act=theme]").forEach(b=>b.onclick=()=>{ const cur=document.documentElement.dataset.theme==="dark"?"light":"dark"; document.documentElement.dataset.theme=cur; try{localStorage.setItem("performance-tema",cur);}catch(e){} });
   document.querySelectorAll("[data-act=logout]").forEach(b=>b.onclick=async()=>{ stopSubs(); await auth.signOut(); }); }
 function bindStudent(st){ bindVideoButtons(document); document.querySelectorAll("[data-aluno-tab]").forEach(b=>b.onclick=()=>{ S.alunoTab=b.dataset.alunoTab; render(); });
   if(S.alunoTab==="checklist")bindTreinoDia(st); }
