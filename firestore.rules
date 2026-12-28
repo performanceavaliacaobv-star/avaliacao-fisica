@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // Avaliação Física — Academia Performance
-// Regras versão 2026-12-24.1
+// Regras versão 2026-12-28.1
 // Sem login: só a leitura do documento de instalação (para a tela de
 // entrada saber se o sistema já foi instalado).
 // Equipe (administrador/personal com perfil ativo em usuarios/{uid}):
@@ -20,6 +20,17 @@ rules_version = '2';
 // Versão 2026-12-23.3: coleção nova exercicios (catálogo editável da
 // equipe, mesclado ao catálogo embutido). Equipe lê e cria; quem criou
 // ou o administrador edita/exclui. Nada mais mudou.
+// Versão 2026-12-28.1 (meuPersonal idêntico ao quadro): coleções novas
+// aditivas mensagensChat (chat aluno <-> personal responsável; admin vê
+// todos; aluno apaga as próprias mensagens) e nutricaoDias (nutrição e
+// hidratação registradas manualmente pelo aluno; equipe só lê; aluno
+// apaga o próprio registro). Exercício ganha campo categoria
+// (Musculação/Cardio/Funcional/Alongamento) e o espelho
+// videosExercicios vira espelho da biblioteca (grupo, categoria,
+// descrição, excluido; vídeo pode ser vazio). Aluno ganha
+// responsavelTelefone (telefone do personal, para ligar/WhatsApp no
+// chat). Nenhuma regra existente foi enfraquecida; sem cadastro
+// público, sem pagamento/premium.
 // Versão 2026-12-24.1: coleção nova videosExercicios, espelho público
 // mínimo do vídeo demonstrativo do exercício (só nome, nomeNorm, link
 // https do vídeo — ex.: Google Drive compartilhado "qualquer pessoa com
@@ -105,7 +116,7 @@ service cloud.firestore {
         && d.ativo is bool;
     }
     function validStudent(d) {
-      return d.keys().hasOnly(['id', 'nome', 'sexo', 'nascimento', 'telefone', 'email', 'objetivo', 'nivel', 'observacoes', 'responsavelUid', 'responsavelId', 'responsavelNome', 'ativo', 'cpf', 'acessoUid', 'acessoVersao', 'mensalidadeCentavos', 'proximoVencimento', 'origemCadastro', 'criadoEm', 'atualizadoEm'])
+      return d.keys().hasOnly(['id', 'nome', 'sexo', 'nascimento', 'telefone', 'email', 'objetivo', 'nivel', 'observacoes', 'responsavelUid', 'responsavelId', 'responsavelNome', 'responsavelTelefone', 'ativo', 'cpf', 'acessoUid', 'acessoVersao', 'mensalidadeCentavos', 'proximoVencimento', 'origemCadastro', 'criadoEm', 'atualizadoEm'])
         && d.id is number
         && d.nome is string && d.nome.size() > 0 && d.nome.size() <= 120
         && d.sexo in ['M', 'F']
@@ -114,6 +125,7 @@ service cloud.firestore {
         && (d.responsavelId == null || d.responsavelId is number)
         && ((d.responsavelUid == null) == (d.responsavelId == null))
         && (!('responsavelNome' in d) || d.responsavelNome == null || d.responsavelNome is string)
+        && (!('responsavelTelefone' in d) || d.responsavelTelefone == null || (d.responsavelTelefone is string && d.responsavelTelefone.size() <= 30))
         && (!('cpf' in d) || d.cpf == null)
         && (!('acessoUid' in d) || d.acessoUid == null || d.acessoUid is string)
         && (!('acessoVersao' in d) || d.acessoVersao is number)
@@ -641,10 +653,11 @@ service cloud.firestore {
     match /exercicios/{exercicioId} {
       allow get, list: if activeProfile();
       allow create: if activeProfile()
-        && request.resource.data.keys().hasOnly(['id', 'nome', 'grupo', 'apelidos', 'equipamento', 'descricao', 'video', 'baseNome', 'excluido', 'donoUid', 'donoId', 'criadoEm', 'atualizadoEm'])
+        && request.resource.data.keys().hasOnly(['id', 'nome', 'grupo', 'categoria', 'apelidos', 'equipamento', 'descricao', 'video', 'baseNome', 'excluido', 'donoUid', 'donoId', 'criadoEm', 'atualizadoEm'])
         && string(request.resource.data.id) == exercicioId
         && request.resource.data.nome is string && request.resource.data.nome.size() > 0 && request.resource.data.nome.size() <= 120
         && request.resource.data.grupo is string && request.resource.data.grupo.size() <= 60
+        && (!('categoria' in request.resource.data) || request.resource.data.categoria in ['Musculação', 'Cardio', 'Funcional', 'Alongamento'])
         && request.resource.data.apelidos is string && request.resource.data.apelidos.size() <= 200
         && request.resource.data.equipamento is string && request.resource.data.equipamento.size() <= 80
         && request.resource.data.descricao is string && request.resource.data.descricao.size() <= 1000
@@ -655,9 +668,10 @@ service cloud.firestore {
       allow update: if (isAdmin() || resource.data.donoUid == request.auth.uid)
         && request.resource.data.id == resource.data.id
         && request.resource.data.donoUid == resource.data.donoUid
-        && request.resource.data.keys().hasOnly(['id', 'nome', 'grupo', 'apelidos', 'equipamento', 'descricao', 'video', 'baseNome', 'excluido', 'donoUid', 'donoId', 'criadoEm', 'atualizadoEm'])
+        && request.resource.data.keys().hasOnly(['id', 'nome', 'grupo', 'categoria', 'apelidos', 'equipamento', 'descricao', 'video', 'baseNome', 'excluido', 'donoUid', 'donoId', 'criadoEm', 'atualizadoEm'])
         && request.resource.data.nome is string && request.resource.data.nome.size() > 0 && request.resource.data.nome.size() <= 120
         && request.resource.data.grupo is string && request.resource.data.grupo.size() <= 60
+        && (!('categoria' in request.resource.data) || request.resource.data.categoria in ['Musculação', 'Cardio', 'Funcional', 'Alongamento'])
         && request.resource.data.apelidos is string && request.resource.data.apelidos.size() <= 200
         && request.resource.data.equipamento is string && request.resource.data.equipamento.size() <= 80
         && request.resource.data.descricao is string && request.resource.data.descricao.size() <= 1000
@@ -666,35 +680,199 @@ service cloud.firestore {
       allow delete: if isAdmin() || resource.data.donoUid == request.auth.uid;
     }
 
-    // Espelho público mínimo do vídeo do exercício: só nome + link https
+    // Espelho público mínimo da biblioteca de exercícios: nome, grupo,
+    // categoria, descrição e link https
     // do vídeo demonstrativo. Leitura pública (sem dado de aluno) para a
     // área do aluno mostrar o player; escrita só da equipe ativa.
     match /videosExercicios/{videoId} {
       allow get, list: if true;
       allow create: if activeProfile()
-        && request.resource.data.keys().hasOnly(['id', 'nome', 'nomeNorm', 'video', 'donoUid', 'atualizadoEm'])
+        && request.resource.data.keys().hasOnly(['id', 'nome', 'nomeNorm', 'video', 'grupo', 'categoria', 'descricao', 'excluido', 'donoUid', 'atualizadoEm'])
         && request.resource.data.id == videoId
         && request.resource.data.id is string && request.resource.data.id.size() > 0 && request.resource.data.id.size() <= 220
         && request.resource.data.nome is string && request.resource.data.nome.size() > 0 && request.resource.data.nome.size() <= 120
         && request.resource.data.nomeNorm is string && request.resource.data.nomeNorm.size() > 0 && request.resource.data.nomeNorm.size() <= 200
-        && request.resource.data.video is string && request.resource.data.video.size() > 0 && request.resource.data.video.size() <= 500
-        && request.resource.data.video.matches('https://.+')
+        && request.resource.data.video is string && request.resource.data.video.size() <= 500
+        && (request.resource.data.video.size() == 0 || request.resource.data.video.matches('https://.+'))
+        && (!('grupo' in request.resource.data) || (request.resource.data.grupo is string && request.resource.data.grupo.size() <= 60))
+        && (!('categoria' in request.resource.data) || request.resource.data.categoria in ['Musculação', 'Cardio', 'Funcional', 'Alongamento'])
+        && (!('descricao' in request.resource.data) || (request.resource.data.descricao is string && request.resource.data.descricao.size() <= 1000))
+        && (!('excluido' in request.resource.data) || request.resource.data.excluido is bool)
         && request.resource.data.donoUid is string && request.resource.data.donoUid.size() > 0 && request.resource.data.donoUid.size() <= 128
         && (request.resource.data.donoUid == request.auth.uid || isAdmin())
         && request.resource.data.atualizadoEm is number;
       allow update: if activeProfile()
         && (isAdmin() || resource.data.donoUid == request.auth.uid)
-        && request.resource.data.keys().hasOnly(['id', 'nome', 'nomeNorm', 'video', 'donoUid', 'atualizadoEm'])
+        && request.resource.data.keys().hasOnly(['id', 'nome', 'nomeNorm', 'video', 'grupo', 'categoria', 'descricao', 'excluido', 'donoUid', 'atualizadoEm'])
         && request.resource.data.id == resource.data.id
         && request.resource.data.id == videoId
         && request.resource.data.donoUid == resource.data.donoUid
         && request.resource.data.nome is string && request.resource.data.nome.size() > 0 && request.resource.data.nome.size() <= 120
         && request.resource.data.nomeNorm is string && request.resource.data.nomeNorm.size() > 0 && request.resource.data.nomeNorm.size() <= 200
-        && request.resource.data.video is string && request.resource.data.video.size() > 0 && request.resource.data.video.size() <= 500
-        && request.resource.data.video.matches('https://.+')
+        && request.resource.data.video is string && request.resource.data.video.size() <= 500
+        && (request.resource.data.video.size() == 0 || request.resource.data.video.matches('https://.+'))
+        && (!('grupo' in request.resource.data) || (request.resource.data.grupo is string && request.resource.data.grupo.size() <= 60))
+        && (!('categoria' in request.resource.data) || request.resource.data.categoria in ['Musculação', 'Cardio', 'Funcional', 'Alongamento'])
+        && (!('descricao' in request.resource.data) || (request.resource.data.descricao is string && request.resource.data.descricao.size() <= 1000))
+        && (!('excluido' in request.resource.data) || request.resource.data.excluido is bool)
         && request.resource.data.atualizadoEm is number;
       allow delete: if activeProfile()
         && (isAdmin() || resource.data.donoUid == request.auth.uid);
+    }
+
+
+    // Chat aluno <-> personal responsável (2026-12-28.1). Aluno lê/envia
+    // só na conversa dele; personal só dos alunos dele; administrador
+    // todos. Sem leitura pública. Aluno apaga as próprias mensagens
+    // (LGPD); equipe apaga as dela. naoLidaPara marca não lida simples:
+    // quem recebe pode limpar só esse campo.
+    function validChat(d) {
+      return d.keys().hasOnly(['id', 'alunoId', 'acessoUid', 'alunoAtivo', 'responsavelUid', 'responsavelId', 'autorUid', 'autorPapel', 'texto', 'naoLidaPara', 'criadoEm', 'atualizadoEm'])
+        && d.id is number
+        && d.alunoId is number
+        && (d.acessoUid == null || d.acessoUid is string)
+        && d.alunoAtivo is bool
+        && (d.responsavelUid == null || d.responsavelUid is string)
+        && (!('responsavelId' in d) || d.responsavelId == null || d.responsavelId is number)
+        && d.autorUid is string && d.autorUid.size() > 0 && d.autorUid.size() <= 128
+        && d.autorPapel in ['aluno', 'personal', 'administrador']
+        && d.texto is string && d.texto.size() > 0 && d.texto.size() <= 1000
+        && (d.naoLidaPara == null || d.naoLidaPara in ['equipe', 'aluno'])
+        && d.criadoEm is number && d.atualizadoEm is number;
+    }
+    match /mensagensChat/{mensagemId} {
+      allow get, list: if isAdmin()
+        || (isPersonal() && resource.data.responsavelUid == request.auth.uid)
+        || ownStudentDoc(resource.data);
+      allow create: if validChat(request.resource.data)
+        && string(request.resource.data.id) == mensagemId
+        && request.resource.data.autorUid == request.auth.uid
+        && request.resource.data.criadoEm <= request.time.toMillis() + 600000
+        && request.resource.data.criadoEm >= request.time.toMillis() - 172800000
+        && studentExists(request.resource.data.alunoId)
+        && request.resource.data.acessoUid == studentData(request.resource.data.alunoId).get('acessoUid', null)
+        && request.resource.data.responsavelUid == studentData(request.resource.data.alunoId).responsavelUid
+        && (
+          (
+            // Aluno escrevendo na própria conversa.
+            request.resource.data.autorPapel == 'aluno'
+            && request.resource.data.acessoUid == request.auth.uid
+            && request.resource.data.alunoAtivo == true
+            && request.resource.data.naoLidaPara == 'equipe'
+            && studentSelf(request.resource.data.alunoId)
+          )
+          || (
+            // Equipe respondendo: administrador qualquer aluno;
+            // personal só aluno dele. O papel gravado bate o perfil.
+            activeProfile()
+            && request.resource.data.autorPapel == profile().papel
+            && request.resource.data.naoLidaPara == 'aluno'
+            && studentData(request.resource.data.alunoId).ativo == true
+            && (isAdmin() || request.resource.data.responsavelUid == request.auth.uid)
+          )
+        );
+      allow update: if validChat(request.resource.data)
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.alunoId == resource.data.alunoId
+        && request.resource.data.autorUid == resource.data.autorUid
+        && request.resource.data.texto == resource.data.texto
+        && request.resource.data.criadoEm == resource.data.criadoEm
+        && (
+          (
+            // Quem recebeu marca como lida: só naoLidaPara muda.
+            request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['naoLidaPara', 'atualizadoEm'])
+            && request.resource.data.naoLidaPara == null
+            && (
+              (resource.data.acessoUid == request.auth.uid && studentSelf(resource.data.alunoId))
+              || isAdmin()
+              || (isPersonal() && resource.data.responsavelUid == request.auth.uid)
+            )
+          )
+          || (
+            // Equipe ajustando vínculo/responsável (troca de acesso,
+            // transferência, desativação): nenhum outro campo muda.
+            (isAdmin() || (isPersonal() && resource.data.responsavelUid == request.auth.uid))
+            && request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['acessoUid', 'alunoAtivo', 'responsavelUid', 'responsavelId', 'atualizadoEm'])
+          )
+        );
+      allow delete: if isAdmin()
+        || resource.data.autorUid == request.auth.uid
+        || (
+          // Personal dono excluindo o aluno: o chat sai junto, no
+          // mesmo lote em que o cadastro do aluno é apagado.
+          isPersonal()
+          && resource.data.responsavelUid == request.auth.uid
+          && !existsAfter(studentPath(resource.data.alunoId))
+        );
+    }
+
+    // Nutrição e hidratação manuais do aluno (2026-12-28.1): um
+    // documento por aluno/dia (id alunoId_data). Aluno cria/edita/apaga
+    // só o próprio registro; personal responsável e administrador só
+    // leem (não editam). Sem meta inventada: metaKcal é do aluno ou
+    // null. Começa vazio; nada é calculado pelo sistema além da soma
+    // do que o aluno digitou.
+    function validNutricao(d) {
+      return d.keys().hasOnly(['id', 'alunoId', 'acessoUid', 'alunoAtivo', 'responsavelUid', 'responsavelId', 'data', 'refeicoesJson', 'proteinas', 'carboidratos', 'gorduras', 'kcalTotal', 'metaKcal', 'aguaMl', 'criadoEm', 'atualizadoEm'])
+        && d.id is string && d.id.size() <= 40
+        && d.alunoId is number
+        && (d.acessoUid == null || d.acessoUid is string)
+        && d.alunoAtivo is bool
+        && (d.responsavelUid == null || d.responsavelUid is string)
+        && (!('responsavelId' in d) || d.responsavelId == null || d.responsavelId is number)
+        && d.data is string && d.data.size() == 10
+        && d.refeicoesJson is string && d.refeicoesJson.size() <= 20000
+        && d.proteinas is number && d.proteinas >= 0 && d.proteinas <= 5000
+        && d.carboidratos is number && d.carboidratos >= 0 && d.carboidratos <= 5000
+        && d.gorduras is number && d.gorduras >= 0 && d.gorduras <= 5000
+        && d.kcalTotal is number && d.kcalTotal >= 0 && d.kcalTotal <= 30000
+        && (d.metaKcal == null || (d.metaKcal is number && d.metaKcal >= 500 && d.metaKcal <= 20000))
+        && d.aguaMl is number && d.aguaMl >= 0 && d.aguaMl <= 20000
+        && d.criadoEm is number && d.atualizadoEm is number;
+    }
+    match /nutricaoDias/{diaId} {
+      allow get, list: if isAdmin()
+        || (isPersonal() && resource.data.responsavelUid == request.auth.uid)
+        || ownStudentDoc(resource.data);
+      allow create: if validNutricao(request.resource.data)
+        && request.resource.data.id == diaId
+        && diaId == string(request.resource.data.alunoId) + '_' + request.resource.data.data
+        && request.resource.data.acessoUid == request.auth.uid
+        && request.resource.data.alunoAtivo == true
+        && studentSelf(request.resource.data.alunoId)
+        && request.resource.data.responsavelUid == studentData(request.resource.data.alunoId).responsavelUid
+        && request.resource.data.criadoEm <= request.time.toMillis() + 600000
+        && request.resource.data.criadoEm >= request.time.toMillis() - 172800000;
+      allow update: if validNutricao(request.resource.data)
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.alunoId == resource.data.alunoId
+        && request.resource.data.data == resource.data.data
+        && request.resource.data.criadoEm == resource.data.criadoEm
+        && (
+          (
+            // O próprio aluno editando o registro dele.
+            resource.data.acessoUid == request.auth.uid
+            && request.resource.data.acessoUid == resource.data.acessoUid
+            && request.resource.data.alunoAtivo == resource.data.alunoAtivo
+            && request.resource.data.responsavelUid == resource.data.responsavelUid
+            && studentSelf(resource.data.alunoId)
+          )
+          || (
+            // Equipe só ajusta vínculo/responsável, nunca o conteúdo.
+            (isAdmin() || (isPersonal() && resource.data.responsavelUid == request.auth.uid))
+            && request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['acessoUid', 'alunoAtivo', 'responsavelUid', 'responsavelId', 'atualizadoEm'])
+          )
+        );
+      allow delete: if isAdmin()
+        || (resource.data.acessoUid == request.auth.uid && studentSelf(resource.data.alunoId))
+        || (
+          isPersonal()
+          && resource.data.responsavelUid == request.auth.uid
+          && !existsAfter(studentPath(resource.data.alunoId))
+        );
     }
 
     match /{document=**} {
