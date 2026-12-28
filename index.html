@@ -143,13 +143,6 @@ input[type="checkbox"].check{width:26px;height:26px;min-width:26px;accent-color:
 .topbar .marca small{display:block;color:var(--texto-2);font-size:12px;font-weight:700;letter-spacing:.08em}
 .conteudo{width:min(100%,1120px);margin:0 auto;padding:18px 16px calc(118px + env(safe-area-inset-bottom))}
 .conteudo.aluno{width:min(100%,760px)}
-.nav-inferior{position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--superficie);border-top:1px solid var(--borda);padding:6px 6px calc(6px + env(safe-area-inset-bottom));display:flex;box-shadow:0 -8px 24px rgba(11,42,107,.08)}
-.nav-inferior button{flex:1 1 0;min-width:0;overflow-wrap:anywhere;min-height:58px;border:none;background:none;border-radius:18px;color:var(--texto-2);font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;padding:4px 2px}
-.nav-inferior button svg{width:24px;height:24px}
-.nav-inferior button.on{color:var(--azul-escuro);background:var(--grad-azul-suave)}
-.nav-inferior button.on::after{content:"";position:absolute;top:4px;width:26px;height:4px;border-radius:var(--pilula);background:var(--laranja)}
-.nav-inferior.rolavel{overflow-x:auto;scrollbar-width:none;scroll-padding-inline:8px;padding-inline:8px}.nav-inferior.rolavel::-webkit-scrollbar{display:none}
-.nav-inferior.rolavel button{flex:0 0 74px}
 .ponto{position:absolute;top:6px;right:calc(50% - 22px);min-width:22px;height:22px;padding:0 5px;border-radius:var(--pilula);background:var(--laranja-texto);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .lateral{display:none}
 @media(min-width:1024px){
@@ -173,17 +166,9 @@ input[type="checkbox"].check{width:26px;height:26px;min-width:26px;accent-color:
   .lateral .quem b{color:#fff;display:block;font-size:14.5px}
   .app-equipe .principal{flex:1;min-width:0}
   .app-equipe .conteudo{padding-bottom:40px}
-  .nav-inferior.equipe{display:none}
-  body.menu-dock .lateral{display:none}
-  body.menu-dock .app-equipe{display:block}
-  body.menu-dock .nav-inferior.equipe{display:flex;left:50%;right:auto;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));border:1px solid var(--borda);border-radius:var(--pilula);box-shadow:var(--sombra);padding:6px;max-width:96vw}
-  body.menu-dock .nav-inferior.equipe button{flex:0 0 76px;border-radius:var(--pilula)}
-  body.menu-dock .conteudo{padding-bottom:130px}
 }
 @media(min-width:1024px){
   .conteudo.aluno{padding-bottom:40px}
-  .nav-inferior.aluno{left:50%;right:auto;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));width:min(96vw,620px);border:1px solid var(--borda);border-radius:var(--pilula);box-shadow:var(--sombra);padding:6px}
-  .nav-inferior.aluno button{border-radius:var(--pilula)}
 }
 /* ---------- listas / chat / treino ---------- */
 .item-lista{display:flex;align-items:center;gap:14px}
@@ -250,7 +235,7 @@ summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:p
 .modal-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
 .relatorio-print{display:none}
 @media print{
-  body{background:#fff}.topbar,.lateral,.nav-inferior,#notice,.modal-fundo{display:none!important}
+  body{background:#fff}.topbar,.lateral,.gaveta-fundo,.btn-menu,#notice,.modal-fundo{display:none!important}
   .conteudo{padding:0;width:100%}
 }
 @media(max-width:560px){
@@ -278,8 +263,6 @@ td,th{padding:7px 8px}
 .topbar .marca img{height:38px}
 .conteudo{width:min(100%,1240px);padding:12px 14px calc(104px + env(safe-area-inset-bottom))}
 .conteudo.aluno{width:min(100%,820px)}
-.nav-inferior{padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
-.nav-inferior button{min-height:54px;gap:2px}
 .splash{padding:20px 16px}
 .logo-card{padding:16px 20px;border-radius:26px}
 .splash h1{margin-top:18px;font-size:31px}
@@ -387,13 +370,6 @@ h1,h2,h3{letter-spacing:-.02em;font-weight:800}
 /* --- topo de vidro: conteúdo passa por baixo desfocado --- */
 .topbar{background:var(--vidro);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid rgba(211,223,246,.7)}
 /* --- menu inferior: cápsula flutuante de vidro (celular) --- */
-.nav-inferior{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));border:1px solid rgba(211,223,246,.85);border-radius:28px;background:var(--vidro);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:var(--sombra-flutuante);padding:6px}
-.nav-inferior button{border-radius:22px;transition:transform .18s var(--mola),background .18s,color .18s}
-.nav-inferior button:active{transform:scale(.93)}
-.nav-inferior button svg{transition:transform .2s var(--mola)}
-.nav-inferior button.on{background:var(--grad-azul-suave);box-shadow:inset 0 1px 0 #fff}
-.nav-inferior button.on svg{transform:translateY(-1px) scale(1.08)}
-.nav-inferior button.on::after{top:auto;bottom:5px;width:22px;height:4px}
 .conteudo{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 #notice{bottom:calc(104px + env(safe-area-inset-bottom))}
 .notice{border-radius:20px;box-shadow:var(--sombra-flutuante);animation:sobe .3s var(--mola)}
@@ -415,12 +391,54 @@ h1,h2,h3{letter-spacing:-.02em;font-weight:800}
   .lateral nav button{transition:transform .18s var(--mola),background .15s,color .15s}
   .lateral nav button:active{transform:scale(.97)}
   @media(hover:hover){.lateral nav button:hover{background:rgba(255,255,255,.14);color:#fff}.lateral nav button.on:hover{background:#fff;color:#0B2A6B}}
-  body.menu-dock .nav-inferior.equipe{background:var(--vidro);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:var(--sombra-flutuante);border-radius:28px}
-  .nav-inferior.aluno{background:var(--vidro);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:var(--sombra-flutuante);border-radius:28px}
   .conteudo{padding-bottom:36px}
 }
 @media(prefers-reduced-motion:reduce){.modal,.notice,.skeleton i{animation:none!important}}
-@media print{.nav-inferior{display:none!important}}
+
+/* MENU LATERAL (Jackson, 2026-12-28): barra de menus inferior CANCELADA.
+   Celular: hambúrguer no topo abre gaveta lateral deslizante (equipe e aluno),
+   fundo escurecido, fecha tocando fora/no X/ao escolher item. Desktop: lateral
+   fixa em cartão flutuante (equipe e aluno). Conteúdo aproveita o espaço que a
+   barra ocupava. Vidro na gaveta/topo, item ativo em pílula, toque >=44px. */
+.conteudo{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+#notice{bottom:calc(20px + env(safe-area-inset-bottom))}
+.btn-menu{flex:none}
+.gaveta-fundo{position:fixed;inset:0;z-index:90;width:100%;height:100%;border:0;padding:0;background:rgba(7,26,61,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;cursor:pointer}
+body.gaveta-aberta{overflow:hidden}
+body.gaveta-aberta .gaveta-fundo{opacity:1;visibility:visible}
+.lateral{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;z-index:95;width:min(84vw,320px);background:linear-gradient(180deg,rgba(7,26,61,.94) 0%,rgba(11,42,107,.94) 55%,rgba(20,71,200,.94) 100%);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));transform:translateX(-105%);visibility:hidden;transition:transform .3s var(--mola),visibility 0s .3s;overflow-y:auto;overscroll-behavior:contain;box-shadow:var(--sombra-flutuante);border-radius:0 28px 28px 0}
+body.gaveta-aberta .lateral{transform:none;visibility:visible;transition:transform .3s var(--mola)}
+.lateral .logo-lat{background:#fff;border-radius:20px;padding:8px 10px;margin-bottom:12px}
+.lateral .logo-lat img{display:block;width:100%;height:auto}
+.lateral nav{display:grid;gap:4px;width:100%}
+.lateral nav button{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 16px;border:none;border-radius:var(--pilula);background:transparent;color:#DCE8FF;font-weight:700;font-size:15px;text-align:left;position:relative;width:100%;transition:transform .18s var(--mola),background .15s,color .15s}
+.lateral nav button:active{transform:scale(.97)}
+.lateral nav button svg{width:23px;height:23px;flex:none}
+.lateral nav button.on{background:#fff;color:#0B2A6B}
+.lateral nav button.on::before{content:"";position:absolute;left:6px;width:5px;height:26px;border-radius:var(--pilula);background:var(--laranja)}
+.lateral .ponto{position:static;margin-left:auto;flex:none}
+.lateral .rodape-lat{margin-top:auto;width:100%;display:grid;gap:4px;padding-top:14px}
+.lateral .quem{padding:10px 14px;font-size:13px;color:#DCE8FF;overflow-wrap:anywhere}
+.lateral .quem b{color:#fff;display:block;font-size:14.5px}
+.gaveta-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.gaveta-cab .logo-lat{margin-bottom:0;flex:1;min-width:0}
+.gaveta-fechar{flex:none;width:48px;height:48px;min-width:48px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;display:inline-flex;align-items:center;justify-content:center}
+.gaveta-fechar svg{width:22px;height:22px}
+.gaveta-fechar:active{transform:scale(.92)}
+@media(min-width:1024px){
+  .gaveta-fundo,.btn-menu,.gaveta-fechar{display:none!important}
+  .app-equipe,.app-aluno{display:flex;min-height:100dvh}
+  .app-aluno .principal{flex:1;min-width:0}
+  .lateral{position:sticky;top:14px;bottom:auto;transform:none;visibility:visible;width:252px;flex:0 0 252px;height:calc(100dvh - 28px);margin:14px 0 14px 14px;border-radius:28px;overflow:hidden}
+  .lateral.aberto{width:252px;flex:0 0 252px}
+  .lateral.recolhido{width:82px;flex:0 0 82px;align-items:center}
+  .lateral.recolhido .logo-lat{padding:6px}
+  .lateral.recolhido .rotulo,.lateral.recolhido .quem{display:none}
+  .lateral.recolhido nav button{justify-content:center;padding:8px 0}
+  .lateral.recolhido .ponto{position:absolute;right:6px;top:6px;margin-left:0}
+  .conteudo{padding-bottom:36px}
+}
+@media(prefers-reduced-motion:reduce){.lateral,.gaveta-fundo{transition:none}}
 </style>
 </head>
 <body>
@@ -677,7 +695,7 @@ const S={usuario:null,perfil:null,papel:null,instalado:null,entrada:"splash",aba
   exerciciosCustom:[],videosExercicios:[],chat:[],nutricao:[],mapaCpf:{},
   aba:"painel",alunoId:null,sub:"resumo",abaAluno:"home",subAluno:"",busca:"",filtroAlunos:"todos",
   bibCat:"",bibQ:"",treinoAlunoId:null,treinoSel:null,chatAlunoId:null,nutriData:null,player:null,
-  menuModo:localStorage.getItem("personaldo-menu")||"aberto",ouvintes:[],pronto:false};
+  menuModo:localStorage.getItem("personaldo-menu")==="recolhido"?"recolhido":"aberto",ouvintes:[],pronto:false};
 const ehAdmin=()=>!!(S.perfil&&S.perfil.papel==="administrador");
 const eu=()=>S.perfil;
 const alunoPorId=id=>S.alunos.find(a=>a.id===id)||null;
@@ -1207,26 +1225,42 @@ function botaoAbaEquipe(a){const naoLidasChat=a[0]==="chat"?naoLidas("equipe",eh
   const totalChat=a[0]==="chat"?(ehAdmin()?naoLidas("equipe"):S.chat.filter(m=>m.naoLidaPara==="equipe"&&m.responsavelUid===eu().uid).length):0;
   return'<button type="button" data-aba="'+a[0]+'" class="'+(S.aba===a[0]?"on":"")+'" aria-label="'+a[1]+'"'+(S.aba===a[0]?' aria-current="page"':"")+'">'+icone(a[2])+'<span class="rotulo">'+a[1]+"</span>"
     +(totalChat?'<span class="ponto" aria-label="'+totalChat+' mensagens não lidas">'+totalChat+"</span>":"")+"</button>";}
+function cabGaveta(){return'<div class="gaveta-cab"><div class="logo-lat"><img alt="persoNaldo — Personal Trainer" src="'+LOGO+'"></div>'
+  +'<button type="button" class="gaveta-fechar" data-fechar-gaveta aria-label="Fechar menu">'+icone("fechar")+"</button></div>";}
+function fundoGaveta(){return'<button type="button" class="gaveta-fundo" data-fechar-gaveta aria-label="Fechar menu" tabindex="-1"></button>';}
+function botaoHamburguer(){return'<button type="button" class="iconbtn btn-menu" data-abrir-gaveta aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-lateral">'+icone("menu")+"</button>";}
+function fechaGaveta(){document.body.classList.remove("gaveta-aberta");
+  $$("[data-abrir-gaveta]").forEach(b=>b.setAttribute("aria-expanded","false"));}
+function ligaGaveta(){
+  $$("[data-abrir-gaveta]").forEach(b=>b.onclick=()=>{document.body.classList.add("gaveta-aberta");
+    b.setAttribute("aria-expanded","true");const f=$(".gaveta-fechar");if(f)f.focus();});
+  $$("[data-fechar-gaveta]").forEach(b=>b.onclick=()=>{fechaGaveta();
+    const h=$("[data-abrir-gaveta]");if(h)h.focus();});
+  const gaveta=$(".lateral");
+  if(gaveta)gaveta.onkeydown=e=>{
+    if(e.key==="Escape"){fechaGaveta();const h=$("[data-abrir-gaveta]");if(h)h.focus();}
+    else if(e.key==="Tab"&&document.body.classList.contains("gaveta-aberta")){
+      const focaveis=[...gaveta.querySelectorAll("button")].filter(x=>x.getClientRects().length);
+      if(!focaveis.length)return;const primeiro=focaveis[0],ultimo=focaveis[focaveis.length-1];
+      if(e.shiftKey&&document.activeElement===primeiro){e.preventDefault();ultimo.focus();}
+      else if(!e.shiftKey&&document.activeElement===ultimo){e.preventDefault();primeiro.focus();}}};}
 function htmlEquipe(corpo){
   const modo=S.menuModo;
-  const lateral='<aside class="lateral '+(modo==="recolhido"?"recolhido":"aberto")+'">'
-    +'<div class="logo-lat"><img alt="persoNaldo — Personal Trainer" src="'+LOGO+'"></div>'
+  const lateral='<aside class="lateral '+(modo==="recolhido"?"recolhido":"aberto")+'" id="menu-lateral" aria-label="Menu lateral">'
+    +cabGaveta()
     +"<nav>"+abasEquipeVisiveis().map(botaoAbaEquipe).join("")+"</nav>"
     +'<div class="rodape-lat"><div class="quem"><b>'+esc(eu().nome)+"</b>"+esc(ehAdmin()?"Administrador":"Personal")+"</div>"
-    +'<nav><button type="button" data-menu-modo aria-label="Trocar modo do menu">'+icone("menu")+'<span class="rotulo">Menu: '+(modo==="aberto"?"aberto":modo==="recolhido"?"recolhido":"dock")+"</span></button>"
+    +'<nav><button type="button" data-menu-modo aria-label="Trocar modo do menu no computador">'+icone("menu")+'<span class="rotulo">Menu: '+modo+"</span></button>"
     +'<button type="button" data-sair aria-label="Sair">'+icone("sair")+'<span class="rotulo">Sair</span></button></nav></div></aside>';
-  const topo='<header class="topbar"><div class="marca"><img alt="" src="'+LOGO+'"><div><b>persoNaldo</b><small>PERSONAL TRAINER</small></div></div>'
-    +'<button type="button" class="iconbtn" data-sair aria-label="Sair">'+icone("sair")+"</button></header>";
-  const inferior='<nav class="nav-inferior equipe rolavel" aria-label="Menu da equipe">'+abasEquipeVisiveis().map(botaoAbaEquipe).join("")+"</nav>";
-  return'<div class="app-equipe">'+lateral+'<div class="principal">'+topo+'<main class="conteudo">'+corpo+"</main></div></div>"+inferior;}
+  const topo='<header class="topbar">'+botaoHamburguer()+'<div class="marca"><img alt="" src="'+LOGO+'"><div><b>persoNaldo</b><small>PERSONAL TRAINER</small></div></div></header>';
+  return fundoGaveta()+'<div class="app-equipe">'+lateral+'<div class="principal">'+topo+'<main class="conteudo">'+corpo+"</main></div></div>";}
 function ligaShell(){
-  $$("[data-aba]").forEach(b=>b.onclick=()=>{S.aba=b.dataset.aba;if(S.aba!=="alunos")S.alunoId=null;S.player=null;renderiza();window.scrollTo(0,0);});
-  $$("[data-sair]").forEach(b=>b.onclick=async()=>{await auth.signOut();S.entrada="splash";});
+  ligaGaveta();
+  $$("[data-aba]").forEach(b=>b.onclick=()=>{fechaGaveta();S.aba=b.dataset.aba;if(S.aba!=="alunos")S.alunoId=null;S.player=null;renderiza();window.scrollTo(0,0);});
+  $$("[data-sair]").forEach(b=>b.onclick=async()=>{fechaGaveta();await auth.signOut();S.entrada="splash";});
   $$("[data-menu-modo]").forEach(b=>b.onclick=()=>{
-    S.menuModo=S.menuModo==="aberto"?"recolhido":S.menuModo==="recolhido"?"dock":"aberto";
+    S.menuModo=S.menuModo==="aberto"?"recolhido":"aberto";
     localStorage.setItem("personaldo-menu",S.menuModo);renderiza();});
-  document.body.classList.toggle("menu-dock",S.papel==="equipe"&&S.menuModo==="dock");
-  const abaAtiva=$(".nav-inferior.equipe button.on");if(abaAtiva)abaAtiva.scrollIntoView({inline:"center",block:"nearest"});
   ligaBotoesVideo(document);}
 function meusAlunos(){return ehAdmin()?S.alunos:S.alunos.filter(a=>a.responsavelUid===eu().uid);}
 
@@ -1826,20 +1860,22 @@ function ligaConfiguracoes(){
       aviso("Senha trocada.");form.reset();}
     catch(err){form.querySelector(".form-err").textContent=erroAmigavel(err);}};
   const menu=$("#btn-menu-modo-config");if(menu)menu.onclick=()=>{
-    S.menuModo=S.menuModo==="aberto"?"recolhido":S.menuModo==="recolhido"?"dock":"aberto";
+    S.menuModo=S.menuModo==="aberto"?"recolhido":"aberto";
     localStorage.setItem("personaldo-menu",S.menuModo);renderiza();};
   $$("[data-privacidade]").forEach(b=>b.onclick=modalPrivacidade);}
 
 /* ---------- aluno ---------- */
 const ABAS_ALUNO=[["home","Home","casa"],["treinos","Treinos","halter"],["chat","Chat","chat"],["nutricao","Nutrição","maca"],["perfil","Perfil","pessoa"]];
 function htmlAluno(aluno,corpo){
-  const topo='<header class="topbar"><div class="marca"><img alt="" src="'+LOGO+'"><div><b>persoNaldo</b><small>PERSONAL TRAINER</small></div></div>'
-    +'<button type="button" class="iconbtn" data-sair aria-label="Sair">'+icone("sair")+"</button></header>";
-  const inferior='<nav class="nav-inferior aluno" aria-label="Menu do aluno">'
-    +ABAS_ALUNO.map(a=>{const nl=a[0]==="chat"?naoLidas("aluno",aluno.id):0;
-      return'<button type="button" data-aba-aluno="'+a[0]+'" class="'+(S.abaAluno===a[0]&&!S.subAluno?"on":"")+'" aria-label="'+a[1]+'"'+(S.abaAluno===a[0]&&!S.subAluno?' aria-current="page"':"")+'">'+icone(a[2])+"<span>"+a[1]+"</span>"
-        +(nl?'<span class="ponto">'+nl+"</span>":"")+"</button>";}).join("")+"</nav>";
-  return topo+'<main class="conteudo aluno">'+corpo+"</main>"+inferior;}
+  const lateral='<aside class="lateral aberto" id="menu-lateral" aria-label="Menu lateral">'
+    +cabGaveta()
+    +"<nav>"+ABAS_ALUNO.map(a=>{const nl=a[0]==="chat"?naoLidas("aluno",aluno.id):0;
+      return'<button type="button" data-aba-aluno="'+a[0]+'" class="'+(S.abaAluno===a[0]&&!S.subAluno?"on":"")+'" aria-label="'+a[1]+'"'+(S.abaAluno===a[0]&&!S.subAluno?' aria-current="page"':"")+'">'+icone(a[2])+'<span class="rotulo">'+a[1]+"</span>"
+        +(nl?'<span class="ponto" aria-label="'+nl+' mensagens não lidas">'+nl+"</span>":"")+"</button>";}).join("")+"</nav>"
+    +'<div class="rodape-lat"><div class="quem"><b>'+esc(aluno.nome)+'</b>Aluno</div>'
+    +'<nav><button type="button" data-sair aria-label="Sair">'+icone("sair")+'<span class="rotulo">Sair</span></button></nav></div></aside>';
+  const topo='<header class="topbar">'+botaoHamburguer()+'<div class="marca"><img alt="" src="'+LOGO+'"><div><b>persoNaldo</b><small>PERSONAL TRAINER</small></div></div></header>';
+  return fundoGaveta()+'<div class="app-aluno">'+lateral+'<div class="principal">'+topo+'<main class="conteudo aluno">'+corpo+"</main></div></div>";}
 function conquistasDoAluno(aluno){const feitos=checklistDoAluno(aluno.id).filter(c=>c.feitos>0);
   const dias=[...new Set(feitos.map(c=>c.data))].sort();
   let seqDias=0;{let cursor=hojeStr();if(!dias.includes(cursor))cursor=somaDias(cursor,-1);
@@ -2109,7 +2145,7 @@ function renderiza(){const app=$("#app");
   if(!auth||!db){app.innerHTML='<main class="login-wrap"><div class="login-card"><div class="login-logo"><img alt="persoNaldo" src="'+LOGO+'"></div>'
     +'<h1 style="text-align:center">Sem conexão com o banco</h1><p class="dim mt" style="text-align:center">Não consegui carregar o Firebase. Confira a internet e recarregue a página.</p>'
     +'<button type="button" class="btn block mt2" onclick="location.reload()">Recarregar</button></div></main>';return;}
-  if(!S.usuario){document.body.classList.remove("menu-dock");app.innerHTML=htmlEntrada();ligaEntrada();return;}
+  if(!S.usuario){fechaGaveta();app.innerHTML=htmlEntrada();ligaEntrada();return;}
   if(S.papel==="equipe"&&S.perfil){
     if(S.aba==="configuracoes"&&!ehAdmin())S.aba="painel";
     let corpo="";
@@ -2156,10 +2192,10 @@ function renderiza(){const app=$("#app");
     else if(S.abaAluno==="perfil")corpo=htmlAlunoPerfil(aluno);
     else corpo=htmlAlunoHome(aluno);
     app.innerHTML=htmlAluno(aluno,corpo);
-    document.body.classList.remove("menu-dock");
-    $$("[data-aba-aluno]").forEach(b=>b.onclick=()=>{S.abaAluno=b.dataset.abaAluno;S.subAluno="";renderiza();window.scrollTo(0,0);});
+    ligaGaveta();
+    $$("[data-aba-aluno]").forEach(b=>b.onclick=()=>{fechaGaveta();S.abaAluno=b.dataset.abaAluno;S.subAluno="";renderiza();window.scrollTo(0,0);});
     $$("[data-sub-aluno]").forEach(b=>b.onclick=()=>{S.subAluno=b.dataset.subAluno;renderiza();window.scrollTo(0,0);});
-    $$("[data-sair]").forEach(b=>b.onclick=async()=>{await auth.signOut();S.entrada="splash";S.abaAluno="home";S.subAluno="";});
+    $$("[data-sair]").forEach(b=>b.onclick=async()=>{fechaGaveta();await auth.signOut();S.entrada="splash";S.abaAluno="home";S.subAluno="";});
     $$("[data-privacidade]").forEach(b=>b.onclick=modalPrivacidade);
     if(S.abaAluno==="treinos"&&!S.subAluno)ligaAlunoTreinos(aluno);
     if(S.abaAluno==="chat"&&!S.subAluno)ligaChat(aluno,true);
