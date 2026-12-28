@@ -329,6 +329,98 @@ details{padding:4px 12px}
 @media(min-width:561px){.grid.stats.g3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:900px){.grid.stats.g4desk{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* TENDÊNCIAS 2025/2026 (pesquisa web 2026-12-28, a pedido do Jackson):
+   Liquid Glass (Apple iOS 26): controles flutuam em cápsula translúcida sobre o
+   conteúdo — só na camada de navegação, nunca nos cards. Material 3 Expressive
+   (Google, 2025): botões pílula, indicador ativo em pílula, grupos segmentados,
+   movimento com mola, cantos grandes. Bento grid nos cards de métrica, bottom
+   sheet no celular, skeleton no carregamento, microinterações <300ms.
+   Regras do Jackson intactas: tema claro único, degradê só tons da mesma cor,
+   2 cards/linha, toque >=44px, ação só por botão, player com barrinha abaixo. */
+:root{
+  --mola:cubic-bezier(.34,1.4,.64,1);
+  --vidro:rgba(255,255,255,.82);
+  --sombra-flutuante:0 16px 40px rgba(11,42,107,.18),0 2px 8px rgba(11,42,107,.10);
+  --sombra-suave:0 1px 2px rgba(11,42,107,.05),0 8px 24px rgba(11,42,107,.07);
+}
+body{letter-spacing:-.01em}
+h1,h2,h3{letter-spacing:-.02em;font-weight:800}
+.stat .n,.badge,.ponto{font-variant-numeric:tabular-nums}
+/* --- botões: pílula expressiva, resposta ao toque, hierarquia clara --- */
+.btn{border-width:0;box-shadow:0 6px 18px rgba(20,71,200,.28);transition:transform .18s var(--mola),box-shadow .18s,opacity .15s,background .15s}
+.btn.laranja{box-shadow:0 6px 18px rgba(179,71,0,.30)}
+.btn.ghost{border:2px solid var(--borda);box-shadow:none}
+.btn.soft{box-shadow:none}
+.btn.danger{border:2px solid var(--erro);box-shadow:none}
+@media(hover:hover){.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(20,71,200,.32)}.btn.ghost:hover,.btn.soft:hover,.btn.danger:hover{box-shadow:var(--sombra-suave);border-color:var(--azul)}}
+.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.55;cursor:not-allowed;box-shadow:none;transform:none}
+.iconbtn{transition:transform .18s var(--mola),background .15s,border-color .15s}
+@media(hover:hover){.iconbtn:hover{background:var(--superficie-2);border-color:var(--azul)}}
+.iconbtn:active{transform:scale(.92)}
+.linkbtn{transition:background .15s,transform .18s var(--mola)}
+.linkbtn:active{transform:scale(.96)}
+@media(hover:hover){.linkbtn:hover{background:var(--superficie-2)}}
+/* --- chips/filtros: grupo segmentado, seleção muda forma e cor --- */
+.chips button{transition:transform .18s var(--mola),background .15s,color .15s,border-color .15s}
+.chips button:active{transform:scale(.95)}
+.chips button.on{box-shadow:0 6px 16px rgba(20,71,200,.28)}
+.abas button{transition:transform .18s var(--mola),background .15s,color .15s}
+.abas button:active{transform:scale(.97)}
+/* --- cards bento: cantos grandes, profundidade suave, um assunto por card --- */
+.card{border-radius:24px;box-shadow:var(--sombra-suave)}
+.stat .ic{border-radius:16px;background:var(--grad-azul-suave);box-shadow:inset 0 1px 0 #fff}
+.grid.stats .stat{border-radius:24px}
+.badge{letter-spacing:.01em}
+.avatar{box-shadow:0 6px 16px rgba(20,71,200,.25)}
+.thumb{border-radius:18px;box-shadow:var(--sombra-suave)}
+.ex-linha{border-radius:20px;box-shadow:var(--sombra-suave);transition:border-color .2s,background .2s}
+.checkbtn{transition:transform .2s var(--mola),background .15s,border-color .15s}
+.checkbtn:active{transform:scale(.9)}
+.barra{height:10px}
+.barra i{transition:width .5s var(--mola)}
+/* --- campos: preenchimento tonal, foco com anel --- */
+.input{border-radius:18px;background:#FBFCFF;transition:border-color .15s,box-shadow .15s,background .15s}
+.input:focus{background:#fff;box-shadow:0 0 0 4px var(--superficie-2)}
+@media(hover:hover){.input:hover{border-color:#A9C2F2}}
+/* --- topo de vidro: conteúdo passa por baixo desfocado --- */
+.topbar{background:var(--vidro);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid rgba(211,223,246,.7)}
+/* --- menu inferior: cápsula flutuante de vidro (celular) --- */
+.nav-inferior{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));border:1px solid rgba(211,223,246,.85);border-radius:28px;background:var(--vidro);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:var(--sombra-flutuante);padding:6px}
+.nav-inferior button{border-radius:22px;transition:transform .18s var(--mola),background .18s,color .18s}
+.nav-inferior button:active{transform:scale(.93)}
+.nav-inferior button svg{transition:transform .2s var(--mola)}
+.nav-inferior button.on{background:var(--grad-azul-suave);box-shadow:inset 0 1px 0 #fff}
+.nav-inferior button.on svg{transform:translateY(-1px) scale(1.08)}
+.nav-inferior button.on::after{top:auto;bottom:5px;width:22px;height:4px}
+.conteudo{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+#notice{bottom:calc(104px + env(safe-area-inset-bottom))}
+.notice{border-radius:20px;box-shadow:var(--sombra-flutuante);animation:sobe .3s var(--mola)}
+@keyframes sobe{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* --- modal vira bottom sheet no celular: alça, sobe com mola, fundo desfocado --- */
+.modal-fundo{background:rgba(7,26,61,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.modal{border-radius:28px 28px 0 0;animation:sobe .32s var(--mola)}
+.modal::before{content:"";display:block;width:44px;height:5px;border-radius:var(--pilula);background:var(--borda);margin:-8px auto 12px}
+.modal.modal-video::before{margin-top:-4px}
+@media(min-width:720px){.modal{border-radius:28px}.modal::before{display:none}}
+/* --- skeleton de carregamento --- */
+.skeleton{display:grid;gap:10px;width:min(88vw,380px);margin-top:24px;position:relative;z-index:1}
+.skeleton i{display:block;height:16px;border-radius:var(--pilula);background:linear-gradient(90deg,rgba(255,255,255,.18) 25%,rgba(255,255,255,.42) 50%,rgba(255,255,255,.18) 75%);background-size:200% 100%;animation:brilho 1.2s linear infinite}
+.skeleton i:nth-child(2){width:72%;margin:0 auto}.skeleton i:nth-child(3){width:48%;margin:0 auto}
+@keyframes brilho{from{background-position:180% 0}to{background-position:-20% 0}}
+/* --- desktop: lateral flutuante arredondada + dock de vidro --- */
+@media(min-width:1024px){
+  .lateral{margin:14px 0 14px 14px;border-radius:28px;height:calc(100dvh - 28px);top:14px;box-shadow:var(--sombra-flutuante)}
+  .lateral nav button{transition:transform .18s var(--mola),background .15s,color .15s}
+  .lateral nav button:active{transform:scale(.97)}
+  @media(hover:hover){.lateral nav button:hover{background:rgba(255,255,255,.14);color:#fff}.lateral nav button.on:hover{background:#fff;color:#0B2A6B}}
+  body.menu-dock .nav-inferior.equipe{background:var(--vidro);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:var(--sombra-flutuante);border-radius:28px}
+  .nav-inferior.aluno{background:var(--vidro);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:var(--sombra-flutuante);border-radius:28px}
+  .conteudo{padding-bottom:36px}
+}
+@media(prefers-reduced-motion:reduce){.modal,.notice,.skeleton i{animation:none!important}}
+@media print{.nav-inferior{display:none!important}}
 </style>
 </head>
 <body>
@@ -2077,7 +2169,7 @@ function renderiza(){const app=$("#app");
     $$("img[data-img]").forEach(async img=>{const url=await carregaImagem(img.dataset.img);if(url)img.src=url;});
     ligaBotoesVideo(document);
     return;}
-  app.innerHTML='<main class="splash" role="status" aria-live="polite"><div class="logo-card"><img alt="persoNaldo — Personal Trainer" src="'+LOGO+'"></div><p class="tag" style="margin-top:22px">Carregando…</p></main>';}
+  app.innerHTML='<main class="splash" role="status" aria-live="polite"><div class="logo-card"><img alt="persoNaldo — Personal Trainer" src="'+LOGO+'"></div><p class="tag" style="margin-top:22px">Carregando…</p><div class="skeleton" aria-hidden="true"><i></i><i></i><i></i></div></main>';}
 
 /* ---------- início ---------- */
 if(auth)auth.onAuthStateChanged(aoMudarLogin);
