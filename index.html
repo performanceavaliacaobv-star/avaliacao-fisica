@@ -3,10 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B2A6B">
+<meta name="theme-color" content="#EAF0FF">
 <meta name="description" content="persoNaldo — Personal Trainer. Treino, avaliação física, frequência, chat e nutrição manual do aluno.">
 <title>persoNaldo — Personal Trainer</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B2A6B'/%3E%3Cpath d='M18 48V16l28 32V16' stroke='%23F06400' stroke-width='9' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* persoNaldo — design derivado da logo: azul royal da figura + laranja do N sobre branco.
    REGRA DO JACKSON (2026-12-28): gradiente só com tons da MESMA cor — azul escuro→royal→azul
@@ -432,6 +433,64 @@ body.gaveta-aberta .lateral{transform:none;visibility:visible;transition:transfo
   .conteudo{padding-bottom:36px}
 }
 @media(prefers-reduced-motion:reduce){.lateral,.gaveta-fundo{transition:none}}
+
+/* VISUAL DO ESPACO NA PAGINA (Jackson, 2026-12-28: "Use este para a pagina"):
+   porte do visual claro do espaco persoNaldo — Nunito, splash branco->azul
+   clarinho, lateral/gaveta claras, hero claro com filete laranja, sem sombras.
+   So apresentacao: logica Firebase/Firestore, banco, regras e logins intactos.
+   Marinho so como texto; degradê so tons da mesma cor. */
+:root{
+  --grad-azul:linear-gradient(135deg,#1447C8 0%,#2E6BF0 100%);
+  --grad:var(--grad-azul);
+  --grad-lateral:linear-gradient(180deg,#FFFFFF 0%,#EAF0FF 100%);
+  --vidro:rgba(255,255,255,.86);
+}
+body,button,input,select,textarea{font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+/* splash / entrada clara */
+.splash{background:linear-gradient(180deg,#FFFFFF 0%,#EAF0FF 55%,#DCE8FF 100%);color:var(--texto)}
+.splash .anel{border-color:rgba(20,71,200,.10)}
+.splash .anel2{border-color:rgba(240,100,0,.22)}
+.splash h1{color:var(--marinho)}
+.splash .tag{color:var(--texto-2)}
+.splash .rodape{color:var(--azul-escuro)}
+.pontos span{background:rgba(20,71,200,.25)}
+.pontos span.on{background:var(--azul)}
+.btn-branco{background:var(--grad-azul);color:#fff;border:2px solid transparent}
+.btn-contorno{background:#fff;color:var(--azul-escuro);border:2px solid var(--azul)}
+.login-card::before{background:var(--laranja)}
+/* destaque/hero claro com filete laranja no topo */
+.card.destaque{background:linear-gradient(180deg,#FFFFFF 0%,#EAF0FF 100%);color:var(--texto);border:1px solid var(--borda);border-top:6px solid var(--laranja)}
+.card.destaque h1,.card.destaque h2,.card.destaque h3{color:var(--marinho)!important}
+.card.destaque .dim{color:var(--texto-2)}
+.card.destaque .curva{border-color:rgba(240,100,0,.16)}
+.card.destaque .curva2{border-color:rgba(20,71,200,.10)}
+.card.destaque .barra{background:var(--superficie-2)!important}
+.card.destaque .thumb{background:var(--superficie-2)!important;color:var(--azul)}
+/* metricas brancas com filete laranja */
+.grid.stats .stat{background:#fff;border-top:4px solid var(--laranja)}
+/* campos azul bem clarinho, foco azul royal */
+.input{background:#F4F8FF}
+.input:focus{background:#fff;border-color:var(--azul);outline:3px solid #DCE8FF}
+/* aviso e skeleton claros */
+.notice{background:#fff;color:var(--texto);border:1px solid var(--borda);border-left:6px solid var(--laranja)}
+.skeleton i{background:linear-gradient(90deg,rgba(20,71,200,.10) 25%,rgba(20,71,200,.22) 50%,rgba(20,71,200,.10) 75%);background-size:200% 100%}
+/* gaveta e lateral claras; ativo degradê so de azuis, texto branco */
+.lateral{background:linear-gradient(180deg,rgba(255,255,255,.94) 0%,rgba(234,240,255,.94) 100%);color:var(--texto)}
+.lateral nav button{color:var(--azul-escuro)}
+.lateral nav button.on{background:var(--grad-azul);color:#fff}
+.lateral nav button.on::before{background:var(--laranja)}
+.lateral .quem{color:var(--texto-2)}
+.lateral .quem b{color:var(--marinho)}
+.gaveta-fechar{border:1px solid var(--borda);background:#fff;color:var(--azul-escuro)}
+@media(min-width:1024px){
+  .lateral{background:var(--grad-lateral);color:var(--texto)}
+  .lateral nav button{color:var(--azul-escuro)}
+  .lateral nav button.on{background:var(--grad-azul);color:#fff}
+  .lateral nav button:hover{background:var(--superficie-2);color:var(--azul-escuro)}
+  .lateral nav button.on:hover{background:var(--grad-azul);color:#fff}
+  .lateral .quem{color:var(--texto-2)}
+  .lateral .quem b{color:var(--marinho)}
+}
 </style>
 </head>
 <body>
