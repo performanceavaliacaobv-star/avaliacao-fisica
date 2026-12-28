@@ -287,6 +287,20 @@ details{padding:4px 12px}
   h1{font-size:22px}
   .stat .n{font-size:23px}
 }
+
+/* 2 CARDS POR LINHA NO CELULAR (Jackson, 2026-12-28): metricas em grade simetrica
+   de 2 colunas, mesma altura; desktop 4 (Painel) ou 3 quando a grade e de 3. */
+.grid.stats{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}
+.grid.stats>.stat{height:100%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.grid.stats .l{line-height:1.3;overflow-wrap:anywhere}
+@media(max-width:560px){
+  .grid.stats{gap:10px}
+  .grid.stats .stat{padding:12px 6px}
+  .grid.stats .l{font-size:12.5px}
+  .grid.stats.g3>:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media(min-width:561px){.grid.stats.g3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:900px){.grid.stats.g4desk{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -1033,7 +1047,7 @@ function htmlPainel(){const mes=hojeStr().slice(0,7);
     +'<p class="small bold" style="position:relative;z-index:1">'+(ehAdmin()?"PAINEL DO ADMINISTRADOR":"PAINEL DO PERSONAL")+"</p>"
     +'<h1 style="color:#fff;position:relative;z-index:1">Olá, '+esc(eu().nome.split(" ")[0])+"!</h1>"
     +'<p class="dim" style="position:relative;z-index:1">'+(ehAdmin()?"Visão geral de todos os alunos e da equipe.":"Seus alunos, treinos e mensagens em um só lugar.")+"</p></div>"
-    +'<div class="grid g2 g4desk mt">'
+    +'<div class="grid stats g2 g4desk mt">'
     +stat("alunos",ativos.length,ehAdmin()?"Alunos ativos":"Meus alunos ativos")
     +stat("halter",treinosMes.length,"Treinos concluídos no mês",true)
     +stat("calendario",presMes.length,"Presenças no mês")
@@ -1122,7 +1136,7 @@ function htmlFichaAluno(aluno){const meu=podeEditar(aluno);const cpf=cpfDoAluno(
         .map(r=>'<tr><td class="dim">'+r[0]+'</td><td class="bold">'+esc(r[1])+"</td></tr>").join("")+"</table>"
       +(meu&&aluno.telefone?'<a class="btn soft block mt" target="_blank" rel="noopener" href="'+esc(linkWhats(aluno.telefone,"Olá, "+aluno.nome.split(" ")[0]+"! Sua área do aluno no persoNaldo: "+location.origin+location.pathname+" — entre com seu CPF e data de nascimento."))+'">'+icone("chat")+" Enviar acesso no WhatsApp</a>":"")
       +'</div><div class="card"><h3>Última avaliação</h3>'
-      +(calc?'<div class="grid g2 mt">'
+      +(calc?'<div class="grid stats g2 mt">'
         +[["Peso",calc.peso!=null?fmtNum(calc.peso,1)+" kg":"—"],["IMC",calc.imc!=null?fmtNum(calc.imc,1)+" · "+classeImc(calc.imc):"—"],
           ["% Gordura",calc.gordura!=null?fmtNum(calc.gordura,1)+"%":"—"],["Massa magra",calc.massaMagra!=null?fmtNum(calc.massaMagra,1)+" kg":"—"]]
           .map(x=>'<div class="stat"><div class="n" style="font-size:20px">'+esc(x[1])+'</div><div class="l">'+x[0]+"</div></div>").join("")
@@ -1173,7 +1187,7 @@ function htmlFichaAluno(aluno){const meu=podeEditar(aluno);const cpf=cpfDoAluno(
     const fr=S.frequencia.filter(f=>f.alunoId===aluno.id).sort((a,b)=>a.data<b.data?1:-1);
     const treinos=checklistDoAluno(aluno.id).sort((a,b)=>b.concluidoEm-a.concluidoEm);
     const mes=hojeStr().slice(0,7);
-    corpo='<div class="grid g3">'
+    corpo='<div class="grid stats g3">'
       +'<div class="card stat"><div class="n">'+fr.filter(f=>f.data.slice(0,7)===mes).length+'</div><div class="l">Presenças no mês</div></div>'
       +'<div class="card stat"><div class="n">'+treinos.filter(c=>c.data.slice(0,7)===mes).length+'</div><div class="l">Treinos no mês</div></div>'
       +'<div class="card stat"><div class="n">'+treinos.length+'</div><div class="l">Treinos concluídos (total)</div></div></div>'
@@ -1458,7 +1472,7 @@ function htmlFrequencia(){const mes=hojeStr().slice(0,7);
   const recentes=S.frequencia.filter(f=>ehAdmin()||ids.has(f.alunoId)).sort((a,b)=>a.data<b.data?1:-1).slice(0,12);
   const ativos=base.filter(a=>a.ativo!==false);
   return"<h1>Frequência</h1><p class=\"dim small\">Presenças marcadas pela equipe e treinos concluídos pelo aluno, no mês atual.</p>"
-    +'<div class="grid g3 mt"><div class="card stat"><div class="n">'+presMes.length+'</div><div class="l">Presenças no mês</div></div>'
+    +'<div class="grid stats g3 mt"><div class="card stat"><div class="n">'+presMes.length+'</div><div class="l">Presenças no mês</div></div>'
     +'<div class="card stat"><div class="n">'+treMes.length+'</div><div class="l">Treinos no mês</div></div>'
     +'<div class="card stat"><div class="n">'+lista.length+'</div><div class="l">Alunos que treinaram</div></div></div>'
     +'<div class="card mt"><h3>Marcar presença de hoje</h3><div class="grid mt">'
@@ -1663,7 +1677,7 @@ function htmlAlunoHome(aluno){const tw=treinoDoDia(aluno);
       :'<p class="dim small mt">Nenhum treino montado ainda. Fale com seu personal para montar seu treino.</p>'
         +'<button type="button" class="btn soft block mt" data-aba-aluno="chat">Falar com meu personal</button>')
     +"</div>"
-    +'<div class="grid g3 mt">'
+    +'<div class="grid stats g3 mt">'
     +'<div class="card stat"><div class="ic">'+icone("halter")+'</div><div class="n">'+semana+'</div><div class="l">Treinos nos últimos 7 dias</div></div>'
     +'<div class="card stat"><div class="ic laranja">'+icone("gota")+'</div><div class="n">'+fmtNum(nutri?nutri.aguaMl||0:0)+'</div><div class="l">ml de água hoje</div></div>'
     +'<div class="card stat"><div class="ic">'+icone("grafico")+'</div><div class="n">'+(calc&&calc.peso!=null?fmtNum(calc.peso,1)+" kg":"—")+'</div><div class="l">Peso na última avaliação</div></div></div>'
@@ -1754,7 +1768,7 @@ function htmlAlunoProgresso(aluno){const avs=avaliacoesDoAluno(aluno.id);
   const conq=conquistasDoAluno(aluno);
   return'<button type="button" class="linkbtn" data-sub-aluno="">'+icone("voltar")+" Voltar</button>"
     +"<h1>Meu progresso</h1><p class=\"dim small\">Só números reais das suas avaliações e treinos.</p>"
-    +'<div class="grid g3 mt"><div class="card stat"><div class="n">'+conq.total+'</div><div class="l">Treinos concluídos</div></div>'
+    +'<div class="grid stats g3 mt"><div class="card stat"><div class="n">'+conq.total+'</div><div class="l">Treinos concluídos</div></div>'
     +'<div class="card stat"><div class="n">'+conq.seqSemanas+'</div><div class="l">Semana(s) seguidas</div></div>'
     +'<div class="card stat"><div class="n">'+avs.length+'</div><div class="l">Avaliações</div></div></div>'
     +'<div class="grid mt"><div class="card"><h3>Peso (kg)</h3>'+graficoLinha(pontos("peso"),"")+"</div>"
@@ -1773,7 +1787,7 @@ function htmlAlunoNutricao(aluno){const data=S.nutriData||hojeStr();S.nutriData=
     +'<div class="card mt"><div class="spread"><button type="button" class="btn ghost small" data-nutri-dia="-1">'+icone("voltar")+" Dia anterior</button>"
     +"<b>"+fmtData(data)+(data===hojeStr()?" (hoje)":"")+"</b>"
     +'<button type="button" class="btn ghost small" data-nutri-dia="1" '+(data>=hojeStr()?"disabled":"")+'>Próximo dia '+icone("seta")+"</button></div>"
-    +'<div class="grid g3 mt"><div class="stat"><div class="n">'+fmtNum(kcal)+'</div><div class="l">kcal registradas</div></div>'
+    +'<div class="grid stats g3 mt"><div class="stat"><div class="n">'+fmtNum(kcal)+'</div><div class="l">kcal registradas</div></div>'
     +'<div class="stat"><div class="n">'+fmtNum(dia?dia.proteinas||0:0,1)+' g</div><div class="l">Proteínas</div></div>'
     +'<div class="stat"><div class="n">'+fmtNum(agua)+'</div><div class="l">ml de água</div></div></div>'
     +(meta?'<div class="barra"><i style="width:'+pct+'%"></i></div><p class="small dim mt">'+fmtNum(kcal)+" de "+fmtNum(meta)+" kcal da sua meta ("+pct+"%)</p>"
@@ -1841,7 +1855,7 @@ function htmlAlunoPerfil(aluno){const avs=avaliacoesDoAluno(aluno.id);const ulti
     +'<div class="card destaque mt"><div class="curva"></div><div class="row" style="position:relative;z-index:1">'+avatarHtml(aluno.nome,null,true)
     +'<div class="grow"><h2>'+esc(aluno.nome)+'</h2><p class="dim">Personal: '+esc(aluno.responsavelNome||"a definir")+"</p>"
     +(aluno.objetivo?'<p class="dim">Objetivo: '+esc(aluno.objetivo)+"</p>":"")+"</div></div></div>"
-    +'<div class="grid g3 mt">'
+    +'<div class="grid stats g3 mt">'
     +'<div class="card stat"><div class="n">'+(calc&&calc.peso!=null?fmtNum(calc.peso,1)+" kg":"—")+'</div><div class="l">Peso</div></div>'
     +'<div class="card stat"><div class="n">'+(calc&&calc.altura!=null?fmtNum(calc.altura/100,2)+" m":"—")+'</div><div class="l">Altura</div></div>'
     +'<div class="card stat"><div class="n">'+(calc&&calc.imc!=null?fmtNum(calc.imc,1):"—")+'</div><div class="l">IMC'+(calc&&calc.imc!=null?" · "+classeImc(calc.imc):"")+"</div></div></div>"
@@ -1871,7 +1885,7 @@ function htmlAlunoAvaliacao(aluno){const avs=avaliacoesDoAluno(aluno.id);const u
   const fotos=S.fotos.filter(f=>f.alunoId===aluno.id);
   return'<button type="button" class="linkbtn" data-sub-aluno="">'+icone("voltar")+" Perfil</button>"
     +"<h1>Minha avaliação</h1>"
-    +(calc?'<div class="grid g2 mt">'
+    +(calc?'<div class="grid stats g2 mt">'
         +[["Peso",calc.peso!=null?fmtNum(calc.peso,1)+" kg":"—"],["Altura",calc.altura!=null?fmtNum(calc.altura,0)+" cm":"—"],
           ["IMC",calc.imc!=null?fmtNum(calc.imc,1)+" · "+classeImc(calc.imc):"—"],["% Gordura",calc.gordura!=null?fmtNum(calc.gordura,1)+"%":"—"],
           ["Massa magra",calc.massaMagra!=null?fmtNum(calc.massaMagra,1)+" kg":"—"],["Massa gorda",calc.massaGorda!=null?fmtNum(calc.massaGorda,1)+" kg":"—"]]
