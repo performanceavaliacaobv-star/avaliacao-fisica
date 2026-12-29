@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- persoNaldo 2026-12-29-nomes-alunos: Jackson "Nomes de alunos cortados, colocar os icones abaixo do nome do aluno" — linha do aluno (Alunos + Painel) com nome inteiro sem reticencias, objetivo/personal/ultima avaliacao quebrando linha, selos legiveis e icones/acoes (WhatsApp, Ver ficha, Editar) em linha propria abaixo do nome, toque 44px, grade 320-411px. Base clone-layout-mfit intacta; funcionalidades/login/banco/regras intactos -->
 <!-- persoNaldo 2026-12-29-clone-layout-mfit: Jackson "Clona o layout e designer nos minimos detalhes" + "Organize a UI e UX" — recon da referencia (topo marinho largura toda, marca centralizada, avatar+nome+Editar Perfil, 4 circulos azuis iguais com badge vermelho, card branco sobreposto, titulo + botao escuro pequeno, busca so linha, lista avatar+nome+WhatsApp com divisorias) aplicado com marca/textos proprios; UI/UX organizado (grade, simetria, um destaque, toque 44px, acao so por botao, nav sem duplicar perfil). Sem marca/foto/texto da referencia, sem vendas/carteira/financeiro/premium/cadastro publico. Base layout-mfit, login limpo, lembrar logins, logo nova, sem sombras, sem menu lateral. Funcionalidades/login/banco/regras intactos -->
 <!-- base anterior 2026-12-29-layout-mfit: Jackson enviou imagem da MFIT Personal e mandou "Use o layout e designer como referencia" — topo azul suave arredondado com avatar+nome+Editar Perfil, atalhos circulares com badge de contagem real (chat/agenda), card branco principal de alunos ativos com botao pequeno de adicionar, busca limpa e lista avatar+nome+WhatsApp; Painel e Home do aluno na mesma arquitetura, lista de Alunos no mesmo respiro. Sem marca/texto da MFIT, sem saudacao vazia, sem Links de Vendas/Carteira/financeiro/premium/planos/cadastro publico. Base: sem-botao-novo, lembrar logins, cores suaves, logo nova, login limpo, sem sombras, sem menu lateral, fundo cinza bem claro. Funcionalidades/login/banco/regras intactos -->
 <!-- base anterior 2026-12-29-sem-botao-novo: Jackson mandou print da tela Alunos e disse "Botao novo fora de contexto remova" — removido o botao central elevado Novo da barra inferior da equipe (Novo aluno segue no botao da tela Alunos) e o central Treino do aluno normalizado: barra inferior so com itens iguais, simetricos, icone + nome, ativo em azul suave, sem circulo elevado. Base: lembrar logins + cores suaves, logo nova, login limpo, sem sombras, sem menu lateral, fundo cinza bem claro. Funcionalidades/login/banco/regras intactos -->
@@ -901,6 +902,44 @@ input[type="checkbox"].check{flex:none}
   .item-lista .acoes .btn{min-height:44px}
 }
 @media print{.topo-mfit{margin:0;padding:0}}
+
+/* ---------- nomes de alunos inteiros, acoes abaixo (2026-12-29) ----------
+   Nome/objetivo nao cortam mais: avatar + texto ocupam a largura util
+   e icones/acoes descem para linha propria abaixo do nome. */
+.linha-aluno{grid-template-columns:56px minmax(0,1fr);
+  grid-template-areas:"avatar quem" "acoes acoes";align-items:center;
+  column-gap:16px;row-gap:12px;min-height:0}
+.linha-aluno>.avatar{grid-area:avatar;align-self:center}
+.linha-aluno .quem{grid-area:quem;min-width:0}
+.linha-aluno .quem b{white-space:normal;overflow:visible;text-overflow:clip;
+  overflow-wrap:break-word;line-height:1.35}
+.linha-aluno .quem p{white-space:normal;overflow:visible;text-overflow:clip;
+  overflow-wrap:break-word;line-height:1.45;margin-top:3px}
+.linha-aluno .quem p .selo{white-space:nowrap}
+.linha-aluno .acoes-linha{grid-area:acoes;display:flex;align-items:stretch;
+  gap:8px;width:100%;flex-wrap:nowrap}
+.linha-aluno .acoes-linha .btn{flex:1 1 0;min-width:0;min-height:44px;
+  justify-content:center;padding:8px 12px;white-space:normal;text-align:center}
+.linha-aluno .acoes-linha .btn-whats{flex:0 0 48px;width:48px;min-width:48px;
+  min-height:44px;height:auto;border:1px solid #E6EBF2;border-radius:12px}
+.linha-aluno .acoes-linha .btn-ficha{flex:1 1 0;width:auto;min-width:0;min-height:44px;
+  border:1px solid #E6EBF2;border-radius:12px;color:var(--marinho-clone);
+  font-weight:700;font-size:14px;gap:6px;padding:8px 12px}
+.linha-aluno .acoes-linha .btn-ficha svg{width:18px;height:18px;flex:none}
+/* listas irmas: texto tambem quebra em vez de cortar */
+.item-lista .grow b,.item-lista .grow p{overflow-wrap:break-word}
+.spread>*{min-width:0}
+.spread{flex-wrap:wrap}
+@media(max-width:640px){
+  .linha-aluno{grid-template-columns:52px minmax(0,1fr);column-gap:13px;row-gap:12px;min-height:0}
+  .linha-aluno .avatar{width:52px;height:52px;min-width:52px}
+  .linha-aluno .acoes-linha{flex-wrap:nowrap;justify-content:stretch}
+}
+@media(max-width:360px){
+  .linha-aluno{grid-template-columns:48px minmax(0,1fr);column-gap:11px}
+  .linha-aluno .avatar{width:48px;height:48px;min-width:48px}
+  .linha-aluno .acoes-linha .btn{padding:8px 8px;font-size:13.5px}
+}
 </style>
 </head>
 <body>
@@ -1776,7 +1815,7 @@ function htmlPainel(){const mes=hojeStr().slice(0,7);
     +'<div class="quem"><b>'+esc(a.nome)+'</b><p>'+esc(a.objetivo||"Sem objetivo")+" · "+esc(a.responsavelNome||"Sem responsável")+"</p></div>"
     +'<div class="acoes-linha">'
     +(podeEditar(a)&&a.telefone?'<a class="btn-whats" target="_blank" rel="noopener" aria-label="WhatsApp de '+esc(a.nome)+'" href="'+esc(linkWhats(a.telefone,"Olá, "+a.nome.split(" ")[0]+"!"))+'">'+icone("telefone")+"</a>":"")
-    +'<button type="button" class="btn-ficha" data-ver-aluno="'+a.id+'" aria-label="Ver ficha de '+esc(a.nome)+'">'+icone("seta")+'</button></div></div>';
+    +'<button type="button" class="btn-ficha" data-ver-aluno="'+a.id+'" aria-label="Ver ficha de '+esc(a.nome)+'">Ver ficha '+icone("seta")+'</button></div></div>';
   return'<div class="bento">'
     +'<section class="card topo-mfit cel-12">'
     +'<div class="perfil-linha"><span data-avatar-usuario="'+esc(eu().uid)+'">'+avatarHtml(eu().nome)+"</span>"
