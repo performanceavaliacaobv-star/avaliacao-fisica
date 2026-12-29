@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<!-- persoNaldo 2026-12-29-logo-nova: Jackson enviou a logo e mandou "Use a logo" — logo enviada (N laranja, pessoa azul no supino) aplicada no login, cabecalho (simbolo em placa branca), favicon, relatorio impresso e Configuracoes; fundo transparente da propria imagem, respiro recortado, cores originais sem recolorir; tokens ajustados aos tons amostrados dela (azul #0030C0/#1850E8/#002070, laranja #F85800). Base: login limpo so logo/credenciais/LGPD, sem sombras, sem menu lateral, fundo cinza bem claro. Funcionalidades/login/banco/regras intactos -->
+<!-- persoNaldo 2026-12-29-sem-botao-novo: Jackson mandou print da tela Alunos e disse "Botao novo fora de contexto remova" — removido o botao central elevado Novo da barra inferior da equipe (Novo aluno segue no botao da tela Alunos) e o central Treino do aluno normalizado: barra inferior so com itens iguais, simetricos, icone + nome, ativo em azul suave, sem circulo elevado. Base: lembrar logins + cores suaves, logo nova, login limpo, sem sombras, sem menu lateral, fundo cinza bem claro. Funcionalidades/login/banco/regras intactos -->
+<!-- base anterior 2026-12-29-lembrar-login-cores-suaves: Jackson "Lembrar os logins, remover contraste" + "Suavizar as cores, menos contraste" — login lembra no aparelho o ultimo e-mail da equipe, o ultimo CPF do aluno e a aba usada (nunca senha nem nascimento); cores suavizadas (azul do cabecalho/hero mais claro, laranja menos saturado, bordas e textos secundarios mais leves), logo nas cores originais, texto legivel AA. Base: logo-nova, login limpo, sem sombras, sem menu lateral, fundo cinza bem claro. Funcionalidades/banco/regras intactos -->
+<!-- base anterior 2026-12-29-logo-nova: Jackson enviou a logo e mandou "Use a logo" — logo enviada (N laranja, pessoa azul no supino) aplicada no login, cabecalho (simbolo em placa branca), favicon, relatorio impresso e Configuracoes; fundo transparente da propria imagem, respiro recortado, cores originais sem recolorir; tokens ajustados aos tons amostrados dela (azul #0030C0/#1850E8/#002070, laranja #F85800). Base: login limpo so logo/credenciais/LGPD, sem sombras, sem menu lateral, fundo cinza bem claro. Funcionalidades/login/banco/regras intactos -->
 <!-- base anterior 2026-12-29-login-limpo: Jackson "Na tela login so as credenciais, lgdp e a logo O resto remove tudo" — app abre direto no login: so logo, escolha Equipe/Aluno, credenciais, Entrar e Privacidade (LGPD); sem headline, preview, faixa azul, Como entrar, Voltar ou texto explicativo. Base: alinhamento-ui-ux, sem sombras, sem menu lateral, fundo cinza bem claro, cores da logo. Funcionalidades/login/banco/regras intactos -->
 <!-- base anterior 2026-12-29-alinhamento-ui-ux: Jackson mandou print da tela Treinos do aluno e disse "Aplique ui e UX, estao desalinhadas" — grade do card de exercicio refeita (cabecalho icone+nome+prescricao+check do exercicio, acoes na mesma margem, carga em linha limpa com unidade, series em grade simetrica com check proporcional de 44px de toque e circulo de 30px), navegacao superior com item ativo visivel e fade de rolagem, botao central inferior com icone no circulo e nome abaixo; listas/formularios irmaos auditados pelo mesmo padrao. Base: sem sombras, sem menu lateral, fundo cinza bem claro, cores da logo. Funcionalidades/login/banco/regras intactos -->
 <!-- base anterior 2026-12-29-sem-sombra-sem-menu-fundo-claro: Jackson "Remova sombras e menu lateral" + "Usar fundo um cinza bem mais claro" — sem nenhuma sombra (elevacao so borda fina e camada de cor), sem menu lateral/gaveta em nenhuma largura (navegacao superior com todos os destinos + barra inferior no celular), fundo cinza bem mais claro #F5F7FA com cards brancos distinguiveis por borda; cores da logo azul/laranja e layout referencia wallet mantidos; funcionalidades/login/banco/regras intactos -->
@@ -26,17 +28,18 @@
   /* fundo cinza claro e superfícies em camadas */
   --bg-app:#F5F7FA; --bg-inset:#E9EEF5; --bg-surface:#FFFFFF;
   --bg-surface-elevated:#FBFCFE; --bg-surface-3:#EAF0FB;
-  --border-subtle:#D3DCE8; --border-strong:#A9B8CC;
+  --border-subtle:#DFE6EF; --border-strong:#B9C6D8;
   /* texto escuro azulado */
-  --text-primary:#14213D; --text-secondary:#44536E; --text-muted:#55657F;
+  --text-primary:#1C2A44; --text-secondary:#4E5D76; --text-muted:#5F6F88;
   /* azul da logo: identidade e estrutura */
-  --logo-azul:#0030C0; --logo-azul-vivo:#1850E8; --logo-azul-escuro:#002070;
-  --azul-soft:rgba(0,48,192,.10); --azul-border:rgba(0,48,192,.38);
+  --logo-azul:#2B4FA3; --logo-azul-vivo:#3E63B8; --logo-azul-escuro:#24457F;
+  --azul-superficie:#4A6FC5; --azul-superficie-2:#36599E; --azul-superficie-3:#2A4782;
+  --azul-soft:rgba(62,99,184,.09); --azul-border:rgba(62,99,184,.28);
   --sobre-azul:#FFFFFF;
   /* laranja da logo: ação e destaque */
-  --accent:#F85800; --accent-hover:#E04E00; --accent-texto:#B34700;
+  --accent:#F07A3A; --accent-hover:#E56F2E; --accent-texto:#A84A12;
   --sobre-accent:#1A0C00;
-  --accent-soft:rgba(248,88,0,.12); --accent-border:rgba(224,78,0,.45);
+  --accent-soft:rgba(240,122,58,.11); --accent-border:rgba(229,111,46,.34);
   /* estados (escuros o bastante pro fundo claro) */
   --success:#15803D; --warning:#B45309; --danger:#DC2626;
   --ok:#15803D; --ok-fundo:rgba(21,128,61,.10);
@@ -64,8 +67,8 @@
 html{scroll-behavior:smooth}
 body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   background:
-    radial-gradient(900px 480px at 115% -160px,rgba(0,48,192,.12),rgba(0,48,192,0) 60%),
-    radial-gradient(760px 520px at -240px 42%,rgba(248,88,0,.09),rgba(248,88,0,0) 62%),
+    radial-gradient(900px 480px at 115% -160px,rgba(62,99,184,.08),rgba(62,99,184,0) 60%),
+    radial-gradient(760px 520px at -240px 42%,rgba(240,122,58,.07),rgba(240,122,58,0) 62%),
     var(--bg-app);
   background-attachment:fixed;
   color:var(--text-primary);font-size:16px;line-height:1.55;letter-spacing:-.008em;
@@ -96,7 +99,7 @@ h3{font-size:17px;line-height:1.3;letter-spacing:-.015em;font-weight:800}
   padding:clamp(18px,2.4vw,26px);min-width:0;overflow-wrap:anywhere;box-shadow:none}
 .card.destaque{position:relative;overflow:hidden;border-color:var(--azul-border);
   background:
-    radial-gradient(560px 300px at 108% -70px,rgba(248,88,0,.20),rgba(248,88,0,0) 62%),
+    radial-gradient(560px 300px at 108% -70px,rgba(240,122,58,.14),rgba(248,88,0,0) 62%),
     linear-gradient(160deg,var(--bg-surface-3) 0%,var(--bg-surface) 58%,var(--bg-surface-elevated) 100%)}
 .card.destaque>*{position:relative;z-index:1}
 .card.destaque .curva,.card.destaque .curva2{display:none}
@@ -263,7 +266,7 @@ input[type="checkbox"].check{width:26px;height:26px;min-width:26px;accent-color:
 .preview .pv{background:linear-gradient(180deg,var(--bg-surface-elevated),var(--bg-surface));
   border:1px solid var(--border-subtle);border-radius:var(--radius-card);padding:20px;box-shadow:none}
 .preview .pv-grande{grid-column:1/-1;border-color:var(--azul-border);
-  background:radial-gradient(420px 220px at 108% -60px,rgba(248,88,0,.18),rgba(248,88,0,0) 62%),
+  background:radial-gradient(420px 220px at 108% -60px,rgba(240,122,58,.12),rgba(248,88,0,0) 62%),
     linear-gradient(160deg,var(--bg-surface-3),var(--bg-surface) 60%,var(--bg-surface-elevated))}
 .preview .pv .ic{width:44px;height:44px;border-radius:14px;background:var(--azul-soft);
   border:1px solid var(--azul-border);color:var(--logo-azul);display:flex;align-items:center;
@@ -527,11 +530,11 @@ summary{min-height:50px;display:flex;align-items:center;font-weight:700;cursor:p
 .thumb,.arquivo-thumb{border-radius:18px}
 /* topo azul com curva (hero do painel/home) */
 .card.destaque.topo-azul{border:none;color:#fff;overflow:hidden;
-  background:radial-gradient(520px 300px at 112% -90px,rgba(248,88,0,.45),rgba(248,88,0,0) 60%),
-    linear-gradient(155deg,var(--logo-azul-vivo) 0%,var(--logo-azul) 52%,var(--logo-azul-escuro) 100%);
+  background:radial-gradient(520px 300px at 112% -90px,rgba(240,122,58,.26),rgba(248,88,0,0) 60%),
+    linear-gradient(155deg,var(--azul-superficie) 0%,var(--azul-superficie-2) 52%,var(--azul-superficie-3) 100%);
   border-bottom-left-radius:36px;border-bottom-right-radius:36px;box-shadow:none}
-.card.destaque.topo-azul .kicker{color:#FFC79A}
-.card.destaque.topo-azul .dim{color:#DCE6FF}
+.card.destaque.topo-azul .kicker{color:#FFD9BE}
+.card.destaque.topo-azul .dim{color:#E6EDFC}
 .card.destaque.topo-azul h1{color:#fff}
 .card.destaque.topo-azul .badge{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35)}
 /* faixa de acoes rapidas: card branco sobreposto, icone + nome */
@@ -567,18 +570,18 @@ summary{min-height:50px;display:flex;align-items:center;font-weight:700;cursor:p
 /* entrada e login no estilo da referencia */
 .entrada{position:relative;isolation:isolate}
 .entrada::before{content:"";position:absolute;inset:0 0 auto 0;height:min(52dvh,520px);z-index:-1;
-  background:radial-gradient(640px 340px at 112% -100px,rgba(248,88,0,.42),rgba(248,88,0,0) 60%),
-    linear-gradient(160deg,var(--logo-azul-vivo),var(--logo-azul) 55%,var(--logo-azul-escuro));
+  background:radial-gradient(640px 340px at 112% -100px,rgba(240,122,58,.24),rgba(248,88,0,0) 60%),
+    linear-gradient(160deg,var(--azul-superficie),var(--azul-superficie-2) 55%,var(--azul-superficie-3));
   border-bottom-left-radius:40px;border-bottom-right-radius:40px}
-.entrada-marca b{color:#fff}.entrada-marca small{color:#C9D8FF}
+.entrada-marca b{color:#fff}.entrada-marca small{color:#DCE7FA}
 /* painel azul proprio do texto: headline/paragrafo sempre sobre azul,
    em qualquer largura (antes vazavam da faixa curva p/ o cinza claro) */
 .entrada-texto{color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:32px;
   padding:clamp(24px,4vw,44px);box-shadow:none;
-  background:radial-gradient(480px 260px at 112% -80px,rgba(248,88,0,.28),rgba(248,88,0,0) 60%),
-    linear-gradient(160deg,var(--logo-azul-vivo),var(--logo-azul) 55%,var(--logo-azul-escuro))}
-.entrada-texto h1{color:#fff}.entrada-texto h1 em{color:#FFC79A}
-.entrada-texto .kicker{color:#FFC79A}.entrada-texto .sub{color:#DCE6FF}
+  background:radial-gradient(480px 260px at 112% -80px,rgba(240,122,58,.18),rgba(248,88,0,0) 60%),
+    linear-gradient(160deg,var(--azul-superficie),var(--azul-superficie-2) 55%,var(--azul-superficie-3))}
+.entrada-texto h1{color:#fff}.entrada-texto h1 em{color:#FFD9BE}
+.entrada-texto .kicker{color:#FFD9BE}.entrada-texto .sub{color:#E6EDFC}
 .entrada-acoes .btn.ghost{color:#fff;border-color:rgba(255,255,255,.55)}
 .preview .pv{border-radius:24px}
 .preview .pv:nth-child(3) .ic{background:var(--accent-soft);border-color:transparent;color:var(--accent-texto)}
@@ -587,25 +590,25 @@ summary{min-height:50px;display:flex;align-items:center;font-weight:700;cursor:p
 @media(max-width:1023px){.entrada::before{height:560px}}
 .login-wrap{position:relative;isolation:isolate}
 .login-wrap::before{content:"";position:absolute;inset:0 0 auto 0;height:min(42dvh,400px);z-index:-1;
-  background:radial-gradient(520px 280px at 112% -90px,rgba(248,88,0,.42),rgba(248,88,0,0) 60%),
-    linear-gradient(160deg,var(--logo-azul-vivo),var(--logo-azul) 55%,var(--logo-azul-escuro));
+  background:radial-gradient(520px 280px at 112% -90px,rgba(240,122,58,.24),rgba(248,88,0,0) 60%),
+    linear-gradient(160deg,var(--azul-superficie),var(--azul-superficie-2) 55%,var(--azul-superficie-3));
   border-bottom-left-radius:40px;border-bottom-right-radius:40px}
 .login-card{border-radius:28px;margin-top:clamp(24px,7vh,72px)}
 .login-wrap .linkbtn{color:var(--accent-texto)}
-/* navegacao inferior do celular com botao central elevado */
+/* navegacao inferior do celular: itens iguais, sem botao central elevado */
 .nav-inferior{display:none}
 @media(max-width:1023px){
-  .topbar{background:linear-gradient(135deg,var(--logo-azul-vivo),var(--logo-azul-escuro));
+  .topbar{background:linear-gradient(135deg,var(--azul-superficie),var(--azul-superficie-3));
     border-bottom:none;border-bottom-left-radius:26px;border-bottom-right-radius:26px;
     padding:calc(10px + env(safe-area-inset-top)) 16px 16px}
-  .topbar .marca b{color:#fff}.topbar .marca small{color:#C9D8FF}
+  .topbar .marca b{color:#fff}.topbar .marca small{color:#DCE7FA}
   .topbar-usuario .quem{color:#fff}
   .topbar .iconbtn{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:#fff}
-  .conteudo{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
-  #notice{bottom:calc(104px + env(safe-area-inset-bottom))}
-  #timer-box.timer-fixo{bottom:calc(104px + env(safe-area-inset-bottom))}
+  .conteudo{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  #notice{bottom:calc(88px + env(safe-area-inset-bottom))}
+  #timer-box.timer-fixo{bottom:calc(88px + env(safe-area-inset-bottom))}
   .nav-inferior{position:fixed;left:0;right:0;bottom:0;z-index:80;display:grid;
-    grid-template-columns:repeat(5,1fr);align-items:end;
+    grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:stretch;
     background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
     border-top:1px solid var(--border-subtle);border-top-left-radius:26px;border-top-right-radius:26px;
     padding:8px 8px calc(8px + env(safe-area-inset-bottom));box-shadow:none}
@@ -613,14 +616,8 @@ summary{min-height:50px;display:flex;align-items:center;font-weight:700;cursor:p
     color:var(--text-secondary);font-size:12px;font-weight:800;display:flex;flex-direction:column;
     align-items:center;justify-content:center;gap:3px;border-radius:18px;padding:6px 2px}
   .nav-inferior button svg{width:24px;height:24px}
-  .nav-inferior button.on{color:var(--logo-azul)}
+  .nav-inferior button.on{color:var(--logo-azul);background:var(--azul-soft)}
   .nav-inferior button:active{transform:scale(.95)}
-  .nav-inferior .central{justify-self:center;width:64px;height:64px;min-height:64px;border-radius:50%;
-    margin-top:-34px;background:linear-gradient(145deg,var(--accent),var(--accent-hover));
-    color:var(--sobre-accent);border:5px solid var(--bg-app);box-shadow:none;
-    font-size:11px;gap:0;padding:0}
-  .nav-inferior .central svg{width:27px;height:27px}
-  .nav-inferior .central span{margin-top:1px}
   .nav-inferior .ponto{top:2px;right:calc(50% - 24px)}
 }
 @media print{.nav-inferior{display:none!important}.entrada::before,.login-wrap::before{display:none}}
@@ -713,22 +710,6 @@ summary{min-height:50px;display:flex;align-items:center;font-weight:700;cursor:p
 input[type="checkbox"].check{flex:none}
 @media(max-width:560px){
   .g3 .input{padding-left:12px;padding-right:8px;font-size:15px}
-}
-/* botão central inferior: ícone dentro do círculo laranja e nome
-   legível abaixo, simétrico com os demais itens da barra */
-@media(max-width:1023px){
-  .nav-inferior{align-items:end}
-  .nav-inferior .central{position:relative;width:72px;height:72px;min-height:72px;
-    margin-top:-30px;border:none;border-radius:18px;background:transparent;
-    color:var(--text-primary);font-size:12px;font-weight:800;gap:16px;padding:16px 0 0;
-    justify-content:flex-start}
-  .nav-inferior .central::before{content:"";position:absolute;top:0;left:50%;
-    width:56px;height:56px;transform:translateX(-50%);border-radius:50%;
-    background:linear-gradient(145deg,var(--accent),var(--accent-hover));
-    border:5px solid var(--bg-app)}
-  .nav-inferior .central svg{position:relative;z-index:1;width:24px;height:24px;color:var(--sobre-accent)}
-  .nav-inferior .central span{position:relative;z-index:1;margin-top:0;line-height:1.1}
-  .nav-inferior .central.on{color:var(--logo-azul)}
 }
 </style>
 </head>
@@ -997,7 +978,7 @@ async function garanteContaAluno(cpf,nascIso){const cred=await credenciaisAluno(
   finally{try{await sec.auth.signOut();}catch(e){}try{await sec.app.delete();}catch(e){}}}
 
 /* ---------- estado ---------- */
-const S={usuario:null,perfil:null,papel:null,instalado:null,entrada:"splash",abaEntrada:"equipe",
+const S={usuario:null,perfil:null,papel:null,instalado:null,entrada:"splash",abaEntrada:leAbaLoginLembrada(),loginEmail:leLoginLembrado("personaldo-login-equipe-email"),loginCpf:leLoginLembrado("personaldo-login-aluno-cpf"),
   usuarios:[],alunos:[],avaliacoes:[],planos:[],fotos:[],checklist:[],padroes:[],frequencia:[],feedbacks:[],anamneses:[],
   exerciciosCustom:[],videosExercicios:[],chat:[],nutricao:[],agenda:[],arquivos:[],feed:[],comentariosFotos:[],anamneseRespostas:[],mapaCpf:{},
   aba:"painel",alunoId:null,sub:"resumo",abaAluno:"home",subAluno:"",busca:"",filtroAlunos:"todos",
@@ -1323,11 +1304,11 @@ function graficoLinha(pontos,sufixo,cor){const pts=(pontos||[]).filter(p=>p&&isF
   const x=i=>pad+i*(w-pad*2)/(pts.length-1);const y=v=>h-36-((v-min)/(max-min))*(h-76);
   const linha=pts.map((p,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(p.value).toFixed(1)).join(" ");
   const area=linha+" L"+x(pts.length-1).toFixed(1)+" "+(h-36)+" L"+x(0).toFixed(1)+" "+(h-36)+" Z";
-  const corLinha=cor||"#0030C0";
+  const corLinha=cor||"#2B4FA3";
   return'<svg class="grafico" viewBox="0 0 '+w+" "+h+'" role="img" aria-label="Gráfico de evolução">'
     +'<path d="'+area+'" fill="'+corLinha+'" opacity="0.12"/>'
     +'<path d="'+linha+'" fill="none" stroke="'+corLinha+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
-    +pts.map((p,i)=>'<circle cx="'+x(i).toFixed(1)+'" cy="'+y(p.value).toFixed(1)+'" r="6" fill="#F85800" stroke="#FFFFFF" stroke-width="2.5"/>'
+    +pts.map((p,i)=>'<circle cx="'+x(i).toFixed(1)+'" cy="'+y(p.value).toFixed(1)+'" r="6" fill="#F07A3A" stroke="#FFFFFF" stroke-width="2.5"/>'
       +'<text x="'+x(i).toFixed(1)+'" y="'+(y(p.value)-14).toFixed(1)+'" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">'+esc(fmtNum(p.value,1)+(sufixo||""))+"</text>"
       +'<text x="'+x(i).toFixed(1)+'" y="'+(h-10)+'" text-anchor="middle" font-size="13" fill="currentColor" opacity="0.7">'+esc(p.label)+"</text>").join("")
     +"</svg>";}
@@ -1454,6 +1435,17 @@ function modalPrivacidade(){
 /* Sem temas (Jackson, 2026-12-28): tema único claro da logo; apaga preferência antiga salva. */
 try{localStorage.removeItem("personaldo-tema");}catch(e){}
 
+
+/* Lembrar logins (2026-12-29): guarda SO no aparelho o ultimo e-mail
+   da equipe, o ultimo CPF do aluno e a aba usada. Nunca senha nem
+   data de nascimento. Carregado uma vez na abertura: se apagar o
+   campo, nao volta sozinho na mesma abertura. */
+function leLoginLembrado(chave){try{const v=localStorage.getItem(chave)||"";
+  if(chave.indexOf("cpf")>=0){const d=v.replace(/\D/g,"");return d.length===11?d:"";}
+  return v.length<=160&&v.indexOf("@")>0?v:"";}catch(e){return "";}}
+function leAbaLoginLembrada(){try{return localStorage.getItem("personaldo-login-aba")==="aluno"?"aluno":"equipe";}catch(e){return "equipe";}}
+function gravaLoginLembrado(chave,valor){try{if(valor)localStorage.setItem(chave,valor);else localStorage.removeItem(chave);}catch(e){}}
+
 /* ---------- entrada: splash e login ---------- */
 function htmlEntrada(){
   const aba=S.abaEntrada==="aluno"?"aluno":"equipe";let corpo="";
@@ -1465,14 +1457,14 @@ function htmlEntrada(){
       +'<p class="err form-err" role="alert"></p><button class="btn block" type="submit">Criar administrador</button></form>';
   }else if(aba==="equipe"){
     corpo='<form id="form-equipe" class="grid" novalidate>'
-      +campo("E-mail",'<span class="campo-icone"><span class="ic">'+icone("email")+'</span><input class="input" name="email" type="email" required autocomplete="email" placeholder="seu@email.com" aria-label="E-mail" aria-describedby="err-email"></span><span class="field-err" id="err-email"></span>')
+      +campo("E-mail",'<span class="campo-icone"><span class="ic">'+icone("email")+'</span><input class="input" name="email" type="email" required autocomplete="username" placeholder="seu@email.com" aria-label="E-mail" aria-describedby="err-email" value="'+esc(S.loginEmail||"")+'"></span><span class="field-err" id="err-email"></span>')
       +campo("Senha",'<span class="campo-icone"><span class="ic">'+icone("cadeado")+'</span><input class="input" name="senha" type="password" required autocomplete="current-password" placeholder="Sua senha" aria-label="Senha" aria-describedby="err-senha" style="padding-right:56px"><button type="button" class="olho" id="btn-olho" aria-label="Mostrar ou ocultar a senha">'+icone("olho")+'</button></span><span class="field-err" id="err-senha"></span>')
       +'<div class="login-esqueci"><button type="button" class="linkbtn" id="btn-reset">Esqueci minha senha</button></div>'
       +'<p class="err form-err" role="alert"></p>'
       +'<button class="btn block" type="submit">ENTRAR '+icone("seta")+"</button></form>";
   }else{
     corpo='<form id="form-aluno" class="grid" novalidate>'
-      +campo("CPF (só números)",'<span class="campo-icone"><span class="ic">'+icone("id")+'</span><input class="input" name="cpf" inputmode="numeric" autocomplete="off" required placeholder="000.000.000-00" aria-label="CPF" aria-describedby="err-cpf"></span><span class="field-err" id="err-cpf"></span>')
+      +campo("CPF (só números)",'<span class="campo-icone"><span class="ic">'+icone("id")+'</span><input class="input" name="cpf" inputmode="numeric" autocomplete="off" required placeholder="000.000.000-00" aria-label="CPF" aria-describedby="err-cpf" value="'+esc(S.loginCpf?mascaraCpf(S.loginCpf):"")+'"></span><span class="field-err" id="err-cpf"></span>')
       +campo("Data de nascimento (só números)",'<span class="campo-icone"><span class="ic">'+icone("calendario")+'</span><input class="input" name="nascimento" inputmode="numeric" autocomplete="off" required placeholder="DD/MM/AAAA" aria-label="Data de nascimento" aria-describedby="err-nasc"></span><span class="field-err" id="err-nasc"></span>')
       +'<p class="err form-err" role="alert"></p>'
       +'<button class="btn block" type="submit">ENTRAR '+icone("seta")+"</button></form>";
@@ -1490,7 +1482,8 @@ function erroCampo(form,nome,msg){const input=form.querySelector('[name="'+nome+
   if(caixa){caixa.textContent=msg||"";caixa.classList.toggle("show",!!msg);}
   return!msg;}
 function ligaEntrada(){
-  $$("[data-aba-entrada]").forEach(b=>b.onclick=()=>{S.abaEntrada=b.dataset.abaEntrada;renderiza();});
+  $$("[data-aba-entrada]").forEach(b=>b.onclick=()=>{S.abaEntrada=b.dataset.abaEntrada;gravaLoginLembrado("personaldo-login-aba",S.abaEntrada);renderiza();});
+  const inpEmailLogin=$('#form-equipe input[name="email"]');if(inpEmailLogin)inpEmailLogin.oninput=()=>{S.loginEmail=inpEmailLogin.value;};
   $$("[data-privacidade]").forEach(b=>b.onclick=modalPrivacidade);
   const olho=$("#btn-olho");if(olho)olho.onclick=()=>{const i=$('input[name="senha"]');if(i)i.type=i.type==="password"?"text":"password";};
   const reset=$("#btn-reset");if(reset)reset.onclick=async()=>{const email=($('input[name="email"]')||{}).value||"";
@@ -1499,6 +1492,7 @@ function ligaEntrada(){
     catch(e){aviso(erroAmigavel(e));}};
   const fe=$("#form-equipe");if(fe)fe.onsubmit=async e=>{e.preventDefault();const fd=new FormData(fe);
     const email=String(fd.get("email")||"").trim(),senha=String(fd.get("senha")||"");
+    S.loginEmail=email;gravaLoginLembrado("personaldo-login-equipe-email",email);gravaLoginLembrado("personaldo-login-aba","equipe");
     let ok=erroCampo(fe,"email",email?"":"Informe seu e-mail.");
     ok=erroCampo(fe,"senha",senha?"":"Informe sua senha.")&&ok;if(!ok)return;
     const btn=fe.querySelector('button[type="submit"]');btn.disabled=true;btn.textContent="Entrando…";
@@ -1508,10 +1502,11 @@ function ligaEntrada(){
     catch(err){fe.querySelector(".form-err").textContent=erroAmigavel(err);btn.disabled=false;btn.innerHTML="ENTRAR "+icone("seta");}};
   const fa=$("#form-aluno");if(fa){
     const inpCpf=fa.querySelector('[name="cpf"]'),inpNasc=fa.querySelector('[name="nascimento"]');
-    inpCpf.oninput=()=>{inpCpf.value=mascaraCpf(inpCpf.value);erroCampo(fa,"cpf","");};
+    inpCpf.oninput=()=>{inpCpf.value=mascaraCpf(inpCpf.value);S.loginCpf=digitos(inpCpf.value);erroCampo(fa,"cpf","");};
     inpNasc.oninput=()=>{inpNasc.value=mascaraNasc(inpNasc.value);erroCampo(fa,"nascimento","");};
     fa.onsubmit=async e=>{e.preventDefault();
       const cpf=digitos(inpCpf.value),nascIso=nascParaIso(inpNasc.value);
+      S.loginCpf=cpf;gravaLoginLembrado("personaldo-login-aluno-cpf",cpf.length===11?cpf:"");gravaLoginLembrado("personaldo-login-aba","aluno");
       let ok=erroCampo(fa,"cpf",cpf.length!==11?"Digite os 11 números do CPF.":(!cpfValido(cpf)?"CPF inválido: confira os números.":""));
       ok=erroCampo(fa,"nascimento",nascIso?"":"Digite a data completa: dia, mês e ano (DD/MM/AAAA).")&&ok;
       if(!ok)return;
@@ -1548,13 +1543,11 @@ function htmlEquipe(corpo){
       +(nl?'<span class="ponto" aria-label="'+nl+' mensagens não lidas">'+nl+"</span>":"")+"</button>";};
   const inferior='<nav class="nav-inferior" aria-label="Atalhos">'
     +itemInf("painel","Painel","painel")+itemInf("alunos","Alunos","alunos")
-    +'<button type="button" class="central" data-novo-aluno-central aria-label="Novo aluno">'+icone("mais")+"<span>Novo</span></button>"
     +itemInf("agenda","Agenda","calendario")+itemInf("chat","Chat","chat")+"</nav>";
   return '<div class="app-equipe">'+topo+'<main class="conteudo">'+corpo+"</main></div>"+inferior;}
 function ligaShell(){
   $$("[data-aba]").forEach(b=>b.onclick=()=>{S.aba=b.dataset.aba;if(S.aba!=="alunos")S.alunoId=null;S.player=null;renderiza();window.scrollTo(0,0);});
   $$("[data-sair]").forEach(b=>b.onclick=async()=>{await auth.signOut();S.entrada="splash";});
-  $$("[data-novo-aluno-central]").forEach(b=>b.onclick=()=>modalAluno(null));
   ligaBotoesVideo(document);}
 function meusAlunos(){return ehAdmin()?S.alunos:S.alunos.filter(a=>a.responsavelUid===eu().uid);}
 
@@ -2702,7 +2695,7 @@ function htmlAluno(aluno,corpo){
       +(nl?'<span class="ponto" aria-label="'+nl+' mensagens não lidas">'+nl+"</span>":"")+"</button>";};
   const inferior='<nav class="nav-inferior" aria-label="Atalhos">'
     +itemInf("home","Home","casa")+itemInf("agenda","Agenda","calendario")
-    +'<button type="button" class="central'+(S.abaAluno==="treinos"&&!S.subAluno?" on":"")+'" data-aba-aluno="treinos" aria-label="Treino de hoje">'+icone("halter")+"<span>Treino</span></button>"
+    +itemInf("treinos","Treino","halter")
     +itemInf("chat","Chat","chat")+itemInf("perfil","Perfil","pessoa")+"</nav>";
   return '<div class="app-aluno">'+topo+'<main class="conteudo aluno">'+corpo+"</main></div>"+inferior;}
 function conquistasDoAluno(aluno){const feitos=checklistDoAluno(aluno.id).filter(c=>c.feitos>0);
