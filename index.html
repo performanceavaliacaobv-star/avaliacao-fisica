@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- persoNaldo 2026-12-29-cores-logo-fundo-claro: cores reais da logo (azul #2D50B6 + laranja #FF6704) sobre fundo cinza claro (Jackson: "Vamos usar as cores da logo" / "Fundo cinza claro"); editorial bento mantido; funcionalidades/login/banco/regras intactos -->
+<!-- persoNaldo 2026-12-29-referencia-wallet: cores reais da logo (azul #2D50B6 + laranja #FF6704) sobre fundo cinza claro (Jackson: "Vamos usar as cores da logo" / "Fundo cinza claro"); estrutura da referencia Mobile E-Wallet traduzida p/ cores da logo (sem roxo, sem financeiro); funcionalidades/login/banco/regras intactos -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -530,6 +530,112 @@ summary{min-height:50px;display:flex;align-items:center;font-weight:700;cursor:p
   .conteudo{padding:0;width:100%}
   .card,details{box-shadow:none;background:#fff;color:#000;border-color:#ccc}
 }
+
+/* ---------- referencia Mobile E-Wallet, traduzida (2026-12-29) ----------
+   Estrutura da referencia: topo colorido com curva, card branco
+   sobreposto, faixa de acoes com icone em quadradinho suave + nome
+   embaixo, grade de atalhos, listas limpas, barras simples e
+   navegacao inferior com botao central elevado. Cores: azul/laranja
+   da logo sobre cinza claro (roxo da referencia NAO copiado).
+   Sem saldo/pagamento/transferencia: persoNaldo nao tem financeiro. */
+:root{--radius-card:24px;--radius-btn:16px;--radius-campo:16px;
+  --verde-soft:rgba(21,128,61,.12);--sombra-flutuante:0 18px 40px rgba(11,42,107,.20)}
+.card{border-radius:var(--radius-card)}
+.btn{border-radius:var(--radius-btn)}
+.avatar{border-radius:50%}
+.thumb,.arquivo-thumb{border-radius:18px}
+/* topo azul com curva (hero do painel/home) */
+.card.destaque.topo-azul{border:none;color:#fff;overflow:hidden;
+  background:radial-gradient(520px 300px at 112% -90px,rgba(255,103,4,.45),rgba(255,103,4,0) 60%),
+    linear-gradient(155deg,var(--logo-azul-vivo) 0%,var(--logo-azul) 52%,var(--logo-azul-escuro) 100%);
+  border-bottom-left-radius:36px;border-bottom-right-radius:36px;box-shadow:var(--sombra-flutuante)}
+.card.destaque.topo-azul .kicker{color:#FFC79A}
+.card.destaque.topo-azul .dim{color:#DCE6FF}
+.card.destaque.topo-azul h1{color:#fff}
+.card.destaque.topo-azul .badge{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35)}
+/* faixa de acoes rapidas: card branco sobreposto, icone + nome */
+.acoes-rapidas{background:var(--bg-surface);border:1px solid var(--border-subtle);
+  border-radius:28px;box-shadow:var(--shadow-card);padding:14px 8px;gap:4px;
+  grid-template-columns:repeat(4,minmax(0,1fr))}
+.acoes-rapidas.seis{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:700px){.acoes-rapidas.seis{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.acao-rapida{min-height:96px;border:none;background:transparent;box-shadow:none;
+  align-items:center;text-align:center;padding:10px 4px;gap:6px;font-size:14.5px;border-radius:20px}
+.acao-rapida .ic{width:52px;height:52px;border-radius:18px;border:none;margin-bottom:2px}
+.acao-rapida small{font-size:12px;line-height:1.3}
+.acao-rapida:nth-child(4n+1) .ic{background:var(--azul-soft);color:var(--logo-azul)}
+.acao-rapida:nth-child(4n+2) .ic{background:var(--accent-soft);color:var(--accent-texto)}
+.acao-rapida:nth-child(4n+3) .ic{background:var(--verde-soft);color:var(--success)}
+.acao-rapida:nth-child(4n+4) .ic{background:var(--bg-surface-3);color:var(--logo-azul-escuro)}
+@media(hover:hover){.acao-rapida:hover{transform:none;background:var(--bg-surface-elevated)}}
+/* metricas com icone suave colorido */
+.stat .ic{border:none;border-radius:16px}
+.bento>.stat:nth-of-type(odd) .ic{background:var(--azul-soft);color:var(--logo-azul)}
+.stat .ic.laranja{background:var(--accent-soft);color:var(--accent-texto)}
+/* grafico de barras simples */
+.barras{display:flex;align-items:flex-end;gap:10px;height:128px;margin-top:18px;padding:0 4px}
+.barras .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end;min-width:0}
+.barras .col b{font-size:13px;font-variant-numeric:tabular-nums;color:var(--text-secondary)}
+.barras .col i{display:block;width:min(26px,72%);border-radius:9px 9px 4px 4px;background:var(--logo-azul);min-height:5px}
+.barras .col.hoje i{background:linear-gradient(180deg,var(--accent),var(--accent-hover))}
+.barras .col span{font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--text-muted);text-transform:uppercase}
+.barras .col.hoje span{color:var(--accent-texto)}
+/* listas limpas: avatar a esquerda, valor/acao a direita */
+.item-lista{border-radius:22px}
+.ex-linha{border-radius:22px}
+/* entrada e login no estilo da referencia */
+.entrada{position:relative;isolation:isolate}
+.entrada::before{content:"";position:absolute;inset:0 0 auto 0;height:min(52dvh,520px);z-index:-1;
+  background:radial-gradient(640px 340px at 112% -100px,rgba(255,103,4,.42),rgba(255,103,4,0) 60%),
+    linear-gradient(160deg,var(--logo-azul-vivo),var(--logo-azul) 55%,var(--logo-azul-escuro));
+  border-bottom-left-radius:40px;border-bottom-right-radius:40px}
+.entrada-marca b{color:#fff}.entrada-marca small{color:#C9D8FF}
+.entrada-texto h1{color:#fff}.entrada-texto h1 em{color:#FFC79A}
+.entrada-texto .kicker{color:#FFC79A}.entrada-texto .sub{color:#DCE6FF}
+.entrada-acoes .btn.ghost{color:#fff;border-color:rgba(255,255,255,.55)}
+.preview .pv{border-radius:24px}
+.preview .pv:nth-child(3) .ic{background:var(--accent-soft);border-color:transparent;color:var(--accent-texto)}
+.preview .pv:nth-child(4) .ic{background:var(--verde-soft);border-color:transparent;color:var(--success)}
+.preview .pv .ic{border:none;border-radius:16px}
+@media(max-width:1023px){.entrada::before{height:560px}}
+.login-wrap{position:relative;isolation:isolate}
+.login-wrap::before{content:"";position:absolute;inset:0 0 auto 0;height:min(42dvh,400px);z-index:-1;
+  background:radial-gradient(520px 280px at 112% -90px,rgba(255,103,4,.42),rgba(255,103,4,0) 60%),
+    linear-gradient(160deg,var(--logo-azul-vivo),var(--logo-azul) 55%,var(--logo-azul-escuro));
+  border-bottom-left-radius:40px;border-bottom-right-radius:40px}
+.login-card{border-radius:28px;margin-top:clamp(24px,7vh,72px)}
+.login-wrap .linkbtn{color:var(--accent-texto)}
+/* navegacao inferior do celular com botao central elevado */
+.nav-inferior{display:none}
+@media(max-width:1023px){
+  .topbar{background:linear-gradient(135deg,var(--logo-azul-vivo),var(--logo-azul-escuro));
+    border-bottom:none;border-bottom-left-radius:26px;border-bottom-right-radius:26px;
+    padding:calc(10px + env(safe-area-inset-top)) 16px 16px}
+  .topbar .marca b{color:#fff}.topbar .marca small{color:#C9D8FF}
+  .topbar .iconbtn{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:#fff}
+  .conteudo{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
+  #notice{bottom:calc(104px + env(safe-area-inset-bottom))}
+  #timer-box.timer-fixo{bottom:calc(104px + env(safe-area-inset-bottom))}
+  .nav-inferior{position:fixed;left:0;right:0;bottom:0;z-index:80;display:grid;
+    grid-template-columns:repeat(5,1fr);align-items:end;
+    background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    border-top:1px solid var(--border-subtle);border-top-left-radius:26px;border-top-right-radius:26px;
+    padding:8px 8px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -12px 32px rgba(20,33,61,.12)}
+  .nav-inferior button{position:relative;min-height:56px;border:none;background:transparent;
+    color:var(--text-secondary);font-size:12px;font-weight:800;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:3px;border-radius:18px;padding:6px 2px}
+  .nav-inferior button svg{width:24px;height:24px}
+  .nav-inferior button.on{color:var(--logo-azul)}
+  .nav-inferior button:active{transform:scale(.95)}
+  .nav-inferior .central{justify-self:center;width:64px;height:64px;min-height:64px;border-radius:50%;
+    margin-top:-34px;background:linear-gradient(145deg,var(--accent),var(--accent-hover));
+    color:var(--sobre-accent);border:5px solid var(--bg-app);box-shadow:var(--sombra-flutuante);
+    font-size:11px;gap:0;padding:0}
+  .nav-inferior .central svg{width:27px;height:27px}
+  .nav-inferior .central span{margin-top:1px}
+  .nav-inferior .ponto{top:2px;right:calc(50% - 24px)}
+}
+@media print{.nav-inferior{display:none!important}.entrada::before,.login-wrap::before{display:none}}
 </style>
 </head>
 <body>
@@ -1102,6 +1208,18 @@ async function salvaNutricao(aluno,data,patch){const atual=nutricaoDoDia(aluno,d
 function campo(rotulo,inner,ajuda){return'<label class="f"><span>'+esc(rotulo)+"</span>"+inner+(ajuda?'<span class="tiny dim" style="display:block;margin-top:4px;font-weight:500">'+esc(ajuda)+"</span>":"")+"</label>";}
 function entrada(nome,rotulo,attrs){return campo(rotulo,'<input class="input" name="'+nome+'" aria-label="'+esc(rotulo)+'" aria-describedby="err-'+nome+'" '+(attrs||"")+'><span class="field-err" id="err-'+nome+'"></span>');}
 function vazio(titulo,texto){return'<div class="empty"><b>'+esc(titulo)+"</b>"+esc(texto)+"</div>";}
+
+function graficoBarrasSemana(contagens){const max=Math.max(1,...contagens.map(c=>c.n));
+  return'<div class="barras" role="img" aria-label="Treinos concluídos nos últimos 7 dias: '
+    +contagens.map(c=>c.rotulo+" "+c.n).join(", ")+'">'
+    +contagens.map((c,i)=>'<div class="col'+(i===contagens.length-1?" hoje":"")+'"><b>'+c.n+'</b>'
+      +'<i style="height:'+Math.max(5,Math.round(c.n/max*78))+'px"></i><span>'+c.rotulo+"</span></div>").join("")
+    +"</div>";}
+function contagemSemana(registros){const dias=["dom","seg","ter","qua","qui","sex","sáb"];const saida=[];
+  for(let i=6;i>=0;i--){const data=somaDias(hojeStr(),-i);
+    saida.push({rotulo:dias[new Date(data+"T00:00:00").getDay()],
+      n:registros.filter(r=>r.data===data).length});}
+  return saida;}
 function graficoLinha(pontos,sufixo,cor){const pts=(pontos||[]).filter(p=>p&&isFinite(p.value));
   if(pts.length<2)return'<p class="dim small">Com duas avaliações registradas, o gráfico de evolução aparece aqui.</p>';
   const w=640,h=220,pad=44;const valores=pts.map(p=>p.value);
@@ -1388,7 +1506,13 @@ function htmlEquipe(corpo){
     +'<nav><button type="button" data-menu-modo aria-label="Trocar modo do menu no computador">'+icone("menu")+'<span class="rotulo">Menu: '+modo+"</span></button>"
     +'<button type="button" data-sair aria-label="Sair">'+icone("sair")+'<span class="rotulo">Sair</span></button></nav></div></aside>';
   const topo='<header class="topbar">'+botaoHamburguer()+'<div class="marca"><img alt="" src="'+LOGO+'"><div><b>persoNaldo</b><small>PERSONAL TRAINER</small></div></div></header>';
-  return fundoGaveta()+'<div class="app-equipe">'+lateral+'<div class="principal">'+topo+'<main class="conteudo">'+corpo+"</main></div></div>";}
+  const itemInf=(aba,rotulo,ic)=>'<button type="button" data-aba="'+aba+'" class="'+(S.aba===aba?"on":"")+'" aria-label="'+rotulo+'"'+(S.aba===aba?' aria-current="page"':"")+'>'+icone(ic)+"<span>"+rotulo+"</span></button>";
+  const inferior='<nav class="nav-inferior" aria-label="Navegação principal">'
+    +itemInf("painel","Painel","painel")+itemInf("alunos","Alunos","alunos")
+    +'<button type="button" class="central" data-novo-aluno-central aria-label="Novo aluno">'+icone("mais")+"<span>Novo</span></button>"
+    +itemInf("agenda","Agenda","calendario")
+    +'<button type="button" data-abrir-gaveta aria-label="Abrir menu completo" aria-expanded="false" aria-controls="menu-lateral">'+icone("menu")+"<span>Menu</span></button></nav>";
+  return fundoGaveta()+'<div class="app-equipe">'+lateral+'<div class="principal">'+topo+'<main class="conteudo">'+corpo+"</main></div></div>"+inferior;}
 function ligaShell(){
   ligaGaveta();
   $$("[data-aba]").forEach(b=>b.onclick=()=>{fechaGaveta();S.aba=b.dataset.aba;if(S.aba!=="alunos")S.alunoId=null;S.player=null;renderiza();window.scrollTo(0,0);});
@@ -1396,6 +1520,7 @@ function ligaShell(){
   $$("[data-menu-modo]").forEach(b=>b.onclick=()=>{
     S.menuModo=S.menuModo==="aberto"?"recolhido":"aberto";
     localStorage.setItem("personaldo-menu",S.menuModo);renderiza();});
+  $$("[data-novo-aluno-central]").forEach(b=>b.onclick=()=>modalAluno(null));
   ligaBotoesVideo(document);}
 function meusAlunos(){return ehAdmin()?S.alunos:S.alunos.filter(a=>a.responsavelUid===eu().uid);}
 
@@ -1419,7 +1544,7 @@ function htmlPainel(){const mes=hojeStr().slice(0,7);
   const agHoje=S.agenda.filter(a=>a.data===hojeStr()&&a.status==="agendada")
     .sort((a,b)=>(a.horaInicio||"")<(b.horaInicio||"")?-1:1);
   return'<div class="bento">'
-    +'<section class="card destaque '+(agHoje.length?"cel-8":"cel-12")+'">'
+    +'<section class="card destaque topo-azul '+(agHoje.length?"cel-8":"cel-12")+'">'
     +'<p class="kicker">'+(ehAdmin()?"Painel do administrador":"Painel do personal")+"</p>"
     +"<h1>Painel</h1>"
     +'<p class="dim mt">'+resumoDia+"</p></section>"
@@ -1445,7 +1570,9 @@ function htmlPainel(){const mes=hojeStr().slice(0,7);
     +(semTreino.length?'<div class="grid mt">'+semTreino.map(a=>'<div class="spread"><span><b>'+esc(a.nome)+'</b><br><span class="small dim">'+esc(a.objetivo||"Sem objetivo")+'</span></span><button type="button" class="btn soft small" data-ver-aluno="'+a.id+'">Ver ficha</button></div>').join("")+"</div>"
       :'<p class="dim small mt">Todos os alunos ativos têm treino montado.</p>')
     +"</section>"
-    +'<section class="card cel-12"><h3>Feedbacks recentes dos alunos</h3>'
+    +'<section class="card cel-5"><h3>Treinos nos últimos 7 dias</h3>'
+    +graficoBarrasSemana(contagemSemana(S.checklist.filter(c=>c.feitos>0&&(ehAdmin()||idsBase.has(c.alunoId)))))+"</section>"
+    +'<section class="card cel-7"><h3>Feedbacks recentes dos alunos</h3>'
     +(feedbacks.length?'<div class="grid mt">'+feedbacks.map(f=>{const a=alunoPorId(f.alunoId);
         return'<div class="spread"><span><b>'+esc(a?a.nome:"Aluno")+"</b> · nota "+f.nota+"/5 · energia "+esc(f.energia||"—")
           +(f.mensagem?'<br><span class="small dim">“'+esc(f.mensagem)+'”</span>':"")+(f.dor?'<br><span class="small" style="color:var(--aviso)">Dor: '+esc(f.dor)+"</span>":"")
@@ -2543,7 +2670,12 @@ function htmlAluno(aluno,corpo){
     +'<div class="rodape-lat"><div class="quem"><b>'+esc(aluno.nome)+'</b>Aluno</div>'
     +'<nav><button type="button" data-sair aria-label="Sair">'+icone("sair")+'<span class="rotulo">Sair</span></button></nav></div></aside>';
   const topo='<header class="topbar">'+botaoHamburguer()+'<div class="marca"><img alt="" src="'+LOGO+'"><div><b>persoNaldo</b><small>PERSONAL TRAINER</small></div></div></header>';
-  return fundoGaveta()+'<div class="app-aluno">'+lateral+'<div class="principal">'+topo+'<main class="conteudo aluno">'+corpo+"</main></div></div>";}
+  const itemInf=(aba,rotulo,ic)=>'<button type="button" data-aba-aluno="'+aba+'" class="'+(S.abaAluno===aba&&!S.subAluno?"on":"")+'" aria-label="'+rotulo+'"'+(S.abaAluno===aba&&!S.subAluno?' aria-current="page"':"")+'>'+icone(ic)+"<span>"+rotulo+"</span></button>";
+  const inferior='<nav class="nav-inferior" aria-label="Navegação principal">'
+    +itemInf("home","Home","casa")+itemInf("agenda","Agenda","calendario")
+    +'<button type="button" class="central" data-aba-aluno="treinos" aria-label="Treino de hoje">'+icone("halter")+"<span>Treino</span></button>"
+    +itemInf("chat","Chat","chat")+itemInf("perfil","Perfil","pessoa")+"</nav>";
+  return fundoGaveta()+'<div class="app-aluno">'+lateral+'<div class="principal">'+topo+'<main class="conteudo aluno">'+corpo+"</main></div></div>"+inferior;}
 function conquistasDoAluno(aluno){const feitos=checklistDoAluno(aluno.id).filter(c=>c.feitos>0);
   const dias=[...new Set(feitos.map(c=>c.data))].sort();
   let seqDias=0;{let cursor=hojeStr();if(!dias.includes(cursor))cursor=somaDias(cursor,-1);
@@ -2576,7 +2708,7 @@ function htmlAlunoHome(aluno){const tw=treinoDoDia(aluno);
   const prox=agendaDoAluno(aluno.id).filter(a=>a.data>=hoje&&a.status==="agendada")[0];
   const dica=feedDoAluno(aluno.id)[0];
   return'<div class="bento">'
-    +'<section class="card destaque cel-7"><p class="kicker">Área do aluno</p>'
+    +'<section class="card destaque topo-azul cel-7"><p class="kicker">Área do aluno</p>'
     +"<h1>"+esc(aluno.nome.split(" ")[0])+"</h1>"
     +'<p class="dim mt">Personal: '+esc(aluno.responsavelNome||"a definir")+(aluno.objetivo?" · Objetivo: "+esc(aluno.objetivo):"")+"</p></section>"
     +'<section class="card cel-5"><div class="spread"><h3>Treino de hoje</h3>'+selo(SEMANA[new Date().getDay()])+"</div>"
@@ -2589,6 +2721,8 @@ function htmlAlunoHome(aluno){const tw=treinoDoDia(aluno);
     +'<div class="card stat cel-4"><div class="ic">'+icone("halter")+'</div><div class="n">'+semana+'</div><div class="l">Treinos nos últimos 7 dias</div></div>'
     +'<div class="card stat cel-4"><div class="ic">'+icone("gota")+'</div><div class="n">'+fmtNum(nutri?nutri.aguaMl||0:0)+'</div><div class="l">ml de água hoje</div></div>'
     +'<div class="card stat cel-4"><div class="ic">'+icone("grafico")+'</div><div class="n">'+(calc&&calc.peso!=null?fmtNum(calc.peso,1)+" kg":"—")+'</div><div class="l">Peso na última avaliação</div></div>'
+    +'<section class="card cel-12"><h3>Meus treinos nos últimos 7 dias</h3>'
+    +graficoBarrasSemana(contagemSemana(checklistDoAluno(aluno.id).filter(c=>c.feitos>0)))+"</section>"
     +(nl?'<button type="button" class="btn laranja block cel-12" data-aba-aluno="chat">'+icone("chat")+" Você tem "+nl+" mensagem(ns) do seu personal</button>":"")
     +'<nav class="acoes-rapidas seis cel-12" aria-label="Ações rápidas">'
     +'<button type="button" class="acao-rapida" data-aba-aluno="treinos"><span class="ic">'+icone("halter")+'</span>Treinos<small>Rotina da semana</small></button>'
