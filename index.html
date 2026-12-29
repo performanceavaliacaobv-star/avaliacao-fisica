@@ -1,35 +1,46 @@
 <!DOCTYPE html>
-<!-- persoNaldo 2026-12-29-cara-ia-123: Painel sem saudação, login sem Bem-vindo, entrada com um botão -->
+<!-- persoNaldo 2026-12-29-grafite-laranja: tema escuro grafite + laranja vibrante (decisão do Jackson, substitui tema claro/sem sombras); correções cara de IA 1-2-3 mantidas -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#EAF0FF">
+<meta name="theme-color" content="#0E1116">
+<meta name="color-scheme" content="dark">
 <meta name="description" content="persoNaldo — Personal Trainer. Treino, avaliação física, frequência, chat e nutrição manual do aluno.">
 <title>persoNaldo — Personal Trainer</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B2A6B'/%3E%3Cpath d='M18 48V16l28 32V16' stroke='%23F06400' stroke-width='9' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* persoNaldo — design derivado da logo: azul royal da figura + laranja do N sobre branco.
-   REGRA DO JACKSON (2026-12-28): gradiente só com tons da MESMA cor — azul escuro→royal→azul
-   claro, ou laranja escuro→laranja→laranja claro. Nunca degradê azul→laranja. Azul e laranja
-   sólidos lado a lado podem (é a logo). Laranja vivo (#F06400) é só decorativo (3,2:1 no
-   branco); texto/botão laranja usa tons escuros #8A3500→#B34700 (branco ≥5,5:1).
-   Azul de ação #1447C8 (7,6:1), ponta clara do degradê azul #2E6BF0 (branco 4,7:1). */
+/* persoNaldo — TEMA GRAFITE + LARANJA (Jackson, 2026-12-29: "Aplique no persoNaldo",
+   a partir da demo grafite/laranja; substitui a regra anterior de tema claro único
+   e sem sombras). Tokens da demo + apelidos legados (--fundo, --azul...) apontando
+   para os tokens novos, para o restante do CSS seguir sem reescrita. Ação laranja
+   leva texto ESCURO (#160B00, 6,1:1 sobre #FF5A1F); laranja como texto sobre
+   grafite passa de 4,8:1. Logo mantém placa branca (azul/laranja originais). */
 :root{
-  --azul:#1447C8; --azul-escuro:#0B2A6B; --marinho:#071A3D;
-  --laranja:#F06400; --laranja-texto:#B34700;
-  --fundo:#F2F6FF; --superficie:#FFFFFF; --superficie-2:#EAF0FF;
-  --texto:#10224D; --texto-2:#3D4E6B; --borda:#D3DFF6;
-  --ok:#0B6B3A; --ok-fundo:#E2F4E9; --erro:#B3261E; --erro-fundo:#FDECEA;
-  --aviso:#8A4B00; --aviso-fundo:#FFF1DE;
-  --raio-card:24px; --raio-campo:16px; --pilula:999px;
-  --grad-azul:linear-gradient(135deg,#071A3D 0%,#0B2A6B 45%,#1447C8 80%,#2E6BF0 100%);
-  --grad-azul-suave:linear-gradient(180deg,#DCE8FF 0%,#EAF0FF 55%,#F2F6FF 100%);
-  --grad-laranja:linear-gradient(135deg,#8A3500 0%,#B34700 70%,#C25100 100%);
-  --grad-laranja-vivo:linear-gradient(90deg,#B34700 0%,#E85D00 60%,#F06400 100%);
+  --bg-app:#0E1116; --bg-surface:#161B22; --bg-surface-elevated:#1F2630;
+  --border-subtle:#2B3340; --border-strong:#3E495A;
+  --text-primary:#F3F6FA; --text-secondary:#A9B4C2; --text-muted:#768396;
+  --accent:#FF5A1F; --accent-hover:#FF7340;
+  --accent-soft:rgba(255,90,31,.14); --accent-border:rgba(255,90,31,.45);
+  --success:#22C55E; --warning:#F59E0B; --danger:#EF4444;
+  --radius-card:14px; --radius-btn:10px;
+  --shadow-card:0 10px 24px rgba(0,0,0,.35);
+  --sobre-accent:#160B00;
+  /* apelidos legados */
+  --azul:var(--accent); --azul-escuro:var(--text-primary); --marinho:var(--text-primary);
+  --laranja:var(--accent); --laranja-texto:var(--accent-hover);
+  --fundo:var(--bg-app); --superficie:var(--bg-surface); --superficie-2:var(--bg-surface-elevated);
+  --texto:var(--text-primary); --texto-2:var(--text-secondary); --borda:var(--border-subtle);
+  --ok:#4ADE80; --ok-fundo:rgba(34,197,94,.14); --erro:#F87171; --erro-fundo:rgba(239,68,68,.14);
+  --aviso:#FBBF24; --aviso-fundo:rgba(245,158,11,.14);
+  --raio-card:var(--radius-card); --raio-campo:10px; --pilula:999px;
+  --grad-azul:linear-gradient(135deg,var(--accent) 0%,var(--accent-hover) 100%);
+  --grad-azul-suave:linear-gradient(180deg,var(--bg-surface-elevated) 0%,var(--bg-surface) 100%);
+  --grad-laranja:linear-gradient(135deg,var(--accent) 0%,var(--accent-hover) 100%);
+  --grad-laranja-vivo:linear-gradient(90deg,var(--accent) 0%,var(--accent-hover) 100%);
   --grad:var(--grad-azul);
-  --grad-lateral:linear-gradient(180deg,#071A3D 0%,#0B2A6B 55%,#1447C8 100%);
+  --grad-lateral:linear-gradient(180deg,var(--bg-surface) 0%,var(--bg-app) 100%);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -211,13 +222,13 @@ figure{margin:0}figcaption{font-size:12.5px;color:var(--texto-2);margin-top:5px;
 .video-seg{display:flex;flex:1 1 auto;min-width:0;background:var(--superficie-2);border:1px solid var(--borda);border-radius:var(--pilula);padding:0 3px}
 .video-seg button{position:relative;isolation:isolate;flex:1 1 0;min-width:0;min-height:44px;padding:0 6px;border:0;background:none;color:var(--azul-escuro);font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
 .video-seg button::before{content:"";position:absolute;inset:4px 2px;border-radius:var(--pilula);z-index:-1}
-.video-seg button:hover::before{background:#fff}
+.video-seg button:hover::before{background:var(--bg-surface)}
 .video-seg button.on{color:#fff}
 .video-seg button.on::before{background:var(--grad-azul)}
 .video-seg button svg{width:16px;height:16px;flex:none}
 .video-tela{position:relative;isolation:isolate;flex:none;width:44px;height:44px;min-width:44px;border:0;background:none;color:var(--azul-escuro);display:inline-flex;align-items:center;justify-content:center}
 .video-tela::before{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--superficie-2);border:1px solid var(--borda);z-index:-1}
-.video-tela:hover::before{background:#fff}
+.video-tela:hover::before{background:var(--bg-surface)}
 .video-tela svg{width:18px;height:18px}
 .video-dica{font-size:12px;color:var(--texto-2);margin-top:6px;text-align:center}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -230,7 +241,7 @@ figure{margin:0}figcaption{font-size:12.5px;color:var(--texto-2);margin-top:5px;
 details{border:1px solid var(--borda);border-radius:18px;padding:6px 14px;background:var(--superficie)}
 summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer;color:var(--azul-escuro)}
 /* ---------- modal ---------- */
-.modal-fundo{position:fixed;inset:0;background:rgba(7,26,61,.62);z-index:120;display:flex;align-items:flex-end;justify-content:center;padding:0}
+.modal-fundo{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:120;display:flex;align-items:flex-end;justify-content:center;padding:0}
 .modal{background:var(--superficie);border:1px solid var(--borda);color:var(--texto);width:min(100%,680px);max-height:94dvh;overflow-y:auto;border-radius:28px 28px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));}
 @media(min-width:720px){.modal-fundo{align-items:center;padding:20px}.modal{border-radius:28px}}
 .modal-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
@@ -324,7 +335,7 @@ details{padding:4px 12px}
    2 cards/linha, toque >=44px, ação só por botão, player com barrinha abaixo. */
 :root{
   --mola:cubic-bezier(.34,1.4,.64,1);
-  --vidro:rgba(255,255,255,.82);
+  --vidro:rgba(22,27,34,.82);
 }
 body{letter-spacing:-.01em}
 h1,h2,h3{letter-spacing:-.02em;font-weight:800}
@@ -359,18 +370,18 @@ h1,h2,h3{letter-spacing:-.02em;font-weight:800}
 .barra{height:10px}
 .barra i{transition:width .5s var(--mola)}
 /* --- campos: preenchimento tonal, foco com anel --- */
-.input{border-radius:18px;background:#FBFCFF;transition:border-color .15s,background .15s}
-.input:focus{background:#fff;}
-@media(hover:hover){.input:hover{border-color:#A9C2F2}}
+.input{border-radius:var(--raio-campo);background:var(--bg-app);transition:border-color .15s,background .15s}
+.input:focus{background:var(--bg-surface-elevated);}
+@media(hover:hover){.input:hover{border-color:var(--border-strong)}}
 /* --- topo de vidro: conteúdo passa por baixo desfocado --- */
-.topbar{background:var(--vidro);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid rgba(211,223,246,.7)}
+.topbar{background:var(--vidro);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--border-subtle)}
 /* --- menu inferior: cápsula flutuante de vidro (celular) --- */
 .conteudo{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 #notice{bottom:calc(104px + env(safe-area-inset-bottom))}
 .notice{border-radius:20px;animation:sobe .3s var(--mola)}
 @keyframes sobe{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 /* --- modal vira bottom sheet no celular: alça, sobe com mola, fundo desfocado --- */
-.modal-fundo{background:rgba(7,26,61,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.modal-fundo{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .modal{border-radius:28px 28px 0 0;animation:sobe .32s var(--mola)}
 .modal::before{content:"";display:block;width:44px;height:5px;border-radius:var(--pilula);background:var(--borda);margin:-8px auto 12px}
 .modal.modal-video::before{margin-top:-4px}
@@ -401,12 +412,12 @@ h1,h2,h3{letter-spacing:-.02em;font-weight:800}
 .gaveta-fundo{position:fixed;inset:0;z-index:90;width:100%;height:100%;border:0;padding:0;background:rgba(7,26,61,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;cursor:pointer}
 body.gaveta-aberta{overflow:hidden}
 body.gaveta-aberta .gaveta-fundo{opacity:1;visibility:visible}
-.lateral{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;z-index:95;width:min(84vw,320px);background:linear-gradient(180deg,rgba(7,26,61,.94) 0%,rgba(11,42,107,.94) 55%,rgba(20,71,200,.94) 100%);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));transform:translateX(-105%);visibility:hidden;transition:transform .3s var(--mola),visibility 0s .3s;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--borda);border-radius:0 28px 28px 0}
+.lateral{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;z-index:95;width:min(84vw,320px);background:linear-gradient(180deg,rgba(31,38,48,.96) 0%,rgba(14,17,22,.96) 100%);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));transform:translateX(-105%);visibility:hidden;transition:transform .3s var(--mola),visibility 0s .3s;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--borda);border-radius:0 28px 28px 0}
 body.gaveta-aberta .lateral{transform:none;visibility:visible;transition:transform .3s var(--mola)}
 .lateral .logo-lat{background:#fff;border-radius:20px;padding:8px 10px;margin-bottom:12px}
 .lateral .logo-lat img{display:block;width:100%;height:auto}
 .lateral nav{display:grid;gap:4px;width:100%}
-.lateral nav button{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 16px;border:none;border-radius:var(--pilula);background:transparent;color:#DCE8FF;font-weight:700;font-size:15px;text-align:left;position:relative;width:100%;transition:transform .18s var(--mola),background .15s,color .15s}
+.lateral nav button{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 16px;border:none;border-radius:var(--pilula);background:transparent;color:var(--text-secondary);font-weight:700;font-size:15px;text-align:left;position:relative;width:100%;transition:transform .18s var(--mola),background .15s,color .15s}
 .lateral nav button:active{transform:scale(.97)}
 .lateral nav button svg{width:23px;height:23px;flex:none}
 .lateral nav button.on{background:#fff;color:#0B2A6B}
@@ -441,54 +452,51 @@ body.gaveta-aberta .lateral{transform:none;visibility:visible;transition:transfo
    So apresentacao: logica Firebase/Firestore, banco, regras e logins intactos.
    Marinho so como texto; degradê so tons da mesma cor. */
 :root{
-  --grad-azul:linear-gradient(135deg,#1447C8 0%,#2E6BF0 100%);
-  --grad:var(--grad-azul);
-  --grad-lateral:linear-gradient(180deg,#FFFFFF 0%,#EAF0FF 100%);
-  --vidro:rgba(255,255,255,.86);
+  --vidro:rgba(22,27,34,.86);
 }
 body,button,input,select,textarea{font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 /* splash / entrada clara */
-.splash{background:linear-gradient(180deg,#FFFFFF 0%,#EAF0FF 55%,#DCE8FF 100%);color:var(--texto)}
-.splash .anel{border-color:rgba(20,71,200,.10)}
-.splash .anel2{border-color:rgba(240,100,0,.22)}
+.splash{background:radial-gradient(640px 340px at 110% -80px,rgba(255,90,31,.16),rgba(255,90,31,0) 62%),linear-gradient(180deg,var(--bg-surface) 0%,var(--bg-app) 70%);color:var(--texto)}
+.splash .anel{border-color:rgba(255,255,255,.06)}
+.splash .anel2{border-color:rgba(255,90,31,.28)}
 .splash h1{color:var(--marinho)}
 .splash .tag{color:var(--texto-2)}
 .splash .rodape{color:var(--azul-escuro)}
-.pontos span{background:rgba(20,71,200,.25)}
+.pontos span{background:rgba(255,255,255,.25)}
 .pontos span.on{background:var(--azul)}
 .btn-branco{background:var(--grad-azul);color:#fff;border:2px solid transparent}
-.btn-contorno{background:#fff;color:var(--azul-escuro);border:2px solid var(--azul)}
+.btn-contorno{background:transparent;color:var(--text-primary);border:2px solid var(--border-strong)}
 .login-card::before{background:var(--laranja)}
 /* destaque/hero claro com filete laranja no topo */
-.card.destaque{background:linear-gradient(180deg,#FFFFFF 0%,#EAF0FF 100%);color:var(--texto);border:1px solid var(--borda);border-top:6px solid var(--laranja)}
+.card.destaque{background:linear-gradient(180deg,var(--accent-soft) 0%,var(--bg-surface) 42%);color:var(--texto);border:1px solid var(--accent-border);border-top:6px solid var(--accent)}
 .card.destaque h1,.card.destaque h2,.card.destaque h3{color:var(--marinho)!important}
 .card.destaque .dim{color:var(--texto-2)}
-.card.destaque .curva{border-color:rgba(240,100,0,.16)}
-.card.destaque .curva2{border-color:rgba(20,71,200,.10)}
+.card.destaque .curva{border-color:rgba(255,90,31,.20)}
+.card.destaque .curva2{border-color:rgba(255,255,255,.07)}
 .card.destaque .barra{background:var(--superficie-2)!important}
 .card.destaque .thumb{background:var(--superficie-2)!important;color:var(--azul)}
 /* metricas brancas com filete laranja */
-.grid.stats .stat{background:#fff;border-top:4px solid var(--laranja)}
+.grid.stats .stat{background:var(--bg-surface);border-top:4px solid var(--accent)}
 /* campos azul bem clarinho, foco azul royal */
-.input{background:#F4F8FF}
-.input:focus{background:#fff;border-color:var(--azul);outline:3px solid #DCE8FF}
+.input{background:var(--bg-app)}
+.input:focus{background:var(--bg-surface-elevated);border-color:var(--accent);outline:3px solid var(--accent-soft)}
 /* aviso e skeleton claros */
-.notice{background:#fff;color:var(--texto);border:1px solid var(--borda);border-left:6px solid var(--laranja)}
-.skeleton i{background:linear-gradient(90deg,rgba(20,71,200,.10) 25%,rgba(20,71,200,.22) 50%,rgba(20,71,200,.10) 75%);background-size:200% 100%}
+.notice{background:var(--bg-surface-elevated);color:var(--texto);border:1px solid var(--borda);border-left:6px solid var(--laranja)}
+.skeleton i{background:linear-gradient(90deg,rgba(255,255,255,.08) 25%,rgba(255,255,255,.20) 50%,rgba(255,255,255,.08) 75%);background-size:200% 100%}
 /* gaveta e lateral claras; ativo degradê so de azuis, texto branco */
-.lateral{background:linear-gradient(180deg,rgba(255,255,255,.94) 0%,rgba(234,240,255,.94) 100%);color:var(--texto)}
-.lateral nav button{color:var(--azul-escuro)}
-.lateral nav button.on{background:var(--grad-azul);color:#fff}
+.lateral{background:linear-gradient(180deg,rgba(31,38,48,.96) 0%,rgba(14,17,22,.96) 100%);color:var(--texto)}
+.lateral nav button{color:var(--text-secondary)}
+.lateral nav button.on{background:var(--grad-azul);color:var(--sobre-accent)}
 .lateral nav button.on::before{background:var(--laranja)}
 .lateral .quem{color:var(--texto-2)}
 .lateral .quem b{color:var(--marinho)}
-.gaveta-fechar{border:1px solid var(--borda);background:#fff;color:var(--azul-escuro)}
+.gaveta-fechar{border:1px solid var(--borda);background:var(--bg-surface-elevated);color:var(--text-primary)}
 @media(min-width:1024px){
-  .lateral{background:var(--grad-lateral);color:var(--texto)}
-  .lateral nav button{color:var(--azul-escuro)}
-  .lateral nav button.on{background:var(--grad-azul);color:#fff}
-  .lateral nav button:hover{background:var(--superficie-2);color:var(--azul-escuro)}
-  .lateral nav button.on:hover{background:var(--grad-azul);color:#fff}
+  .lateral{background:var(--grad-lateral);color:var(--texto);border:1px solid var(--border-subtle);box-shadow:var(--shadow-card)}
+  .lateral nav button{color:var(--text-secondary)}
+  .lateral nav button.on{background:var(--grad-azul);color:var(--sobre-accent)}
+  .lateral nav button:hover{background:var(--bg-surface-elevated);color:var(--text-primary)}
+  .lateral nav button.on:hover{background:var(--grad-azul);color:var(--sobre-accent)}
   .lateral .quem{color:var(--texto-2)}
   .lateral .quem b{color:var(--marinho)}
 }
@@ -497,19 +505,18 @@ body,button,input,select,textarea{font-family:"Nunito",system-ui,-apple-system,"
    nas cores da logo persoNaldo. Código próprio; menu lateral, tema claro
    único, sem sombras, 2 cards por linha e degradê só de tons da mesma cor. */
 body{background:
- radial-gradient(720px 360px at 110% -80px,rgba(46,107,240,.18),rgba(46,107,240,0) 62%),
- radial-gradient(640px 340px at -160px 38%,rgba(20,71,200,.12),rgba(20,71,200,0) 64%),
- radial-gradient(520px 300px at 105% 92%,rgba(240,100,0,.10),rgba(240,100,0,0) 62%),
- linear-gradient(180deg,#FFFFFF 0%,#F2F6FF 42%,#EAF0FF 100%);background-attachment:fixed}
-.card{border-radius:26px}
-.card.destaque{border-radius:30px}
-.card.destaque::after{content:"";position:absolute;left:-40px;right:-40px;bottom:-72px;height:110px;border-radius:50%;background:rgba(46,107,240,.12);pointer-events:none}
+ radial-gradient(720px 360px at 110% -80px,rgba(255,90,31,.14),rgba(255,90,31,0) 62%),
+ radial-gradient(640px 340px at -160px 38%,rgba(255,115,64,.07),rgba(255,115,64,0) 64%),
+ linear-gradient(180deg,var(--bg-surface) 0%,var(--bg-app) 46%);background-attachment:fixed}
+.card{border-radius:var(--radius-card)}
+.card.destaque{border-radius:var(--radius-card)}
+.card.destaque::after{content:"";position:absolute;left:-40px;right:-40px;bottom:-72px;height:110px;border-radius:50%;background:rgba(255,90,31,.10);pointer-events:none}
 .card.destaque>*:not(.curva):not(.curva2){position:relative;z-index:1}
 .onda-titulo{display:flex;align-items:center;gap:10px}
-.onda-titulo::before{content:"";width:34px;height:8px;border-radius:var(--pilula);background:linear-gradient(90deg,#B34700,#F06400);flex:none}
+.onda-titulo::before{content:"";width:34px;height:8px;border-radius:var(--pilula);background:linear-gradient(90deg,var(--accent),var(--accent-hover));flex:none}
 .acoes-rapidas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media(min-width:900px){.acoes-rapidas{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.acao-rapida{min-height:96px;border:1px solid var(--borda);border-top:4px solid var(--laranja);border-radius:24px;background:#fff;color:var(--azul-escuro);padding:14px;text-align:left;display:flex;flex-direction:column;gap:8px;font-weight:800}
+.acao-rapida{min-height:96px;border:1px solid var(--borda);border-top:4px solid var(--accent);border-radius:var(--radius-card);background:var(--bg-surface);color:var(--text-primary);box-shadow:var(--shadow-card);transition:transform .18s ease,border-color .18s ease}padding:14px;text-align:left;display:flex;flex-direction:column;gap:8px;font-weight:800}
 .acao-rapida .ic{width:42px;height:42px;border-radius:14px;background:var(--grad-azul-suave);color:var(--azul);display:flex;align-items:center;justify-content:center}
 .acao-rapida .ic svg{width:24px;height:24px}
 .acao-rapida small{color:var(--texto-2);font-weight:600}
@@ -527,13 +534,85 @@ body{background:
 .serie-linha{display:flex;align-items:center;gap:8px;margin-top:8px}
 .serie-linha .rotulo-serie{width:64px;flex:none;font-weight:800;color:var(--azul-escuro);font-size:14px}
 .serie-linha input{flex:1;min-width:0}
-.serie-check{width:48px;height:48px;min-width:48px;border-radius:50%;border:3px solid var(--borda);background:#fff;color:transparent;display:flex;align-items:center;justify-content:center}
+.serie-check{width:48px;height:48px;min-width:48px;border-radius:50%;border:3px solid var(--border-strong);background:var(--bg-surface-elevated);color:transparent;display:flex;align-items:center;justify-content:center}
 .serie-check svg{width:24px;height:24px}
 .serie-check.on{background:var(--ok);border-color:var(--ok);color:#fff}
-#timer-box.timer-fixo{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:55;background:#fff;border:2px solid var(--laranja);border-radius:24px}
+#timer-box.timer-fixo{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:55;background:var(--bg-surface-elevated);border:2px solid var(--accent);border-radius:var(--radius-card);box-shadow:var(--shadow-card)}
 #timer-box .timer-numero{font-size:30px;font-weight:900;color:var(--azul-escuro);font-variant-numeric:tabular-nums}
 #timer-box h3 svg{width:22px;height:22px;vertical-align:-4px}
 @media print{#timer-box{display:none!important}}
+
+/* TEMA GRAFITE + LARANJA — camada final (2026-12-29): sombra discreta, hover que
+   eleva card, foco laranja, numeros tabulares, scrollbar escura, texto escuro
+   sobre laranja/verde. Sem financeiro/planos; menu lateral e 2 cards/linha intactos. */
+.card,.ex-linha,details,.empty{box-shadow:var(--shadow-card)}
+.card{transition:transform .18s ease,border-color .18s ease}
+@media(hover:hover){.card:hover{transform:translateY(-3px);border-color:var(--accent-border)}
+ .acao-rapida:hover{transform:translateY(-3px);border-color:var(--accent-border)}
+ .btn:hover{background:linear-gradient(135deg,var(--accent-hover),var(--accent))}
+ .btn.ghost:hover,.btn.soft:hover{background:var(--bg-surface-elevated);border-color:var(--accent-border)}
+ .btn.danger:hover{background:var(--erro-fundo);border-color:var(--danger)}
+ .iconbtn:hover{background:var(--bg-surface-elevated);border-color:var(--accent-border)}
+ .linkbtn:hover{background:var(--accent-soft)}}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn{border-radius:var(--radius-btn);border-color:transparent;background:var(--grad-azul);color:var(--sobre-accent)}
+.btn.laranja{border-color:transparent;color:var(--sobre-accent)}
+.btn-branco{background:var(--grad-azul);color:var(--sobre-accent);border-color:transparent}
+.btn.ghost{background:var(--bg-surface);color:var(--text-primary);border-color:var(--border-strong)}
+.btn.soft{background:var(--bg-surface-elevated);color:var(--text-primary)}
+.btn.danger{background:transparent;color:var(--erro);border-color:var(--danger)}
+.chips button{background:var(--bg-surface);color:var(--text-secondary);border-color:var(--border-subtle)}
+.chips button.on{background:var(--grad-azul);border-color:transparent;color:var(--sobre-accent)}
+.abas{background:var(--bg-app);border:1px solid var(--border-subtle)}
+.abas button{color:var(--text-secondary)}
+.abas button.on{background:var(--grad-azul);color:var(--sobre-accent)}
+.avatar,.thumb,.medalha .ic{color:var(--sobre-accent)}
+.balao.eu{color:var(--sobre-accent)}
+.balao.outro{background:var(--bg-surface-elevated);color:var(--text-primary);border:1px solid var(--border-subtle)}
+.ponto{background:var(--accent);color:var(--sobre-accent)}
+.checkbtn.on,.serie-check.on{background:var(--success);border-color:var(--success);color:#06280F}
+.checkbtn{background:var(--bg-surface-elevated);border-color:var(--border-strong)}
+.switch input:checked+.trilho{background:var(--accent)}
+input[type="checkbox"].check{accent-color:var(--accent)}
+.video-seg button{color:var(--text-secondary)}
+.video-seg button.on{color:var(--sobre-accent)}
+.video-tela{color:var(--text-primary)}
+.badge{background:var(--bg-surface-elevated);color:var(--text-secondary);border:1px solid var(--border-subtle)}
+.badge.ok{background:var(--ok-fundo);color:var(--ok);border-color:transparent}
+.badge.warn{background:var(--aviso-fundo);color:var(--aviso);border-color:transparent}
+.badge.erro{background:var(--erro-fundo);color:var(--erro);border-color:transparent}
+.badge.laranja{background:var(--accent-soft);color:var(--accent-hover);border-color:var(--accent-border)}
+.stat .ic{background:var(--accent-soft);color:var(--accent-hover)}
+.stat .n{color:var(--text-primary)}
+.data-selo{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent-hover)}
+.arquivo-thumb{background:var(--bg-surface-elevated);color:var(--accent-hover)}
+.comentario-foto{background:var(--bg-surface-elevated)}
+.login-wrap{background:radial-gradient(640px 340px at 110% -80px,rgba(255,90,31,.14),rgba(255,90,31,0) 62%),linear-gradient(180deg,var(--bg-surface),var(--bg-app))}
+.login-card{background:var(--bg-surface);border-color:var(--border-subtle);box-shadow:var(--shadow-card)}
+.login-card::before{background:linear-gradient(90deg,var(--accent),var(--accent-hover))}
+.modal{background:var(--bg-surface);border-color:var(--border-subtle);box-shadow:var(--shadow-card)}
+.modal::before{background:var(--border-strong)}
+.notice{box-shadow:var(--shadow-card)}
+.logo-card,.login-logo,.topbar .marca img,.lateral .logo-lat{background:#fff;border-radius:var(--radius-card)}
+.splash h1{color:var(--text-primary)}
+.splash .tag{color:var(--text-secondary)}
+.splash .rodape{color:var(--text-muted)}
+.pontos span.on{background:var(--accent)}
+.card.destaque h1,.card.destaque h2,.card.destaque h3{color:var(--text-primary)!important}
+.card.destaque .dim{color:var(--text-secondary)}
+.card.destaque .thumb{background:var(--accent-soft)!important;color:var(--accent-hover)}
+.card.destaque .barra{background:rgba(255,255,255,.14)!important}
+.barra{background:var(--bg-surface-elevated)}
+.barra i{background:linear-gradient(90deg,var(--accent),var(--accent-hover))}
+.lateral .quem{color:var(--text-muted)}
+.lateral .quem b{color:var(--text-primary)}
+::placeholder{color:var(--text-muted);opacity:1}
+.stat .n,.data-selo b,.serie-linha input,#timer-box .timer-numero,td,th,.badge,.ponto{font-variant-numeric:tabular-nums}
+*{scrollbar-color:var(--border-strong) var(--bg-app);scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg-app)}
+::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:999px;border:2px solid var(--bg-app)}
+@media print{body{background:#fff!important;color:#000}.card,details{box-shadow:none}}
 </style>
 </head>
 <body>
@@ -1114,11 +1193,11 @@ function graficoLinha(pontos,sufixo,cor){const pts=(pontos||[]).filter(p=>p&&isF
   const x=i=>pad+i*(w-pad*2)/(pts.length-1);const y=v=>h-36-((v-min)/(max-min))*(h-76);
   const linha=pts.map((p,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(p.value).toFixed(1)).join(" ");
   const area=linha+" L"+x(pts.length-1).toFixed(1)+" "+(h-36)+" L"+x(0).toFixed(1)+" "+(h-36)+" Z";
-  const corLinha=cor||"#1447C8";
+  const corLinha=cor||"#FF5A1F";
   return'<svg class="grafico" viewBox="0 0 '+w+" "+h+'" role="img" aria-label="Gráfico de evolução">'
     +'<path d="'+area+'" fill="'+corLinha+'" opacity="0.12"/>'
     +'<path d="'+linha+'" fill="none" stroke="'+corLinha+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
-    +pts.map((p,i)=>'<circle cx="'+x(i).toFixed(1)+'" cy="'+y(p.value).toFixed(1)+'" r="6" fill="#F06400" stroke="#fff" stroke-width="2.5"/>'
+    +pts.map((p,i)=>'<circle cx="'+x(i).toFixed(1)+'" cy="'+y(p.value).toFixed(1)+'" r="6" fill="#FF7340" stroke="#161B22" stroke-width="2.5"/>'
       +'<text x="'+x(i).toFixed(1)+'" y="'+(y(p.value)-14).toFixed(1)+'" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">'+esc(fmtNum(p.value,1)+(sufixo||""))+"</text>"
       +'<text x="'+x(i).toFixed(1)+'" y="'+(h-10)+'" text-anchor="middle" font-size="13" fill="currentColor" opacity="0.7">'+esc(p.label)+"</text>").join("")
     +"</svg>";}
@@ -1550,9 +1629,9 @@ function htmlFichaAluno(aluno){const meu=podeEditar(aluno);const cpf=cpfDoAluno(
     const pontos=chave=>avs.map(a=>{const c=avaliacaoCalculada(aluno,a);return c[chave]!=null?{label:fmtData(a.data).slice(0,5),value:c[chave]}:null;}).filter(Boolean);
     corpo='<div class="grid g2desk">'
       +'<div class="card"><h3>Peso (kg)</h3>'+graficoLinha(pontos("peso"),"")+"</div>"
-      +'<div class="card"><h3>% de gordura</h3>'+graficoLinha(pontos("gordura"),"%","#B34700")+"</div>"
+      +'<div class="card"><h3>% de gordura</h3>'+graficoLinha(pontos("gordura"),"%","#FF7340")+"</div>"
       +'<div class="card"><h3>Massa magra (kg)</h3>'+graficoLinha(pontos("massaMagra"),"")+"</div>"
-      +'<div class="card"><h3>IMC</h3>'+graficoLinha(pontos("imc"),"","#B34700")+"</div></div>"
+      +'<div class="card"><h3>IMC</h3>'+graficoLinha(pontos("imc"),"","#FF7340")+"</div></div>"
       +'<button type="button" class="btn block mt" id="btn-relatorio">'+icone("prancheta")+" Gerar relatório (imprimir / salvar PDF)</button>";
   }else if(S.sub==="fotos"){
     const fotos=S.fotos.filter(f=>f.alunoId===aluno.id);
@@ -2605,7 +2684,7 @@ function htmlRotinaAluno(aluno,sel){if(!sel)return vazio("Nenhum treino montado 
   return'<div class="card destaque"><div class="curva"></div><p class="small bold" style="position:relative;z-index:1">'+esc(sel.treino.name||"Treino").toUpperCase()+"</p>"
     +'<h2 style="position:relative;z-index:1">'+esc(sel.treino.focus||sel.treino.name||"Treino")+"</h2>"
     +'<p class="dim" style="position:relative;z-index:1">'+itens.length+" exercícios · "+feitos+"/"+itens.length+" feitos hoje</p>"
-    +'<div class="barra" style="position:relative;z-index:1;background:rgba(255,255,255,.3)"><i style="width:'+(itens.length?Math.round(feitos/itens.length*100):0)+'%"></i></div></div>'
+    +'<div class="barra" style="position:relative;z-index:1;background:rgba(255,255,255,.18)"><i style="width:'+(itens.length?Math.round(feitos/itens.length*100):0)+'%"></i></div></div>'
     +'<div class="grid mt">'
     +(itens.length?itens.map(x=>'<div class="ex-linha'+(x.feito?" feito":"")+'">'
         +'<div class="thumb">'+(miniaturaDrive(x.video)?'<img alt="" loading="lazy" src="'+esc(miniaturaDrive(x.video))+'">':icone("halter"))+"</div>"
@@ -2774,7 +2853,7 @@ function htmlAlunoProgresso(aluno){const avs=avaliacoesDoAluno(aluno.id);
     +'<div class="card stat"><div class="n">'+conq.seqSemanas+'</div><div class="l">Semana(s) seguidas</div></div>'
     +'<div class="card stat"><div class="n">'+avs.length+'</div><div class="l">Avaliações</div></div></div>'
     +'<div class="grid mt"><div class="card"><h3>Peso (kg)</h3>'+graficoLinha(pontos("peso"),"")+"</div>"
-    +'<div class="card"><h3>% de gordura</h3>'+graficoLinha(pontos("gordura"),"%","#B34700")+"</div>"
+    +'<div class="card"><h3>% de gordura</h3>'+graficoLinha(pontos("gordura"),"%","#FF7340")+"</div>"
     +'<div class="card"><h3>Massa magra (kg)</h3>'+graficoLinha(pontos("massaMagra"),"")+"</div></div>"
     +'<button type="button" class="btn block mt" id="btn-relatorio-aluno">'+icone("prancheta")+" Meu relatório (imprimir / salvar PDF)</button>";}
 function htmlAlunoBiblioteca(){
@@ -2869,7 +2948,7 @@ function htmlAlunoPerfil(aluno){const avs=avaliacoesDoAluno(aluno.id);const ulti
       .map(r=>'<tr><td class="dim">'+r[0]+'</td><td class="bold">'+esc(r[1])+"</td></tr>").join("")+"</table>"
     +'<div class="grid g2 mt"><button type="button" class="btn soft block" data-sub-aluno="avaliacao">'+icone("prancheta")+" Minha avaliação</button>"
     +'<button type="button" class="btn soft block" data-sub-aluno="progresso">'+icone("grafico")+" Meu progresso</button></div></div>"
-    +'<div class="card destaque mt"><div class="curva2"></div><div class="row" style="position:relative;z-index:1"><div class="thumb" style="background:rgba(255,255,255,.2)">'+icone("trofeu")+'</div>'
+    +'<div class="card destaque mt"><div class="curva2"></div><div class="row" style="position:relative;z-index:1"><div class="thumb" style="background:var(--accent-soft)">'+icone("trofeu")+'</div>'
     +'<div class="grow"><h2>'+conq.total+" treino(s) concluído(s)</h2><p class=\"dim\">"+conq.seqSemanas+" semana(s) seguidas treinando · "+conq.seqDias+" dia(s) seguidos</p></div></div></div>"
     +'<div class="card mt"><div class="spread"><h3>Minha anamnese</h3><button type="button" class="btn soft small" data-sub-aluno="anamnese">Responder perguntas</button></div>'
     +'<p class="small dim mt">'+perguntasAnamnese(aluno).length+' pergunta(s) do seu personal.</p></div>'
