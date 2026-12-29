@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- persoNaldo 2026-12-29-sem-sombra-sem-menu-fundo-claro: Jackson "Remova sombras e menu lateral" + "Usar fundo um cinza bem mais claro" — sem nenhuma sombra (elevacao so borda fina e camada de cor), sem menu lateral/gaveta em nenhuma largura (navegacao superior com todos os destinos + barra inferior no celular), fundo cinza bem mais claro #F5F7FA com cards brancos distinguiveis por borda; cores da logo azul/laranja e layout referencia wallet mantidos; funcionalidades/login/banco/regras intactos -->
+<!-- persoNaldo 2026-12-29-alinhamento-ui-ux: Jackson mandou print da tela Treinos do aluno e disse "Aplique ui e UX, estao desalinhadas" — grade do card de exercicio refeita (cabecalho icone+nome+prescricao+check do exercicio, acoes na mesma margem, carga em linha limpa com unidade, series em grade simetrica com check proporcional de 44px de toque e circulo de 30px), navegacao superior com item ativo visivel e fade de rolagem, botao central inferior com icone no circulo e nome abaixo; listas/formularios irmaos auditados pelo mesmo padrao. Base: sem sombras, sem menu lateral, fundo cinza bem claro, cores da logo. Funcionalidades/login/banco/regras intactos -->
+<!-- base anterior 2026-12-29-sem-sombra-sem-menu-fundo-claro: Jackson "Remova sombras e menu lateral" + "Usar fundo um cinza bem mais claro" — sem nenhuma sombra (elevacao so borda fina e camada de cor), sem menu lateral/gaveta em nenhuma largura (navegacao superior com todos os destinos + barra inferior no celular), fundo cinza bem mais claro #F5F7FA com cards brancos distinguiveis por borda; cores da logo azul/laranja e layout referencia wallet mantidos; funcionalidades/login/banco/regras intactos -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -622,6 +623,98 @@ summary{min-height:50px;display:flex;align-items:center;font-weight:700;cursor:p
   .nav-inferior .ponto{top:2px;right:calc(50% - 24px)}
 }
 @media print{.nav-inferior{display:none!important}.entrada::before,.login-wrap::before{display:none}}
+
+/* ---------- alinhamento UI/UX (2026-12-29, print do Jackson) ----------
+   Card de exercício em grade única: cabeçalho (ícone, nome/prescrição,
+   check do exercício), ações na margem do título, carga em linha limpa
+   com unidade dentro do campo e séries em colunas fixas simétricas.
+   Check proporcional: toque de 44px, círculo desenhado de 30px. */
+.ex-linha{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:stretch;padding:16px}
+.ex-cab{display:grid;grid-template-columns:56px minmax(0,1fr) 44px;gap:12px;align-items:center}
+.ex-cab .thumb{width:56px;height:56px;min-width:56px}
+.ex-titulo{min-width:0}
+.ex-titulo b{display:block;font-size:17px;line-height:1.25;letter-spacing:-.015em}
+.ex-titulo p{margin-top:2px;font-variant-numeric:tabular-nums}
+.ex-acoes{display:flex;flex-wrap:wrap;gap:8px;margin-left:68px}
+.ex-acoes .btn{min-height:44px}
+.checkbtn,.serie-check{position:relative;width:44px;height:44px;min-width:44px;flex:none;
+  border:none;background:transparent;color:transparent;padding:0;border-radius:50%;
+  display:grid;place-items:center}
+.checkbtn::before,.serie-check::before{content:"";position:absolute;left:50%;top:50%;
+  width:30px;height:30px;transform:translate(-50%,-50%);border-radius:50%;
+  border:2px solid var(--text-muted);background:var(--bg-surface);
+  transition:background .15s,border-color .15s}
+.checkbtn svg,.serie-check svg{position:relative;z-index:1;width:18px;height:18px}
+.checkbtn.on,.serie-check.on{background:transparent;color:#fff}
+.checkbtn.on::before,.serie-check.on::before{background:var(--success);border-color:var(--success)}
+@media(hover:hover){.checkbtn:hover::before,.serie-check:hover::before{border-color:var(--logo-azul)}}
+.carga-linha{display:grid;grid-template-columns:minmax(0,1fr) 152px;gap:12px;align-items:center}
+.carga-linha label{font-size:14px;font-weight:700;color:var(--text-primary)}
+.carga-linha label small{display:block;font-size:12.5px;font-weight:600;color:var(--text-secondary)}
+.campo-unidade{position:relative;display:block}
+.campo-unidade .input{padding-right:48px;font-variant-numeric:tabular-nums}
+.campo-unidade .unidade{position:absolute;right:16px;top:50%;transform:translateY(-50%);
+  font-weight:800;color:var(--text-secondary);pointer-events:none}
+.series-box{display:grid;gap:8px;border-top:1px solid var(--border-subtle);padding-top:16px}
+.series-box>p{margin-bottom:4px}
+.serie-linha{display:grid;grid-template-columns:64px minmax(0,1fr) 44px;gap:12px;
+  align-items:center;margin-top:0}
+.serie-linha .rotulo-serie{width:auto;font-variant-numeric:tabular-nums}
+.serie-linha .input{min-height:54px;font-variant-numeric:tabular-nums}
+.nota-exercicio{margin-top:8px}
+@media(max-width:380px){
+  .carga-linha{grid-template-columns:minmax(0,1fr) 136px}
+  .serie-linha{grid-template-columns:56px minmax(0,1fr) 44px;gap:8px}
+  .ex-cab{grid-template-columns:48px minmax(0,1fr) 44px;gap:8px}
+  .ex-cab .thumb{width:48px;height:48px;min-width:48px}
+  .ex-acoes{margin-left:56px}
+}
+/* navegação superior: item ativo trazido para a vista (JS) e fade nas
+   bordas só quando há mais itens rolando — nada cortado parecendo erro */
+.nav-superior{scroll-padding-inline:12px;-webkit-overflow-scrolling:touch}
+.nav-superior.tem-mais{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);
+  mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+.nav-superior.tem-antes{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px);
+  mask-image:linear-gradient(90deg,transparent,#000 36px)}
+.nav-superior.tem-antes.tem-mais{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
+.chips.rolavel{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);
+  mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:28px}
+@media(min-width:1024px){.nav-superior{-webkit-mask-image:none;mask-image:none}}
+/* listas irmãs no celular: avatar + texto em grade, ações em linha
+   própria com botões de mesma largura — nada espremendo o texto */
+.item-lista .grow{min-width:0}
+@media(max-width:640px){
+  .item-lista{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px}
+  .item-lista .acoes{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;justify-content:stretch}
+  .item-lista .acoes .btn{flex:1 1 auto;min-height:44px}
+}
+/* formulários: campo de grade nunca estoura a coluna; remover alinha
+   com a altura do campo vizinho; checkbox não encolhe */
+.grid>*{min-width:0}
+.input{min-width:0}
+.campo-remover{display:flex;align-items:flex-end}
+.campo-remover .btn{min-height:54px;width:100%}
+input[type="checkbox"].check{flex:none}
+@media(max-width:560px){
+  .g3 .input{padding-left:12px;padding-right:8px;font-size:15px}
+}
+/* botão central inferior: ícone dentro do círculo laranja e nome
+   legível abaixo, simétrico com os demais itens da barra */
+@media(max-width:1023px){
+  .nav-inferior{align-items:end}
+  .nav-inferior .central{position:relative;width:72px;height:72px;min-height:72px;
+    margin-top:-30px;border:none;border-radius:18px;background:transparent;
+    color:var(--text-primary);font-size:12px;font-weight:800;gap:16px;padding:16px 0 0;
+    justify-content:flex-start}
+  .nav-inferior .central::before{content:"";position:absolute;top:0;left:50%;
+    width:56px;height:56px;transform:translateX(-50%);border-radius:50%;
+    background:linear-gradient(145deg,var(--accent),var(--accent-hover));
+    border:5px solid var(--bg-app)}
+  .nav-inferior .central svg{position:relative;z-index:1;width:24px;height:24px;color:var(--sobre-accent)}
+  .nav-inferior .central span{position:relative;z-index:1;margin-top:0;line-height:1.1}
+  .nav-inferior .central.on{color:var(--logo-azul)}
+}
 </style>
 </head>
 <body>
@@ -1953,7 +2046,7 @@ function modalEditorTreino(aluno,inicial){const pd=dadosPlano(aluno.id);
           +campo("Carga kg",'<input class="input" data-w="'+wi+'" data-e="'+ei+'" data-k="loadKg" aria-label="Carga" inputmode="decimal" value="'+esc(e.loadKg||"")+'">')
           +campo("Descanso s",'<input class="input" data-w="'+wi+'" data-e="'+ei+'" data-k="rest" aria-label="Descanso" inputmode="numeric" value="'+esc(e.rest||"")+'">')
           +campo("Observação",'<input class="input" data-w="'+wi+'" data-e="'+ei+'" data-k="note" aria-label="Observação" value="'+esc(e.note||"")+'">')
-          +'<div style="display:flex;align-items:flex-end"><button type="button" class="btn danger small block" data-del-ex="'+wi+":"+ei+'">'+icone("lixeira")+" Remover</button></div>"
+          +'<div class="campo-remover"><button type="button" class="btn danger small block" data-del-ex="'+wi+":"+ei+'">'+icone("lixeira")+" Remover</button></div>"
           +"</div></div>").join("")+"</div>"
       +'<div class="wrapflex mt"><button type="button" class="btn soft small" data-add-ex="'+wi+'">'+icone("mais")+" Exercício</button>"
       +'<button type="button" class="btn ghost small" data-salvar-padrao="'+wi+'">Salvar como padrão</button>'
@@ -2408,7 +2501,7 @@ function modalPerguntasAnamnese(aluno){
       +campo("Pergunta "+(i+1),'<input class="input" data-pergunta="'+i+'" maxlength="200" aria-label="Pergunta '+(i+1)+'" value="'+esc(q.pergunta||"")+'" placeholder="Ex.: sente dor em algum exercício?">')
       +'<div class="grid g2">'+campo("Tipo de resposta",'<select class="input" data-tipo-pergunta="'+i+'" aria-label="Tipo de resposta">'
         +[["texto","Texto livre"],["simnao","Sim ou não"],["escala","Escala de 1 a 5"]].map(o=>'<option value="'+o[0]+'"'+(q.tipo===o[0]?" selected":"")+'>'+o[1]+'</option>').join("")+'</select>')
-      +'<div style="display:flex;align-items:flex-end"><button type="button" class="btn danger small block" data-del-pergunta="'+i+'">'+icone("lixeira")+' Remover</button></div></div>'
+      +'<div class="campo-remover"><button type="button" class="btn danger small block" data-del-pergunta="'+i+'">'+icone("lixeira")+' Remover</button></div></div>'
       +'</div></div>').join("");
     $$("[data-pergunta]",caixa).forEach(el=>el.oninput=()=>perguntas[Number(el.dataset.pergunta)].pergunta=el.value);
     $$("[data-tipo-pergunta]",caixa).forEach(el=>el.onchange=()=>perguntas[Number(el.dataset.tipoPergunta)].tipo=el.value);
@@ -2585,7 +2678,7 @@ function modalTreinoExtra(aluno){
       +campo("Carga kg",'<input class="input" data-k="loadKg" inputmode="decimal" aria-label="Carga">')
       +campo("Descanso s",'<input class="input" data-k="rest" value="60" inputmode="numeric" aria-label="Descanso">')
       +campo("Observação",'<input class="input" data-k="note" aria-label="Observação">')
-      +'<div style="display:flex;align-items:flex-end"><button type="button" class="btn danger small block" data-extra-del>'+icone("lixeira")+' Remover</button></div></div>';
+      +'<div class="campo-remover"><button type="button" class="btn danger small block" data-extra-del>'+icone("lixeira")+' Remover</button></div></div>';
     caixa.appendChild(div);
     div.querySelector("[data-extra-del]").onclick=()=>div.remove();};
   adiciona();
@@ -2630,7 +2723,7 @@ function htmlAluno(aluno,corpo){
       +(nl?'<span class="ponto" aria-label="'+nl+' mensagens não lidas">'+nl+"</span>":"")+"</button>";};
   const inferior='<nav class="nav-inferior" aria-label="Atalhos">'
     +itemInf("home","Home","casa")+itemInf("agenda","Agenda","calendario")
-    +'<button type="button" class="central" data-aba-aluno="treinos" aria-label="Treino de hoje">'+icone("halter")+"<span>Treino</span></button>"
+    +'<button type="button" class="central'+(S.abaAluno==="treinos"&&!S.subAluno?" on":"")+'" data-aba-aluno="treinos" aria-label="Treino de hoje">'+icone("halter")+"<span>Treino</span></button>"
     +itemInf("chat","Chat","chat")+itemInf("perfil","Perfil","pessoa")+"</nav>";
   return '<div class="app-aluno">'+topo+'<main class="conteudo aluno">'+corpo+"</main></div>"+inferior;}
 function conquistasDoAluno(aluno){const feitos=checklistDoAluno(aluno.id).filter(c=>c.feitos>0);
@@ -2710,19 +2803,20 @@ function htmlRotinaAluno(aluno,sel){if(!sel)return vazio("Nenhum treino montado 
     +'<div class="barra" style="position:relative;z-index:1;background:rgba(20,33,61,.14)"><i style="width:'+(itens.length?Math.round(feitos/itens.length*100):0)+'%"></i></div></div>'
     +'<div class="grid mt">'
     +(itens.length?itens.map(x=>'<div class="ex-linha'+(x.feito?" feito":"")+'">'
-        +'<div class="thumb">'+(miniaturaDrive(x.video)?'<img alt="" loading="lazy" src="'+esc(miniaturaDrive(x.video))+'">':icone("halter"))+"</div>"
-        +'<div class="grow"><b>'+esc(x.e.name)+'</b><p class="small dim">'+esc(x.e.sets||"")+" x "+esc(x.e.reps||"")+" rep"
-        +(x.e.rest?" · descanso "+esc(x.e.rest)+"s":"")+(x.e.note?" · "+esc(x.e.note):"")+"</p>"
-        +'<div class="wrapflex mt">'+botaoVideo(x.e.name,x.video)
-        +(x.e.rest?'<button type="button" class="btn ghost small" data-descanso="'+esc(x.e.rest)+'">'+icone("relogio")+" Descanso "+esc(x.e.rest)+"s</button>":"")
-        +"</div></div>"
-        +'<div style="width:92px;flex:none">'+campo("Carga kg",'<input class="input" data-carga-ex="'+x.i+'" inputmode="decimal" placeholder="kg" value="'+esc(x.carga)+'" aria-label="Carga usada em '+esc(x.e.name)+'">')+"</div>"
-        +'<button type="button" class="checkbtn'+(x.feito?" on":"")+'" data-check-ex="'+x.i+'" aria-pressed="'+x.feito+'" aria-label="Marcar '+esc(x.e.name)+' como feito">'+icone("check")+"</button>"
+        +'<div class="ex-cab"><div class="thumb">'+(miniaturaDrive(x.video)?'<img alt="" loading="lazy" src="'+esc(miniaturaDrive(x.video))+'">':icone("halter"))+"</div>"
+        +'<div class="ex-titulo"><b>'+esc(x.e.name)+'</b><p class="small dim">'+esc(x.e.sets||"")+" x "+esc(x.e.reps||"")+" rep"
+        +(x.e.rest?" · descanso "+esc(x.e.rest)+"s":"")+(x.e.note?" · "+esc(x.e.note):"")+"</p></div>"
+        +'<button type="button" class="checkbtn'+(x.feito?" on":"")+'" data-check-ex="'+x.i+'" aria-pressed="'+x.feito+'" aria-label="Marcar '+esc(x.e.name)+' como feito">'+icone("check")+"</button></div>"
+        +((botaoVideo(x.e.name,x.video)||x.e.rest)?'<div class="ex-acoes">'+botaoVideo(x.e.name,x.video)
+          +(x.e.rest?'<button type="button" class="btn ghost small" data-descanso="'+esc(x.e.rest)+'">'+icone("relogio")+" Descanso "+esc(x.e.rest)+"s</button>":"")
+          +"</div>":"")
+        +'<div class="carga-linha"><label for="carga-ex-'+x.i+'">Carga usada<small>Digite com vírgula se precisar</small></label>'
+        +'<span class="campo-unidade"><input class="input" id="carga-ex-'+x.i+'" data-carga-ex="'+x.i+'" inputmode="decimal" placeholder="Ex.: 20" value="'+esc(x.carga)+'" aria-label="Carga usada em '+esc(x.e.name)+'"><span class="unidade">kg</span></span></div>'
         +'<div class="series-box"><p class="small bold">Séries e repetições feitas</p>'
         +x.series.map((sr,j)=>'<div class="serie-linha"><span class="rotulo-serie">Série '+(j+1)+'</span>'
           +'<input class="input" data-reps-ex="'+x.i+'" data-reps-serie="'+j+'" inputmode="numeric" placeholder="reps feitas" value="'+esc(sr.reps)+'" aria-label="Repetições da série '+(j+1)+' de '+esc(x.e.name)+'">'
           +'<button type="button" class="serie-check'+(sr.feita?" on":"")+'" data-serie-ex="'+x.i+'" data-serie-idx="'+j+'" aria-pressed="'+sr.feita+'" aria-label="Marcar série '+(j+1)+' de '+esc(x.e.name)+' como feita">'+icone("check")+'</button></div>').join("")
-        +campo("Sua nota neste exercício",'<input class="input" data-nota-ex="'+x.i+'" maxlength="200" placeholder="Ex.: senti o ombro, aumentei a carga" value="'+esc(x.nota)+'" aria-label="Sua nota em '+esc(x.e.name)+'">')
+        +'<div class="nota-exercicio">'+campo("Sua nota neste exercício",'<input class="input" data-nota-ex="'+x.i+'" maxlength="200" placeholder="Ex.: senti o ombro, aumentei a carga" value="'+esc(x.nota)+'" aria-label="Sua nota em '+esc(x.e.name)+'">')+"</div>"
         +"</div>"
         +"</div>").join("")
       :vazio("Treino sem exercícios","Seu personal ainda não colocou exercícios neste treino."))
@@ -3010,6 +3104,19 @@ function htmlAlunoAvaliacao(aluno){const avs=avaliacoesDoAluno(aluno.id);const u
       :'<div class="mt">'+vazio("Você ainda não tem avaliação registrada","Fale com seu personal para fazer a primeira avaliação.")+"</div>");}
 
 /* ---------- renderização principal ---------- */
+
+/* navegação superior rolável: traz o item ativo para a vista e marca
+   fade nas bordas só quando há item escondido daquele lado */
+function ajustaNavSuperior(){
+  $$(".nav-superior").forEach(nav=>{
+    const marca=()=>{
+      nav.classList.toggle("tem-antes",nav.scrollLeft>4);
+      nav.classList.toggle("tem-mais",nav.scrollLeft+nav.clientWidth<nav.scrollWidth-4);};
+    const ativo=nav.querySelector("button.on");
+    if(ativo&&nav.scrollWidth>nav.clientWidth){
+      nav.scrollLeft=Math.max(0,ativo.offsetLeft-(nav.clientWidth-ativo.offsetWidth)/2);}
+    marca();
+    nav.onscroll=marca;});}
 function renderiza(){const app=$("#app");
   if(!auth||!db){app.innerHTML='<main class="login-wrap"><div class="login-card"><div class="login-logo"><img alt="persoNaldo" src="'+LOGO+'"></div>'
     +'<h1 style="text-align:center">Sem conexão com o banco</h1><p class="dim mt" style="text-align:center">Não consegui carregar o Firebase. Confira a internet e recarregue a página.</p>'
@@ -3030,7 +3137,7 @@ function renderiza(){const app=$("#app");
     else if(S.aba==="chat")corpo=htmlChatEquipe();
     else if(S.aba==="configuracoes")corpo=htmlConfiguracoes();
     app.innerHTML=htmlEquipe(corpo);
-    ligaShell();
+    ligaShell();ajustaNavSuperior();
     $$("[data-ver-aluno]").forEach(b=>b.onclick=()=>{S.aba="alunos";S.alunoId=Number(b.dataset.verAluno);S.sub="resumo";renderiza();window.scrollTo(0,0);});
     $$("[data-editar-aluno]").forEach(b=>b.onclick=()=>modalAluno(alunoPorId(Number(b.dataset.editarAluno))));
     const novoAluno=$("#btn-novo-aluno");if(novoAluno)novoAluno.onclick=()=>modalAluno(null);
@@ -3083,7 +3190,7 @@ function renderiza(){const app=$("#app");
     if(S.subAluno==="biblioteca")ligaBiblioteca(false);
     const rel=$("#btn-relatorio-aluno");if(rel)rel.onclick=()=>geraRelatorio(aluno);
     $$("img[data-img]").forEach(async img=>{const url=await carregaImagem(img.dataset.img);if(url)img.src=url;});
-    ligaBotoesVideo(document);
+    ligaBotoesVideo(document);ajustaNavSuperior();
     return;}
   app.innerHTML='<main class="splash" role="status" aria-live="polite"><div class="logo-card"><img alt="persoNaldo — Personal Trainer" src="'+LOGO+'"></div><p class="tag" style="margin-top:22px">Carregando…</p><div class="skeleton" aria-hidden="true"><i></i><i></i><i></i></div></main>';}
 
