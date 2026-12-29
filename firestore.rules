@@ -1,17 +1,19 @@
 rules_version = '2';
 
 // Avaliação Física — Academia Performance
-// Regras versão 2026-12-29.1
+// Regras versão 2026-12-29.2
 // Sem login: só a leitura do documento de instalação (para a tela de
 // entrada saber se o sistema já foi instalado).
 // Equipe (administrador/personal com perfil ativo em usuarios/{uid}):
-// administrador tudo; personal lê tudo, mas só escreve nos alunos dele.
+// administrador vê todos; personal só vê os próprios alunos (regra de
+// Jackson em 2026-12-29: "Um personal não pode ver os alunos do outro,
+// apenas o próprio aluno") e só escreve nos alunos dele.
 // Aluno (área do aluno, login CPF + data de nascimento): conta própria
 // vinculada pelo campo acessoUid do cadastro dele. Só lê os próprios
 // dados e só escreve no próprio checklist de treino. Aluno desativado
 // não acessa nada. CPF único pelo índice cpfs/{cpf} e privado em
 // cpfAlunos/{alunoId} (só administrador e personal responsável leem;
-// nunca no documento do aluno, que a equipe inteira lê).
+// nunca no documento do aluno).
 // Versão 2026-12-23.2: cadastro público de aluno fechado também no banco.
 // A tela já não tem "Quero me cadastrar" e só personal/administrador
 // cadastra aluno logado; agora ninguém cria cadastrosPendentes (nem sem
@@ -51,6 +53,17 @@ rules_version = '2';
 // anamneseRespostas (respostas do aluno às perguntas personalizadas;
 // equipe só lê). Nenhuma regra existente foi enfraquecida; sem leitura
 // pública nas coleções novas.
+// Versão 2026-12-29.2 (personal só os próprios alunos, tela e banco):
+// alunos, avaliacoes, planos, fotos, imagens de evolução e
+// transferencias deixam de ser lidos pela equipe inteira. Personal lê
+// só documento cujo responsavelUid é o dele (consulta filtra igual);
+// avaliacoes/planos/fotos/imagens ganham responsavelUid/responsavelId
+// gravados pela tela, sempre iguais ao responsável do aluno, e o
+// documento antigo sem o campo continua legível só pelo personal dono
+// do aluno (para a tela regularizar o campo) — nunca por outro
+// personal. Administrador lê todos; aluno só os próprios. Publicar a
+// tela nova ANTES destas regras (ela já grava o campo e filtra a
+// consulta); regra antiga com tela nova também funciona.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -113,10 +126,36 @@ service cloud.firestore {
         && d.get('acessoUid', null) == request.auth.uid
         && d.get('alunoAtivo', false) == true;
     }
+    // Leitura de documento de aluno (avaliação/plano/foto): administrador
+    // todos; personal só do aluno dele — pelo responsavelUid gravado no
+    // documento (a consulta dele filtra por esse campo) ou, no documento
+    // antigo sem o campo, conferindo o responsável no cadastro do aluno;
+    // aluno só o próprio documento.
+    function canReadStudentDoc(d) {
+      return isAdmin()
+        || (isPersonal() && d.get('responsavelUid', null) == request.auth.uid)
+        || personalOwnsStudent(d.alunoId)
+        || ownStudentDoc(d);
+    }
+    // Responsável gravado no documento bate o responsável do aluno
+    // (ninguém entrega documento de aluno para outro personal).
+    function responsibleMatchesStudent(d) {
+      return studentExists(d.alunoId)
+        && d.get('responsavelUid', null) == studentData(d.alunoId).responsavelUid
+        && d.get('responsavelId', null) == studentData(d.alunoId).responsavelId;
+    }
+    // Regularização do legado: só o responsável entra no documento
+    // antigo, e só com o valor que já está no cadastro do aluno.
+    function onlyResponsibleBackfill(alunoId) {
+      return personalOwnsStudent(alunoId)
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['responsavelUid', 'responsavelId', 'atualizadoEm'])
+        && responsibleMatchesStudent(request.resource.data);
+    }
     // Só os campos de vínculo de acesso mudaram (backfill da equipe).
     function onlyAccessLinkChanged() {
       return request.resource.data.diff(resource.data).affectedKeys()
-        .hasOnly(['acessoUid', 'alunoAtivo', 'atualizadoEm']);
+        .hasOnly(['acessoUid', 'alunoAtivo', 'responsavelUid', 'responsavelId', 'atualizadoEm']);
     }
     function validUser(d) {
       return d.keys().hasOnly(['id', 'uid', 'nome', 'email', 'papel', 'telefone', 'cref', 'especialidade', 'fotoImagemId', 'ativo', 'criadoEm', 'atualizadoEm'])
@@ -153,7 +192,7 @@ service cloud.firestore {
           && get(/databases/$(database)/documents/usuarios/$(d.responsavelUid)).data.id == d.responsavelId);
     }
     function validAssessment(d) {
-      return d.keys().hasOnly(['id', 'alunoId', 'data', 'proximaData', 'dadosJson', 'avaliadorUid', 'avaliadorId', 'avaliadorNome', 'acessoUid', 'alunoAtivo', 'criadoEm', 'atualizadoEm'])
+      return d.keys().hasOnly(['id', 'alunoId', 'data', 'proximaData', 'dadosJson', 'avaliadorUid', 'avaliadorId', 'avaliadorNome', 'acessoUid', 'alunoAtivo', 'responsavelUid', 'responsavelId', 'criadoEm', 'atualizadoEm'])
         && d.id is number
         && d.alunoId is number
         && d.data is string && d.data.size() == 10
@@ -161,34 +200,42 @@ service cloud.firestore {
         && (d.avaliadorUid == null || d.avaliadorUid is string)
         && (d.avaliadorId == null || d.avaliadorId is number)
         && (!('acessoUid' in d) || d.acessoUid == null || d.acessoUid is string)
-        && (!('alunoAtivo' in d) || d.alunoAtivo is bool);
+        && (!('alunoAtivo' in d) || d.alunoAtivo is bool)
+        && (!('responsavelUid' in d) || d.responsavelUid == null || d.responsavelUid is string)
+        && (!('responsavelId' in d) || d.responsavelId == null || d.responsavelId is number);
     }
     function validPlan(d) {
-      return d.keys().hasOnly(['id', 'alunoId', 'inicio', 'fim', 'dadosJson', 'acessoUid', 'alunoAtivo', 'criadoEm', 'atualizadoEm'])
+      return d.keys().hasOnly(['id', 'alunoId', 'inicio', 'fim', 'dadosJson', 'acessoUid', 'alunoAtivo', 'responsavelUid', 'responsavelId', 'criadoEm', 'atualizadoEm'])
         && d.id is number
         && d.alunoId is number
         && d.dadosJson is string && d.dadosJson.size() <= 120000
         && (!('acessoUid' in d) || d.acessoUid == null || d.acessoUid is string)
-        && (!('alunoAtivo' in d) || d.alunoAtivo is bool);
+        && (!('alunoAtivo' in d) || d.alunoAtivo is bool)
+        && (!('responsavelUid' in d) || d.responsavelUid == null || d.responsavelUid is string)
+        && (!('responsavelId' in d) || d.responsavelId == null || d.responsavelId is number);
     }
     function validPhoto(d) {
-      return d.keys().hasOnly(['id', 'avaliacaoId', 'alunoId', 'slot', 'imagemId', 'acessoUid', 'alunoAtivo', 'criadoEm', 'atualizadoEm'])
+      return d.keys().hasOnly(['id', 'avaliacaoId', 'alunoId', 'slot', 'imagemId', 'acessoUid', 'alunoAtivo', 'responsavelUid', 'responsavelId', 'criadoEm', 'atualizadoEm'])
         && d.id is number
         && d.avaliacaoId is number
         && d.alunoId is number
         && d.slot in ['frente', 'costas', 'lateralDireita', 'lateralEsquerda', 'frenteContraido', 'costasContraido']
         && d.imagemId is string
         && (!('acessoUid' in d) || d.acessoUid == null || d.acessoUid is string)
-        && (!('alunoAtivo' in d) || d.alunoAtivo is bool);
+        && (!('alunoAtivo' in d) || d.alunoAtivo is bool)
+        && (!('responsavelUid' in d) || d.responsavelUid == null || d.responsavelUid is string)
+        && (!('responsavelId' in d) || d.responsavelId == null || d.responsavelId is number);
     }
     function validImage(d) {
-      return d.keys().hasOnly(['id', 'tipo', 'donoUid', 'alunoId', 'avaliacaoId', 'slot', 'mime', 'base64', 'acessoUid', 'alunoAtivo', 'criadoEm', 'atualizadoEm'])
+      return d.keys().hasOnly(['id', 'tipo', 'donoUid', 'alunoId', 'avaliacaoId', 'slot', 'mime', 'base64', 'acessoUid', 'alunoAtivo', 'responsavelUid', 'responsavelId', 'criadoEm', 'atualizadoEm'])
         && d.id is string
         && d.tipo in ['logo', 'avatar', 'evolucao']
         && d.mime in ['image/jpeg', 'image/png', 'image/webp']
         && d.base64 is string && d.base64.size() > 100 && d.base64.size() <= 750000
         && (!('acessoUid' in d) || d.acessoUid == null || d.acessoUid is string)
-        && (!('alunoAtivo' in d) || d.alunoAtivo is bool);
+        && (!('alunoAtivo' in d) || d.alunoAtivo is bool)
+        && (!('responsavelUid' in d) || d.responsavelUid == null || d.responsavelUid is string)
+        && (!('responsavelId' in d) || d.responsavelId == null || d.responsavelId is number);
     }
     function validChecklist(d) {
       return d.keys().hasOnly(['id', 'alunoId', 'acessoUid', 'alunoAtivo', 'responsavelUid', 'responsavelId', 'planoId', 'treinoIndice', 'treinoNome', 'data', 'concluidoEm', 'exerciciosJson', 'feitos', 'total', 'observacao', 'criadoEm', 'atualizadoEm'])
@@ -332,10 +379,13 @@ service cloud.firestore {
     }
 
     match /alunos/{studentId} {
-      // Equipe lê todos; aluno lê só o próprio cadastro (a consulta
-      // filtra por acessoUid == uid dele), inclusive desativado, para
-      // a tela avisar que o acesso está desativado.
-      allow get, list: if activeProfile()
+      // Administrador lê todos; personal só os próprios alunos (a
+      // consulta dele filtra por responsavelUid == uid dele); aluno lê
+      // só o próprio cadastro (a consulta filtra por acessoUid == uid
+      // dele), inclusive desativado, para a tela avisar que o acesso
+      // está desativado. Aluno sem responsável só o administrador vê.
+      allow get, list: if isAdmin()
+        || (isPersonal() && resource.data.responsavelUid == request.auth.uid)
         || (signedIn() && resource.data.get('acessoUid', null) == request.auth.uid);
       allow create: if validStudent(request.resource.data)
         && string(request.resource.data.id) == studentId
@@ -365,10 +415,10 @@ service cloud.firestore {
     }
 
     match /avaliacoes/{assessmentId} {
-      allow get, list: if activeProfile() || ownStudentDoc(resource.data);
+      allow get, list: if canReadStudentDoc(resource.data);
       allow create: if validAssessment(request.resource.data)
         && string(request.resource.data.id) == assessmentId
-        && studentExists(request.resource.data.alunoId)
+        && responsibleMatchesStudent(request.resource.data)
         && (
           isAdmin()
           || (
@@ -381,59 +431,85 @@ service cloud.firestore {
         && request.resource.data.id == resource.data.id
         && request.resource.data.alunoId == resource.data.alunoId
         && (
-          isAdmin()
-          || (
-            personalOwnsActiveStudent(resource.data.alunoId)
-            && request.resource.data.avaliadorUid == resource.data.avaliadorUid
-            && request.resource.data.avaliadorId == resource.data.avaliadorId
+          (
+            responsibleMatchesStudent(request.resource.data)
+            && (
+              isAdmin()
+              || (
+                personalOwnsActiveStudent(resource.data.alunoId)
+                && request.resource.data.avaliadorUid == resource.data.avaliadorUid
+                && request.resource.data.avaliadorId == resource.data.avaliadorId
+              )
+              || (personalOwnsStudent(resource.data.alunoId) && onlyAccessLinkChanged())
+            )
           )
-          || (personalOwnsStudent(resource.data.alunoId) && onlyAccessLinkChanged())
+          || onlyResponsibleBackfill(resource.data.alunoId)
         );
       allow delete: if isAdmin() || personalOwnsActiveStudent(resource.data.alunoId);
     }
 
     match /planos/{planId} {
-      allow get, list: if activeProfile() || ownStudentDoc(resource.data);
+      allow get, list: if canReadStudentDoc(resource.data);
       allow create: if validPlan(request.resource.data)
         && string(request.resource.data.id) == planId
-        && studentExists(request.resource.data.alunoId)
+        && responsibleMatchesStudent(request.resource.data)
         && (isAdmin() || personalOwnsActiveStudent(request.resource.data.alunoId));
       allow update: if validPlan(request.resource.data)
         && request.resource.data.id == resource.data.id
         && request.resource.data.alunoId == resource.data.alunoId
         && (
-          isAdmin()
-          || personalOwnsActiveStudent(resource.data.alunoId)
-          || (personalOwnsStudent(resource.data.alunoId) && onlyAccessLinkChanged())
+          (
+            responsibleMatchesStudent(request.resource.data)
+            && (
+              isAdmin()
+              || personalOwnsActiveStudent(resource.data.alunoId)
+              || (personalOwnsStudent(resource.data.alunoId) && onlyAccessLinkChanged())
+            )
+          )
+          || onlyResponsibleBackfill(resource.data.alunoId)
         );
       allow delete: if isAdmin() || personalOwnsActiveStudent(resource.data.alunoId);
     }
 
     match /fotos/{photoId} {
-      allow get, list: if activeProfile() || ownStudentDoc(resource.data);
+      allow get, list: if canReadStudentDoc(resource.data);
       allow create: if validPhoto(request.resource.data)
-        && studentExists(request.resource.data.alunoId)
+        && responsibleMatchesStudent(request.resource.data)
         && (isAdmin() || personalOwnsActiveStudent(request.resource.data.alunoId));
       allow update: if validPhoto(request.resource.data)
         && request.resource.data.id == resource.data.id
         && request.resource.data.alunoId == resource.data.alunoId
         && request.resource.data.avaliacaoId == resource.data.avaliacaoId
         && (
-          isAdmin()
-          || personalOwnsActiveStudent(resource.data.alunoId)
-          || (personalOwnsStudent(resource.data.alunoId) && onlyAccessLinkChanged())
+          (
+            responsibleMatchesStudent(request.resource.data)
+            && (
+              isAdmin()
+              || personalOwnsActiveStudent(resource.data.alunoId)
+              || (personalOwnsStudent(resource.data.alunoId) && onlyAccessLinkChanged())
+            )
+          )
+          || onlyResponsibleBackfill(resource.data.alunoId)
         );
       allow delete: if isAdmin() || personalOwnsActiveStudent(resource.data.alunoId);
     }
 
     // Imagens em documentos próprios (base64 comprimido): logo e avatar
     // só o administrador escreve; foto de evolução, o personal dono do
-    // aluno. Aluno lê a logo e as próprias fotos de evolução.
+    // aluno. Foto de evolução só lê administrador, personal responsável
+    // pelo aluno e o próprio aluno — outro personal não. Avatar da
+    // equipe e logo seguem legíveis pela equipe/aluno logado. Listar
+    // imagens é só do administrador (a tela busca imagem por id).
     match /imagens/{imageId} {
-      allow get: if activeProfile()
+      allow get: if isAdmin()
         || (signedIn() && imageId == 'logo')
-        || ownStudentDoc(resource.data);
-      allow list: if activeProfile();
+        || ownStudentDoc(resource.data)
+        || (activeProfile() && resource.data.tipo in ['logo', 'avatar'])
+        || (resource.data.tipo == 'evolucao'
+          && isPersonal()
+          && (resource.data.get('responsavelUid', null) == request.auth.uid
+            || personalOwnsStudent(resource.data.alunoId)));
+      allow list: if isAdmin();
       allow create: if validImage(request.resource.data)
         && request.resource.data.id == imageId
         && (
@@ -441,6 +517,7 @@ service cloud.firestore {
           || (
             request.resource.data.tipo == 'evolucao'
             && personalOwnsActiveStudent(request.resource.data.alunoId)
+            && responsibleMatchesStudent(request.resource.data)
           )
         );
       allow update: if validImage(request.resource.data)
@@ -452,11 +529,17 @@ service cloud.firestore {
             resource.data.tipo == 'evolucao'
             && request.resource.data.alunoId == resource.data.alunoId
             && personalOwnsActiveStudent(resource.data.alunoId)
+            && responsibleMatchesStudent(request.resource.data)
           )
           || (
             resource.data.tipo == 'evolucao'
             && personalOwnsStudent(resource.data.alunoId)
             && onlyAccessLinkChanged()
+            && responsibleMatchesStudent(request.resource.data)
+          )
+          || (
+            resource.data.tipo == 'evolucao'
+            && onlyResponsibleBackfill(resource.data.alunoId)
           )
         );
       allow delete: if isAdmin()
@@ -529,10 +612,14 @@ service cloud.firestore {
         );
     }
 
-    // Histórico de transferências: leitura de perfil ativo da equipe,
-    // escrita só do administrador. Aluno não lê aqui.
+    // Histórico de transferências: administrador lê todos; personal só
+    // as transferências em que ele é origem ou destino. Escrita só do
+    // administrador. Aluno não lê aqui.
     match /transferencias/{transferId} {
-      allow get, list: if activeProfile();
+      allow get, list: if isAdmin()
+        || (isPersonal()
+          && (resource.data.deUid == request.auth.uid
+            || resource.data.paraUid == request.auth.uid));
       allow create, update, delete: if isAdmin();
     }
 
@@ -579,6 +666,7 @@ service cloud.firestore {
       allow create, update: if request.resource.data.keys().hasOnly(['alunoId', 'dadosJson', 'responsavelUid', 'responsavelId', 'acessoUid', 'alunoAtivo', 'criadoEm', 'atualizadoEm'])
         && string(request.resource.data.alunoId) == studentId
         && request.resource.data.dadosJson is string && request.resource.data.dadosJson.size() <= 30000
+        && responsibleMatchesStudent(request.resource.data)
         && (isAdmin() || personalOwnsActiveStudent(request.resource.data.alunoId)
           || (personalOwnsStudent(request.resource.data.alunoId) && onlyAccessLinkChanged()));
       allow delete: if isAdmin() || personalOwnsActiveStudent(resource.data.alunoId);
@@ -629,9 +717,11 @@ service cloud.firestore {
         && string(request.resource.data.id) == vencimentoId
         && request.resource.data.valorCentavos is number && request.resource.data.valorCentavos >= 0
         && request.resource.data.vencimento is string && request.resource.data.vencimento.size() == 10
+        && responsibleMatchesStudent(request.resource.data)
         && (isAdmin() || personalOwnsActiveStudent(request.resource.data.alunoId));
       allow update: if request.resource.data.id == resource.data.id
         && request.resource.data.alunoId == resource.data.alunoId
+        && responsibleMatchesStudent(request.resource.data)
         && (isAdmin() || personalOwnsActiveStudent(resource.data.alunoId)
           || ((isPersonal() && resource.data.responsavelUid == request.auth.uid)
             && request.resource.data.diff(resource.data).affectedKeys()
@@ -648,9 +738,11 @@ service cloud.firestore {
         && string(request.resource.data.id) == frequenciaId
         && request.resource.data.data is string && request.resource.data.data.size() == 10
         && request.resource.data.presente is bool
+        && responsibleMatchesStudent(request.resource.data)
         && (isAdmin() || personalOwnsActiveStudent(request.resource.data.alunoId));
       allow update: if request.resource.data.id == resource.data.id
         && request.resource.data.alunoId == resource.data.alunoId
+        && responsibleMatchesStudent(request.resource.data)
         && (isAdmin() || personalOwnsActiveStudent(resource.data.alunoId)
           || ((isPersonal() && resource.data.responsavelUid == request.auth.uid)
             && request.resource.data.diff(resource.data).affectedKeys()
