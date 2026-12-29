@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- persoNaldo 2026-12-29-personal-so-proprios: Jackson "Um personal nao pode ver os alunos do outro, apenas o proprio aluno" — personal le somente os proprios alunos em tudo (consultas filtradas por responsavelUid; avaliacoes/planos/fotos ganham responsavelUid/Id com regularizacao do legado); administrador ve todos; aluno so a si. Regras Firestore 2026-12-29.2 fecham alunos/avaliacoes/planos/fotos/imagens/transferencias por responsavel. Base video-controles-compactos intacta -->
+<!-- persoNaldo 2026-12-29-sem-zoom: Jackson "No app nao quero a funcao de zoom, quero tela presa" — viewport com escala travada (maximum-scale=1, user-scalable=no) e APK 2.0 sem zoom de pinca/duplo toque no WebView; rolagem vertical, teclado, camera e player intactos. Base personal-so-proprios intacta -->
+<!-- base anterior 2026-12-29-personal-so-proprios: Jackson "Um personal nao pode ver os alunos do outro, apenas o proprio aluno" — personal le somente os proprios alunos em tudo (consultas filtradas por responsavelUid; avaliacoes/planos/fotos ganham responsavelUid/Id com regularizacao do legado); administrador ve todos; aluno so a si. Regras Firestore 2026-12-29.2 fecham alunos/avaliacoes/planos/fotos/imagens/transferencias por responsavel. Base video-controles-compactos intacta -->
 <!-- base anterior 2026-12-29-video-controles-compactos: Jackson "Teria como esses botoes e barra de progresso ocupar um pequeno espaco do video?" — iframe do player renderizado em largura virtual ~680px (layout compacto) e escalado para o quadro; controles viram barrinha fina na base, sem cobrir o exercicio. Base video-player intacta -->
 <!-- base anterior 2026-12-29-video-player: Jackson "O player nao esta reproduzindo o video" — botao Abrir video sempre visivel abaixo do player (fallback se Drive bloquear incorporacao) e dica de compartilhamento visivel; APK 1.9 liga cookies de terceiros e libera dominios do player no WebView. Base nomes-alunos intacta -->
 <!-- base anterior 2026-12-29-nomes-alunos: Jackson "Nomes de alunos cortados, colocar os icones abaixo do nome do aluno" — linha do aluno (Alunos + Painel) com nome inteiro sem reticencias, objetivo/personal/ultima avaliacao quebrando linha, selos legiveis e icones/acoes (WhatsApp, Ver ficha, Editar) em linha propria abaixo do nome, toque 44px, grade 320-411px. Base clone-layout-mfit intacta; funcionalidades/login/banco/regras intactos -->
@@ -14,7 +15,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#F5F7FA">
 <meta name="color-scheme" content="light">
 <meta name="description" content="persoNaldo — Personal Trainer. Treino, avaliação física, frequência, chat e nutrição manual do aluno.">
