@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // Avaliação Física — Academia Performance
-// Regras versão 2026-12-28.1
+// Regras versão 2026-12-29.1
 // Sem login: só a leitura do documento de instalação (para a tela de
 // entrada saber se o sistema já foi instalado).
 // Equipe (administrador/personal com perfil ativo em usuarios/{uid}):
@@ -39,6 +39,18 @@ rules_version = '2';
 // exercicios (que continua só da equipe). Escrita só da equipe ativa,
 // com schema validado; atualizar/excluir só administrador ou dono do
 // espelho, sem trocar o dono. Nada mais mudou.
+// Versão 2026-12-29.1 (referência MFIT aprovada por Jackson, SEM
+// financeiro/premium/vendas/cadastro público): coleções novas aditivas
+// agendaAulas (aulas/compromissos; aluno só os dele, personal só os
+// dele/dos alunos dele, administrador todos; compromisso sem aluno é
+// só da equipe dona), arquivosAluno (PDF até ~500 KB ou foto comprimida
+// do aluno, com dono e limite de tamanho; aluno só os dele, personal só
+// dos alunos dele), feedDicas (dicas/avisos do personal, uma cópia por
+// aluno para a regra ser sempre "só o dele"), comentariosFotos
+// (comentário do personal na foto de progresso do aluno dele) e
+// anamneseRespostas (respostas do aluno às perguntas personalizadas;
+// equipe só lê). Nenhuma regra existente foi enfraquecida; sem leitura
+// pública nas coleções novas.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -873,6 +885,327 @@ service cloud.firestore {
           && resource.data.responsavelUid == request.auth.uid
           && !existsAfter(studentPath(resource.data.alunoId))
         );
+    }
+
+
+    // ===== Coleções novas da versão 2026-12-29.1 (MFIT sem financeiro) =====
+
+    // Agenda de aulas/compromissos. Com aluno: aluno só os dele,
+    // personal só dos alunos dele, administrador todos. Sem aluno
+    // (alunoId null): compromisso da própria equipe, só quem criou
+    // (ou o administrador) lê/escreve. Aluno cria compromisso só para
+    // si; equipe cria para aluno dela ou para si.
+    function validAgenda(d) {
+      return d.keys().hasOnly(['id', 'alunoId', 'acessoUid', 'alunoAtivo', 'responsavelUid', 'responsavelId', 'titulo', 'data', 'horaInicio', 'horaFim', 'local', 'observacao', 'status', 'criadoPorUid', 'criadoEm', 'atualizadoEm'])
+        && d.id is number
+        && (d.alunoId == null || d.alunoId is number)
+        && (d.acessoUid == null || d.acessoUid is string)
+        && d.alunoAtivo is bool
+        && (d.responsavelUid == null || d.responsavelUid is string)
+        && (!('responsavelId' in d) || d.responsavelId == null || d.responsavelId is number)
+        && d.titulo is string && d.titulo.size() > 0 && d.titulo.size() <= 120
+        && d.data is string && d.data.size() == 10
+        && d.horaInicio is string && d.horaInicio.size() <= 5
+        && d.horaFim is string && d.horaFim.size() <= 5
+        && d.local is string && d.local.size() <= 160
+        && d.observacao is string && d.observacao.size() <= 500
+        && d.status in ['agendada', 'concluida', 'cancelada']
+        && d.criadoPorUid is string && d.criadoPorUid.size() > 0 && d.criadoPorUid.size() <= 128
+        && d.criadoEm is number && d.atualizadoEm is number;
+    }
+    match /agendaAulas/{agendaId} {
+      allow get, list: if isAdmin()
+        || (isPersonal() && resource.data.responsavelUid == request.auth.uid)
+        || ownStudentDoc(resource.data);
+      allow create: if validAgenda(request.resource.data)
+        && string(request.resource.data.id) == agendaId
+        && request.resource.data.criadoPorUid == request.auth.uid
+        && request.resource.data.criadoEm <= request.time.toMillis() + 600000
+        && request.resource.data.criadoEm >= request.time.toMillis() - 172800000
+        && (
+          (
+            // Compromisso da equipe, sem aluno: só para si mesmo.
+            request.resource.data.alunoId == null
+            && request.resource.data.acessoUid == null
+            && activeProfile()
+            && request.resource.data.responsavelUid == request.auth.uid
+            && request.resource.data.responsavelId == profile().id
+          )
+          || (
+            // Compromisso com aluno, criado pela equipe responsável.
+            request.resource.data.alunoId is number
+            && studentExists(request.resource.data.alunoId)
+            && studentData(request.resource.data.alunoId).ativo == true
+            && request.resource.data.acessoUid == studentData(request.resource.data.alunoId).get('acessoUid', null)
+            && request.resource.data.alunoAtivo == true
+            && request.resource.data.responsavelUid == studentData(request.resource.data.alunoId).responsavelUid
+            && request.resource.data.responsavelId == studentData(request.resource.data.alunoId).responsavelId
+            && (isAdmin() || request.resource.data.responsavelUid == request.auth.uid)
+          )
+          || (
+            // Aluno criando compromisso para si mesmo.
+            request.resource.data.alunoId is number
+            && studentSelf(request.resource.data.alunoId)
+            && request.resource.data.acessoUid == request.auth.uid
+            && request.resource.data.alunoAtivo == true
+            && request.resource.data.responsavelUid == studentData(request.resource.data.alunoId).responsavelUid
+            && request.resource.data.responsavelId == studentData(request.resource.data.alunoId).responsavelId
+          )
+        );
+      allow update: if validAgenda(request.resource.data)
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.alunoId == resource.data.alunoId
+        && request.resource.data.criadoPorUid == resource.data.criadoPorUid
+        && request.resource.data.criadoEm == resource.data.criadoEm
+        && (
+          isAdmin()
+          || (isPersonal() && resource.data.responsavelUid == request.auth.uid
+              && request.resource.data.responsavelUid == resource.data.responsavelUid)
+          || (
+            // Aluno editando compromisso que ele mesmo criou.
+            resource.data.acessoUid == request.auth.uid
+            && resource.data.criadoPorUid == request.auth.uid
+            && studentSelf(resource.data.alunoId)
+            && request.resource.data.acessoUid == resource.data.acessoUid
+            && request.resource.data.alunoAtivo == resource.data.alunoAtivo
+            && request.resource.data.responsavelUid == resource.data.responsavelUid
+            && request.resource.data.responsavelId == resource.data.responsavelId
+          )
+          || (
+            // Equipe ajustando vínculo/responsável (transferência,
+            // desativação): nenhum outro campo muda.
+            (isAdmin() || (isPersonal() && resource.data.responsavelUid == request.auth.uid))
+            && request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['acessoUid', 'alunoAtivo', 'responsavelUid', 'responsavelId', 'atualizadoEm'])
+          )
+        );
+      allow delete: if isAdmin()
+        || (isPersonal() && resource.data.responsavelUid == request.auth.uid)
+        || (resource.data.acessoUid == request.auth.uid
+            && resource.data.criadoPorUid == request.auth.uid
+            && studentSelf(resource.data.alunoId));
+    }
+
+    // Arquivos do aluno (PDF pequeno ou foto comprimida, base64 com
+    // limite). Aluno só os dele; personal só dos alunos dele;
+    // administrador todos. Quem enviou (ou o personal responsável /
+    // administrador) exclui.
+    function validArquivo(d) {
+      return d.keys().hasOnly(['id', 'alunoId', 'acessoUid', 'alunoAtivo', 'responsavelUid', 'responsavelId', 'nome', 'descricao', 'mime', 'tamanho', 'base64', 'enviadoPorUid', 'enviadoPorPapel', 'criadoEm', 'atualizadoEm'])
+        && d.id is number
+        && d.alunoId is number
+        && (d.acessoUid == null || d.acessoUid is string)
+        && d.alunoAtivo is bool
+        && (d.responsavelUid == null || d.responsavelUid is string)
+        && (!('responsavelId' in d) || d.responsavelId == null || d.responsavelId is number)
+        && d.nome is string && d.nome.size() > 0 && d.nome.size() <= 120
+        && d.descricao is string && d.descricao.size() <= 300
+        && d.mime in ['application/pdf', 'image/jpeg', 'image/png', 'image/webp']
+        && d.tamanho is number && d.tamanho >= 0 && d.tamanho <= 12582912
+        && d.base64 is string && d.base64.size() > 100 && d.base64.size() <= 720000
+        && d.enviadoPorUid is string && d.enviadoPorUid.size() > 0 && d.enviadoPorUid.size() <= 128
+        && d.enviadoPorPapel in ['aluno', 'personal', 'administrador']
+        && d.criadoEm is number && d.atualizadoEm is number;
+    }
+    match /arquivosAluno/{arquivoId} {
+      allow get, list: if isAdmin()
+        || (isPersonal() && resource.data.responsavelUid == request.auth.uid)
+        || ownStudentDoc(resource.data);
+      allow create: if validArquivo(request.resource.data)
+        && string(request.resource.data.id) == arquivoId
+        && request.resource.data.enviadoPorUid == request.auth.uid
+        && request.resource.data.criadoEm <= request.time.toMillis() + 600000
+        && request.resource.data.criadoEm >= request.time.toMillis() - 172800000
+        && studentExists(request.resource.data.alunoId)
+        && studentData(request.resource.data.alunoId).ativo == true
+        && request.resource.data.acessoUid == studentData(request.resource.data.alunoId).get('acessoUid', null)
+        && request.resource.data.alunoAtivo == true
+        && request.resource.data.responsavelUid == studentData(request.resource.data.alunoId).responsavelUid
+        && request.resource.data.responsavelId == studentData(request.resource.data.alunoId).responsavelId
+        && (
+          (
+            request.resource.data.enviadoPorPapel == 'aluno'
+            && request.resource.data.acessoUid == request.auth.uid
+            && studentSelf(request.resource.data.alunoId)
+          )
+          || (
+            activeProfile()
+            && request.resource.data.enviadoPorPapel == profile().papel
+            && (isAdmin() || request.resource.data.responsavelUid == request.auth.uid)
+          )
+        );
+      allow update: if validArquivo(request.resource.data)
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.alunoId == resource.data.alunoId
+        && request.resource.data.base64 == resource.data.base64
+        && request.resource.data.enviadoPorUid == resource.data.enviadoPorUid
+        && request.resource.data.criadoEm == resource.data.criadoEm
+        && (isAdmin() || (isPersonal() && resource.data.responsavelUid == request.auth.uid))
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['acessoUid', 'alunoAtivo', 'responsavelUid', 'responsavelId', 'atualizadoEm']);
+      allow delete: if isAdmin()
+        || (isPersonal() && resource.data.responsavelUid == request.auth.uid)
+        || (resource.data.enviadoPorUid == request.auth.uid
+            && resource.data.acessoUid == request.auth.uid
+            && studentSelf(resource.data.alunoId));
+    }
+
+    // Feed de dicas/avisos do personal: uma cópia por aluno (grupoId
+    // liga as cópias da mesma publicação). Aluno só lê as dele;
+    // personal publica só para alunos dele; administrador para todos.
+    // Sem venda, sem cobrança, sem página pública.
+    function validFeed(d) {
+      return d.keys().hasOnly(['id', 'grupoId', 'alunoId', 'acessoUid', 'alunoAtivo', 'responsavelUid', 'responsavelId', 'autorUid', 'autorNome', 'autorPapel', 'categoria', 'titulo', 'texto', 'criadoEm', 'atualizadoEm'])
+        && d.id is number
+        && d.grupoId is number
+        && d.alunoId is number
+        && (d.acessoUid == null || d.acessoUid is string)
+        && d.alunoAtivo is bool
+        && (d.responsavelUid == null || d.responsavelUid is string)
+        && (!('responsavelId' in d) || d.responsavelId == null || d.responsavelId is number)
+        && d.autorUid is string && d.autorUid.size() > 0 && d.autorUid.size() <= 128
+        && d.autorNome is string && d.autorNome.size() <= 120
+        && d.autorPapel in ['personal', 'administrador']
+        && d.categoria is string && d.categoria.size() <= 40
+        && d.titulo is string && d.titulo.size() > 0 && d.titulo.size() <= 120
+        && d.texto is string && d.texto.size() > 0 && d.texto.size() <= 1000
+        && d.criadoEm is number && d.atualizadoEm is number;
+    }
+    match /feedDicas/{dicaId} {
+      allow get, list: if isAdmin()
+        || (isPersonal() && resource.data.responsavelUid == request.auth.uid)
+        || ownStudentDoc(resource.data);
+      allow create: if validFeed(request.resource.data)
+        && string(request.resource.data.id) == dicaId
+        && activeProfile()
+        && request.resource.data.autorUid == request.auth.uid
+        && request.resource.data.autorPapel == profile().papel
+        && request.resource.data.criadoEm <= request.time.toMillis() + 600000
+        && request.resource.data.criadoEm >= request.time.toMillis() - 172800000
+        && studentExists(request.resource.data.alunoId)
+        && studentData(request.resource.data.alunoId).ativo == true
+        && request.resource.data.acessoUid == studentData(request.resource.data.alunoId).get('acessoUid', null)
+        && request.resource.data.alunoAtivo == true
+        && request.resource.data.responsavelUid == studentData(request.resource.data.alunoId).responsavelUid
+        && request.resource.data.responsavelId == studentData(request.resource.data.alunoId).responsavelId
+        && (isAdmin() || request.resource.data.responsavelUid == request.auth.uid);
+      allow update: if validFeed(request.resource.data)
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.alunoId == resource.data.alunoId
+        && request.resource.data.autorUid == resource.data.autorUid
+        && request.resource.data.texto == resource.data.texto
+        && request.resource.data.criadoEm == resource.data.criadoEm
+        && (isAdmin() || (isPersonal() && resource.data.responsavelUid == request.auth.uid))
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['acessoUid', 'alunoAtivo', 'responsavelUid', 'responsavelId', 'atualizadoEm']);
+      allow delete: if isAdmin()
+        || resource.data.autorUid == request.auth.uid
+        || (isPersonal() && resource.data.responsavelUid == request.auth.uid
+            && !existsAfter(studentPath(resource.data.alunoId)));
+    }
+
+    // Comentário do personal na foto de progresso do aluno dele.
+    // Aluno só lê os comentários das fotos dele.
+    function validComentarioFoto(d) {
+      return d.keys().hasOnly(['id', 'fotoId', 'imagemId', 'alunoId', 'acessoUid', 'alunoAtivo', 'responsavelUid', 'responsavelId', 'autorUid', 'autorNome', 'texto', 'criadoEm', 'atualizadoEm'])
+        && d.id is number
+        && d.fotoId is number
+        && d.imagemId is string && d.imagemId.size() <= 160
+        && d.alunoId is number
+        && (d.acessoUid == null || d.acessoUid is string)
+        && d.alunoAtivo is bool
+        && (d.responsavelUid == null || d.responsavelUid is string)
+        && (!('responsavelId' in d) || d.responsavelId == null || d.responsavelId is number)
+        && d.autorUid is string && d.autorUid.size() > 0 && d.autorUid.size() <= 128
+        && d.autorNome is string && d.autorNome.size() <= 120
+        && d.texto is string && d.texto.size() > 0 && d.texto.size() <= 500
+        && d.criadoEm is number && d.atualizadoEm is number;
+    }
+    match /comentariosFotos/{comentarioId} {
+      allow get, list: if isAdmin()
+        || (isPersonal() && resource.data.responsavelUid == request.auth.uid)
+        || ownStudentDoc(resource.data);
+      allow create: if validComentarioFoto(request.resource.data)
+        && string(request.resource.data.id) == comentarioId
+        && activeProfile()
+        && request.resource.data.autorUid == request.auth.uid
+        && request.resource.data.criadoEm <= request.time.toMillis() + 600000
+        && request.resource.data.criadoEm >= request.time.toMillis() - 172800000
+        && studentExists(request.resource.data.alunoId)
+        && studentData(request.resource.data.alunoId).ativo == true
+        && request.resource.data.acessoUid == studentData(request.resource.data.alunoId).get('acessoUid', null)
+        && request.resource.data.alunoAtivo == true
+        && request.resource.data.responsavelUid == studentData(request.resource.data.alunoId).responsavelUid
+        && request.resource.data.responsavelId == studentData(request.resource.data.alunoId).responsavelId
+        && (isAdmin() || request.resource.data.responsavelUid == request.auth.uid);
+      allow update: if validComentarioFoto(request.resource.data)
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.alunoId == resource.data.alunoId
+        && request.resource.data.autorUid == resource.data.autorUid
+        && request.resource.data.texto == resource.data.texto
+        && request.resource.data.criadoEm == resource.data.criadoEm
+        && (isAdmin() || (isPersonal() && resource.data.responsavelUid == request.auth.uid))
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['acessoUid', 'alunoAtivo', 'responsavelUid', 'responsavelId', 'atualizadoEm']);
+      allow delete: if isAdmin()
+        || resource.data.autorUid == request.auth.uid
+        || (isPersonal() && resource.data.responsavelUid == request.auth.uid
+            && !existsAfter(studentPath(resource.data.alunoId)));
+    }
+
+    // Respostas do aluno às perguntas personalizadas da anamnese
+    // (perguntas ficam em anamneses.dadosJson.perguntasPersonalizadas,
+    // montadas pelo personal). Um documento por aluno; aluno escreve
+    // só o dele; personal responsável e administrador só leem.
+    function validAnamneseRespostas(d) {
+      return d.keys().hasOnly(['id', 'alunoId', 'acessoUid', 'alunoAtivo', 'responsavelUid', 'responsavelId', 'dadosJson', 'criadoEm', 'atualizadoEm'])
+        && d.id is number
+        && d.alunoId is number
+        && (d.acessoUid == null || d.acessoUid is string)
+        && d.alunoAtivo is bool
+        && (d.responsavelUid == null || d.responsavelUid is string)
+        && (!('responsavelId' in d) || d.responsavelId == null || d.responsavelId is number)
+        && d.dadosJson is string && d.dadosJson.size() <= 30000
+        && d.criadoEm is number && d.atualizadoEm is number;
+    }
+    match /anamneseRespostas/{studentId} {
+      allow get, list: if isAdmin()
+        || (isPersonal() && resource.data.responsavelUid == request.auth.uid)
+        || ownStudentDoc(resource.data);
+      allow create: if validAnamneseRespostas(request.resource.data)
+        && string(request.resource.data.id) == studentId
+        && request.resource.data.alunoId == request.resource.data.id
+        && request.resource.data.acessoUid == request.auth.uid
+        && request.resource.data.alunoAtivo == true
+        && studentSelf(request.resource.data.alunoId)
+        && request.resource.data.responsavelUid == studentData(request.resource.data.alunoId).responsavelUid
+        && request.resource.data.responsavelId == studentData(request.resource.data.alunoId).responsavelId
+        && request.resource.data.criadoEm <= request.time.toMillis() + 600000
+        && request.resource.data.criadoEm >= request.time.toMillis() - 172800000;
+      allow update: if validAnamneseRespostas(request.resource.data)
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.alunoId == resource.data.alunoId
+        && request.resource.data.criadoEm == resource.data.criadoEm
+        && (
+          (
+            resource.data.acessoUid == request.auth.uid
+            && request.resource.data.acessoUid == resource.data.acessoUid
+            && request.resource.data.alunoAtivo == resource.data.alunoAtivo
+            && request.resource.data.responsavelUid == resource.data.responsavelUid
+            && request.resource.data.responsavelId == resource.data.responsavelId
+            && studentSelf(resource.data.alunoId)
+          )
+          || (
+            (isAdmin() || (isPersonal() && resource.data.responsavelUid == request.auth.uid))
+            && request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['acessoUid', 'alunoAtivo', 'responsavelUid', 'responsavelId', 'atualizadoEm'])
+          )
+        );
+      allow delete: if isAdmin()
+        || (resource.data.acessoUid == request.auth.uid
+            && studentSelf(resource.data.alunoId))
+        || (isPersonal() && resource.data.responsavelUid == request.auth.uid
+            && !existsAfter(studentPath(resource.data.alunoId)));
     }
 
     match /{document=**} {
