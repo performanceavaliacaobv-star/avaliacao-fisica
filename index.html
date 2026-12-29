@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- persoNaldo 2026-12-29-cara-ia-123: Painel sem saudação, login sem Bem-vindo, entrada com um botão -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -1259,10 +1260,9 @@ function htmlEntrada(){
   if(S.entrada!=="login")return'<main class="splash"><div class="anel"></div><div class="anel2"></div>'
     +'<div class="logo-card"><img alt="persoNaldo — Personal Trainer" src="'+LOGO+'"></div>'
     +"<h1>persoNaldo</h1><p class=\"tag\">Seu treino, seus resultados.</p>"
-    +'<div class="acoes"><button type="button" class="btn btn-branco block" data-entrada="login">COMEÇAR AGORA '+icone("seta")+"</button>"
-    +'<button type="button" class="btn btn-contorno block" data-entrada="login">Entrar</button>'
-    +'<button type="button" class="btn btn-contorno block" data-entrada="cadastro">Cadastrar</button></div>'
-    +'<p class="rodape">PERSONAL TRAINER</p><div class="pontos" aria-hidden="true"><span class="on"></span><span></span><span></span></div></main>';
+    +'<div class="acoes"><button type="button" class="btn btn-branco block" data-entrada="login">Entrar '+icone("seta")+"</button>"
+    +'<button type="button" class="linkbtn" data-entrada="cadastro" style="margin:4px auto 0">Como entrar</button></div>'
+    +'<p class="rodape">PERSONAL TRAINER</p></main>';
   const aba=S.abaEntrada==="aluno"?"aluno":"equipe";let corpo="";
   if(S.instalado===false){
     corpo='<p class="dim">Primeiro acesso: crie a conta do administrador para começar.</p>'
@@ -1290,7 +1290,7 @@ function htmlEntrada(){
   return'<main class="login-wrap"><div class="login-card">'
     +'<button type="button" class="linkbtn" data-entrada="splash">'+icone("voltar")+" Voltar</button>"
     +'<div class="login-logo"><img alt="persoNaldo — Personal Trainer" src="'+LOGO+'"></div>'
-    +'<h1 style="text-align:center">Bem-vindo</h1><p class="dim" style="text-align:center">Entre para continuar seu treino.</p>'
+    +'<h1 style="text-align:center">Entrar</h1>'
     +(S.instalado===false?"":'<div class="abas" role="tablist"><button type="button" role="tab" data-aba-entrada="equipe" class="'+(aba==="equipe"?"on":"")+'">Equipe</button>'
       +'<button type="button" role="tab" data-aba-entrada="aluno" class="'+(aba==="aluno"?"on":"")+'">Aluno</button></div>')
     +corpo
@@ -1401,10 +1401,15 @@ function htmlPainel(){const mes=hojeStr().slice(0,7);
   const semTreino=ativos.filter(a=>!planoDoAluno(a.id)).slice(0,5);
   const feedbacks=S.feedbacks.filter(f=>ehAdmin()||idsBase.has(f.alunoId)).sort((a,b)=>b.criadoEm-a.criadoEm).slice(0,4);
   const stat=(ic,n,l,laranja)=>'<div class="card stat"><div class="ic'+(laranja?" laranja":"")+'">'+icone(ic)+'</div><div class="n">'+n+'</div><div class="l">'+l+"</div></div>";
+  const aulasHoje=S.agenda.filter(a=>a.data===hojeStr()&&a.status==="agendada").length;
+  const reavAtrasadas=base.filter(a=>{const avs=avaliacoesDoAluno(a.id);const u=avs[avs.length-1];
+    return u&&u.proximaData&&diasAte(u.proximaData)<0;}).length;
+  const resumoDia=[aulasHoje+" aula(s) hoje",naoLidasChat+" mensagem(ns) não lida(s)"]
+    .concat(reavAtrasadas?[reavAtrasadas+" reavaliação(ões) atrasada(s)"]:[]).join(" · ");
   return'<div class="card destaque"><div class="curva"></div><div class="curva2"></div>'
     +'<p class="small bold" style="position:relative;z-index:1">'+(ehAdmin()?"PAINEL DO ADMINISTRADOR":"PAINEL DO PERSONAL")+"</p>"
-    +'<h1 style="color:#fff;position:relative;z-index:1">Olá, '+esc(eu().nome.split(" ")[0])+"!</h1>"
-    +'<p class="dim" style="position:relative;z-index:1">'+(ehAdmin()?"Visão geral de todos os alunos e da equipe.":"Seus alunos, treinos e mensagens em um só lugar.")+"</p></div>"
+    +'<h1 style="color:#fff;position:relative;z-index:1">Painel</h1>'
+    +'<p class="dim" style="position:relative;z-index:1">'+resumoDia+"</p></div>"
     +'<div class="grid stats g2 g4desk mt">'
     +stat("alunos",ativos.length,ehAdmin()?"Alunos ativos":"Meus alunos ativos")
     +stat("halter",treinosMes.length,"Treinos concluídos no mês",true)
