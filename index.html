@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- persoNaldo 2026-12-29-referencia-wallet: cores reais da logo (azul #2D50B6 + laranja #FF6704) sobre fundo cinza claro (Jackson: "Vamos usar as cores da logo" / "Fundo cinza claro"); estrutura da referencia Mobile E-Wallet traduzida p/ cores da logo (sem roxo, sem financeiro); funcionalidades/login/banco/regras intactos -->
+<!-- persoNaldo 2026-12-29-referencia-wallet-2: correcao de contraste da entrada (headline/paragrafo brancos vazavam da faixa azul p/ o fundo cinza claro no desktop) — bloco de texto em painel azul proprio; cores reais da logo (azul #2D50B6 + laranja #FF6704) sobre fundo cinza claro; estrutura da referencia Mobile E-Wallet traduzida p/ cores da logo (sem roxo, sem financeiro); funcionalidades/login/banco/regras intactos -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -590,6 +590,12 @@ summary{min-height:50px;display:flex;align-items:center;font-weight:700;cursor:p
     linear-gradient(160deg,var(--logo-azul-vivo),var(--logo-azul) 55%,var(--logo-azul-escuro));
   border-bottom-left-radius:40px;border-bottom-right-radius:40px}
 .entrada-marca b{color:#fff}.entrada-marca small{color:#C9D8FF}
+/* painel azul proprio do texto: headline/paragrafo sempre sobre azul,
+   em qualquer largura (antes vazavam da faixa curva p/ o cinza claro) */
+.entrada-texto{color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:32px;
+  padding:clamp(24px,4vw,44px);box-shadow:var(--sombra-flutuante);
+  background:radial-gradient(480px 260px at 112% -80px,rgba(255,103,4,.28),rgba(255,103,4,0) 60%),
+    linear-gradient(160deg,var(--logo-azul-vivo),var(--logo-azul) 55%,var(--logo-azul-escuro))}
 .entrada-texto h1{color:#fff}.entrada-texto h1 em{color:#FFC79A}
 .entrada-texto .kicker{color:#FFC79A}.entrada-texto .sub{color:#DCE6FF}
 .entrada-acoes .btn.ghost{color:#fff;border-color:rgba(255,255,255,.55)}
