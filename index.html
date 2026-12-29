@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- persoNaldo 2026-12-29-sem-botao-novo: Jackson mandou print da tela Alunos e disse "Botao novo fora de contexto remova" — removido o botao central elevado Novo da barra inferior da equipe (Novo aluno segue no botao da tela Alunos) e o central Treino do aluno normalizado: barra inferior so com itens iguais, simetricos, icone + nome, ativo em azul suave, sem circulo elevado. Base: lembrar logins + cores suaves, logo nova, login limpo, sem sombras, sem menu lateral, fundo cinza bem claro. Funcionalidades/login/banco/regras intactos -->
+<!-- persoNaldo 2026-12-29-layout-mfit: Jackson enviou imagem da MFIT Personal e mandou "Use o layout e designer como referencia" — topo azul suave arredondado com avatar+nome+Editar Perfil, atalhos circulares com badge de contagem real (chat/agenda), card branco principal de alunos ativos com botao pequeno de adicionar, busca limpa e lista avatar+nome+WhatsApp; Painel e Home do aluno na mesma arquitetura, lista de Alunos no mesmo respiro. Sem marca/texto da MFIT, sem saudacao vazia, sem Links de Vendas/Carteira/financeiro/premium/planos/cadastro publico. Base: sem-botao-novo, lembrar logins, cores suaves, logo nova, login limpo, sem sombras, sem menu lateral, fundo cinza bem claro. Funcionalidades/login/banco/regras intactos -->
+<!-- base anterior 2026-12-29-sem-botao-novo: Jackson mandou print da tela Alunos e disse "Botao novo fora de contexto remova" — removido o botao central elevado Novo da barra inferior da equipe (Novo aluno segue no botao da tela Alunos) e o central Treino do aluno normalizado: barra inferior so com itens iguais, simetricos, icone + nome, ativo em azul suave, sem circulo elevado. Base: lembrar logins + cores suaves, logo nova, login limpo, sem sombras, sem menu lateral, fundo cinza bem claro. Funcionalidades/login/banco/regras intactos -->
 <!-- base anterior 2026-12-29-lembrar-login-cores-suaves: Jackson "Lembrar os logins, remover contraste" + "Suavizar as cores, menos contraste" — login lembra no aparelho o ultimo e-mail da equipe, o ultimo CPF do aluno e a aba usada (nunca senha nem nascimento); cores suavizadas (azul do cabecalho/hero mais claro, laranja menos saturado, bordas e textos secundarios mais leves), logo nas cores originais, texto legivel AA. Base: logo-nova, login limpo, sem sombras, sem menu lateral, fundo cinza bem claro. Funcionalidades/banco/regras intactos -->
 <!-- base anterior 2026-12-29-logo-nova: Jackson enviou a logo e mandou "Use a logo" — logo enviada (N laranja, pessoa azul no supino) aplicada no login, cabecalho (simbolo em placa branca), favicon, relatorio impresso e Configuracoes; fundo transparente da propria imagem, respiro recortado, cores originais sem recolorir; tokens ajustados aos tons amostrados dela (azul #0030C0/#1850E8/#002070, laranja #F85800). Base: login limpo so logo/credenciais/LGPD, sem sombras, sem menu lateral, fundo cinza bem claro. Funcionalidades/login/banco/regras intactos -->
 <!-- base anterior 2026-12-29-login-limpo: Jackson "Na tela login so as credenciais, lgdp e a logo O resto remove tudo" — app abre direto no login: so logo, escolha Equipe/Aluno, credenciais, Entrar e Privacidade (LGPD); sem headline, preview, faixa azul, Como entrar, Voltar ou texto explicativo. Base: alinhamento-ui-ux, sem sombras, sem menu lateral, fundo cinza bem claro, cores da logo. Funcionalidades/login/banco/regras intactos -->
@@ -711,6 +712,107 @@ input[type="checkbox"].check{flex:none}
 @media(max-width:560px){
   .g3 .input{padding-left:12px;padding-right:8px;font-size:15px}
 }
+
+/* ---------- layout referencia MFIT, traduzido (2026-12-29) ----------
+   Topo azul suave arredondado com avatar+nome+Editar Perfil,
+   atalhos circulares com badge de contagem real e card branco
+   principal sobreposto com lista limpa. Sem marca/texto da MFIT,
+   sem saudacao vazia, sem vendas/carteira/financeiro. Cores
+   suaves da logo, sem sombras, sem menu lateral. */
+.cabecalho-app .topbar{background:linear-gradient(155deg,var(--azul-superficie) 0%,var(--azul-superficie-2) 55%,var(--azul-superficie-3) 100%);
+  border-bottom:none;border-bottom-left-radius:28px;border-bottom-right-radius:28px;
+  padding:calc(12px + env(safe-area-inset-top)) clamp(16px,3vw,28px) 18px;color:#fff}
+.cabecalho-app .topbar .marca b{color:#fff}
+.cabecalho-app .topbar .marca small{color:#DCE7FA}
+.cabecalho-app .topbar .marca img{border-color:transparent}
+.topbar-perfil{display:flex;align-items:center;gap:12px;flex:none;min-width:0}
+.topbar-perfil .avatar{width:48px;height:48px;min-width:48px;border-radius:50%;
+  background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.55);color:#fff;font-size:16px}
+.topbar-perfil .quem{text-align:left;min-width:0}
+.topbar-perfil .quem b{display:block;font-size:15px;line-height:1.2;color:#fff;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;max-width:190px}
+.topbar-perfil .quem small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;color:#DCE7FA}
+.btn-editar-perfil{display:inline-flex;align-items:center;min-height:44px;margin-top:2px;padding:0 2px;
+  border:none;background:none;color:#FFD9BE;font-size:13px;font-weight:800;text-decoration:underline;
+  text-underline-offset:3px}
+.btn-editar-perfil:active{transform:scale(.97)}
+.cabecalho-app .btn-sair-topo{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4);color:#fff}
+@media(max-width:640px){
+  .cabecalho-app .topbar .marca small{display:none}
+  .cabecalho-app .topbar .marca b{font-size:15px}
+  .topbar-perfil .quem b{max-width:104px}
+  .topbar-perfil{gap:8px}
+  .cabecalho-app .btn-sair-topo{padding:0 12px}
+  .cabecalho-app .btn-sair-topo span{display:none}
+}
+/* topo da tela (Painel/Home): faixa azul suave + atalhos circulares */
+.topo-mfit{border:none;color:#fff;overflow:hidden;border-radius:32px;
+  background:radial-gradient(520px 300px at 112% -90px,rgba(240,122,58,.22),rgba(248,88,0,0) 60%),
+    linear-gradient(155deg,var(--azul-superficie) 0%,var(--azul-superficie-2) 55%,var(--azul-superficie-3) 100%)}
+.topo-mfit .kicker{color:#FFD9BE}
+.topo-mfit h1{color:#fff}
+.topo-mfit .dim{color:#E6EDFC}
+.topo-mfit .perfil-linha{display:flex;align-items:center;gap:14px;min-width:0}
+.topo-mfit .perfil-linha .avatar{width:56px;height:56px;min-width:56px;border-radius:50%;
+  background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.55);color:#fff;font-size:19px}
+.topo-mfit .perfil-linha .quem{min-width:0}
+.topo-mfit .perfil-linha .quem b{display:block;font-size:19px;line-height:1.2;color:#fff;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topo-mfit .perfil-linha .quem small{display:block;color:#DCE7FA;font-size:13.5px;font-weight:600;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.atalhos-circulares{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:20px}
+.atalho-circular{position:relative;border:none;background:transparent;color:#fff;min-height:96px;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;
+  padding:6px 2px;border-radius:20px;font-size:13.5px;font-weight:800;line-height:1.25;text-align:center}
+.atalho-circular .circulo{position:relative;width:58px;height:58px;min-width:58px;border-radius:50%;
+  background:var(--logo-azul-vivo);border:2px solid rgba(255,255,255,.35);color:#fff;
+  display:flex;align-items:center;justify-content:center}
+.atalho-circular .circulo svg{width:27px;height:27px}
+.atalho-circular:nth-child(2) .circulo{background:var(--accent);color:var(--sobre-accent)}
+.atalho-circular:nth-child(3) .circulo{background:var(--logo-azul)}
+.atalho-circular:nth-child(4) .circulo{background:var(--logo-azul-escuro)}
+.atalho-circular:active{transform:scale(.96)}
+@media(hover:hover){.atalho-circular:hover{background:rgba(255,255,255,.10)}}
+.atalho-circular .ponto{top:-4px;right:-6px;background:#DC2626;color:#fff;
+  border:2px solid var(--azul-superficie-2);min-width:24px;height:24px;font-size:12.5px}
+.atalho-circular small{color:#DCE7FA;font-size:12px;font-weight:600}
+/* card branco principal sobreposto ao topo */
+.card-principal{margin-top:-26px;position:relative;z-index:2;background:#fff;
+  border:1px solid var(--border-subtle);border-radius:28px;padding:clamp(18px,2.4vw,26px)}
+.card-principal .cab-lista{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.card-principal .cab-lista h2{font-size:19px}
+.btn-adicionar{min-height:44px;padding:8px 16px;border-radius:12px;border:none;
+  background:var(--logo-azul-escuro);color:#fff;font-weight:800;font-size:14px;
+  display:inline-flex;align-items:center;gap:7px}
+.btn-adicionar svg{width:18px;height:18px}
+.btn-adicionar:active{transform:scale(.96)}
+.busca-limpa{margin-top:14px}
+.busca-limpa .input{border:none;border-bottom:1.5px solid var(--border-subtle);border-radius:0;
+  background:transparent;padding-left:4px;min-height:50px}
+.busca-limpa .input:focus{border-bottom-color:var(--logo-azul);outline:none;background:transparent}
+.lista-limpa{margin-top:6px}
+.linha-aluno{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;
+  padding:14px 2px;border-bottom:1px solid var(--border-subtle)}
+.linha-aluno:last-child{border-bottom:none}
+.linha-aluno .avatar{width:52px;height:52px;min-width:52px;border-radius:50%}
+.linha-aluno .quem{min-width:0}
+.linha-aluno .quem b{display:block;font-size:16px;line-height:1.3;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.linha-aluno .quem p{font-size:13.5px;color:var(--text-secondary);white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.linha-aluno .acoes-linha{display:flex;align-items:center;gap:8px;flex:none}
+.btn-whats{width:48px;height:48px;min-width:48px;border-radius:50%;border:1px solid var(--border-subtle);
+  background:var(--verde-soft);color:var(--success);display:inline-flex;align-items:center;
+  justify-content:center;text-decoration:none}
+.btn-whats svg{width:23px;height:23px}
+.btn-whats:active{transform:scale(.93)}
+@media(max-width:560px){
+  .linha-aluno{grid-template-columns:48px minmax(0,1fr) auto;gap:10px}
+  .linha-aluno .avatar{width:48px;height:48px;min-width:48px}
+  .linha-aluno .acoes-linha .btn{padding:8px 13px}
+}
+@media print{.topo-mfit{background:#fff;color:#000}.card-principal{margin-top:0}}
 </style>
 </head>
 <body>
@@ -1531,12 +1633,18 @@ function botaoAbaEquipe(a){const naoLidasChat=a[0]==="chat"?naoLidas("equipe",eh
   const totalChat=a[0]==="chat"?(ehAdmin()?naoLidas("equipe"):S.chat.filter(m=>m.naoLidaPara==="equipe"&&m.responsavelUid===eu().uid).length):0;
   return'<button type="button" data-aba="'+a[0]+'" class="'+(S.aba===a[0]?"on":"")+'" aria-label="'+a[1]+'"'+(S.aba===a[0]?' aria-current="page"':"")+'">'+icone(a[2])+'<span class="rotulo">'+a[1]+"</span>"
     +(totalChat?'<span class="ponto" aria-label="'+totalChat+' mensagens não lidas">'+totalChat+"</span>":"")+"</button>";}
-function topoApp(nome,papel){
+function topoApp(nome,papel,avatarExtra,editarHtml){
   return'<header class="topbar"><div class="marca"><img alt="" src="'+LOGO_SIMBOLO+'"><div><b>persoNaldo</b><small>PERSONAL TRAINER</small></div></div>'
-    +'<div class="topbar-usuario"><div class="quem"><b>'+esc(nome)+'</b><small>'+esc(papel)+'</small></div>'
+    +'<div class="topbar-perfil">'+(avatarExtra||avatarHtml(nome))
+    +'<div class="quem"><b>'+esc(nome)+'</b><small>'+esc(papel)+'</small>'+(editarHtml||"")+'</div>'
     +'<button type="button" class="btn-sair-topo" data-sair aria-label="Sair">'+icone("sair")+'<span>Sair</span></button></div></header>';}
+function ligaAvataresUsuario(){
+  $$("[data-avatar-usuario]").forEach(async el=>{const u=S.usuarios.find(x=>x.uid===el.dataset.avatarUsuario);
+    if(u&&u.fotoImagemId){const url=await carregaImagem(u.fotoImagemId);if(url)el.innerHTML=avatarHtml(u.nome,url);}});}
 function htmlEquipe(corpo){
-  const topo='<div class="cabecalho-app">'+topoApp(eu().nome,ehAdmin()?"Administrador":"Personal")
+  const topo='<div class="cabecalho-app">'+topoApp(eu().nome,ehAdmin()?"Administrador":"Personal",
+      '<span data-avatar-usuario="'+esc(eu().uid)+'">'+avatarHtml(eu().nome)+"</span>",
+      ehAdmin()?'<button type="button" class="btn-editar-perfil" data-editar-perfil>Editar Perfil</button>':"")
     +'<nav class="nav-superior" aria-label="Navegação principal">'+abasEquipeVisiveis().map(botaoAbaEquipe).join("")+"</nav></div>";
   const itemInf=(aba,rotulo,ic)=>{const nl=aba==="chat"?(ehAdmin()?naoLidas("equipe"):S.chat.filter(m=>m.naoLidaPara==="equipe"&&m.responsavelUid===eu().uid).length):0;
     return'<button type="button" data-aba="'+aba+'" class="'+(S.aba===aba?"on":"")+'" aria-label="'+rotulo+'"'+(S.aba===aba?' aria-current="page"':"")+'>'+icone(ic)+"<span>"+rotulo+"</span>"
@@ -1546,6 +1654,8 @@ function htmlEquipe(corpo){
     +itemInf("agenda","Agenda","calendario")+itemInf("chat","Chat","chat")+"</nav>";
   return '<div class="app-equipe">'+topo+'<main class="conteudo">'+corpo+"</main></div>"+inferior;}
 function ligaShell(){
+  ligaAvataresUsuario();
+  const ep=$("[data-editar-perfil]");if(ep)ep.onclick=()=>modalPersonal(eu());
   $$("[data-aba]").forEach(b=>b.onclick=()=>{S.aba=b.dataset.aba;if(S.aba!=="alunos")S.alunoId=null;S.player=null;renderiza();window.scrollTo(0,0);});
   $$("[data-sair]").forEach(b=>b.onclick=async()=>{await auth.signOut();S.entrada="splash";});
   ligaBotoesVideo(document);}
@@ -1570,24 +1680,42 @@ function htmlPainel(){const mes=hojeStr().slice(0,7);
     .concat(reavAtrasadas?[reavAtrasadas+" reavaliação(ões) atrasada(s)"]:[]).join(" · ");
   const agHoje=S.agenda.filter(a=>a.data===hojeStr()&&a.status==="agendada")
     .sort((a,b)=>(a.horaInicio||"")<(b.horaInicio||"")?-1:1);
+  const atalhoCirc=(aba,rotulo,ic,badge,sub)=>'<button type="button" class="atalho-circular" data-aba="'+aba+'" aria-label="'+rotulo+(badge?", "+badge+" pendência(s)":"")+'"><span class="circulo">'+icone(ic)
+    +(badge?'<span class="ponto" aria-hidden="true">'+badge+"</span>":"")+"</span>"+rotulo+(sub?"<small>"+sub+"</small>":"")+"</button>";
+  const qPainel=normTxt(S.busca);
+  const ativosLista=ativos.slice().sort((a,b)=>a.nome.localeCompare(b.nome))
+    .filter(a=>!qPainel||normTxt(a.nome+" "+(a.objetivo||"")+" "+(a.responsavelNome||"")).includes(qPainel));
+  const linhaAluno=a=>'<div class="linha-aluno">'+avatarHtml(a.nome)
+    +'<div class="quem"><b>'+esc(a.nome)+'</b><p>'+esc(a.objetivo||"Sem objetivo")+" · "+esc(a.responsavelNome||"Sem responsável")+"</p></div>"
+    +'<div class="acoes-linha">'
+    +(podeEditar(a)&&a.telefone?'<a class="btn-whats" target="_blank" rel="noopener" aria-label="WhatsApp de '+esc(a.nome)+'" href="'+esc(linkWhats(a.telefone,"Olá, "+a.nome.split(" ")[0]+"!"))+'">'+icone("telefone")+"</a>":"")
+    +'<button type="button" class="btn soft small" data-ver-aluno="'+a.id+'">Ver ficha</button></div></div>';
   return'<div class="bento">'
-    +'<section class="card destaque topo-azul '+(agHoje.length?"cel-8":"cel-12")+'">'
-    +'<p class="kicker">'+(ehAdmin()?"Painel do administrador":"Painel do personal")+"</p>"
-    +"<h1>Painel</h1>"
-    +'<p class="dim mt">'+resumoDia+"</p></section>"
-    +(agHoje.length?'<section class="card cel-4"><div class="spread"><h3>Agenda de hoje</h3>'
+    +'<section class="card topo-mfit cel-12">'
+    +'<div class="perfil-linha"><span data-avatar-usuario="'+esc(eu().uid)+'">'+avatarHtml(eu().nome)+"</span>"
+    +'<div class="quem"><b>'+esc(eu().nome)+"</b><small>"+(ehAdmin()?"Administrador":"Personal")+" · "+resumoDia+"</small></div></div>"
+    +'<nav class="atalhos-circulares" aria-label="Atalhos">'
+    +atalhoCirc("chat","Chat","chat",naoLidasChat,naoLidasChat?"não lidas":"")
+    +atalhoCirc("agenda","Agenda","calendario",agHoje.length,agHoje.length?"hoje":"")
+    +atalhoCirc("alunos","Alunos","alunos",0,ativos.length+" ativo(s)")
+    +atalhoCirc("dicas","Dicas","dica",0,"feed dos alunos")
+    +"</nav></section>"
+    +'<section class="card-principal cel-12"><div class="cab-lista"><h2>Alunos ativos</h2>'
+    +'<button type="button" class="btn-adicionar" id="btn-novo-aluno">'+icone("mais")+" Aluno</button></div>"
+    +'<div class="busca-limpa"><input class="input" id="busca-painel" type="search" placeholder="Procurar aluno" aria-label="Procurar aluno" value="'+esc(S.busca)+'"></div>'
+    +'<div class="lista-limpa">'
+    +(ativosLista.length?ativosLista.slice(0,8).map(linhaAluno).join("")
+      :'<p class="dim small" style="padding:16px 2px">'+(qPainel?"Nenhum aluno ativo encontrado para essa busca.":"Nenhum aluno ativo ainda. Cadastre no botão Aluno acima.")+"</p>")
+    +"</div>"
+    +(ativosLista.length>8?'<button type="button" class="btn soft block mt" data-aba="alunos">Ver todos os '+ativosLista.length+" alunos</button>":"")
+    +"</section>"
+    +(agHoje.length?'<section class="card cel-12"><div class="spread"><h3>Agenda de hoje</h3>'
       +'<button type="button" class="btn soft small" data-aba="agenda">Ver agenda</button></div>'
       +'<div class="grid mt">'+agHoje.slice(0,3).map(a=>htmlItemAgenda(a,true)).join("")+"</div></section>":"")
     +stat("alunos",ativos.length,ehAdmin()?"Alunos ativos":"Meus alunos ativos")
     +stat("halter",treinosMes.length,"Treinos concluídos no mês",true)
     +stat("calendario",presMes.length,"Presenças no mês")
     +stat("chat",naoLidasChat,"Mensagens não lidas",true)
-    +'<nav class="acoes-rapidas cel-12" aria-label="Ações rápidas">'
-    +'<button type="button" class="acao-rapida" data-aba="alunos"><span class="ic">'+icone("alunos")+'</span>Alunos<small>'+ativos.length+' ativo(s)</small></button>'
-    +'<button type="button" class="acao-rapida" data-aba="agenda"><span class="ic">'+icone("calendario")+'</span>Agenda<small>'+agHoje.length+' hoje</small></button>'
-    +'<button type="button" class="acao-rapida" data-aba="dicas"><span class="ic">'+icone("dica")+'</span>Dicas<small>Feed dos alunos</small></button>'
-    +'<button type="button" class="acao-rapida" data-aba="treino"><span class="ic">'+icone("halter")+'</span>Treino<small>Planos dos alunos</small></button>'
-    +"</nav>"
     +'<section class="card cel-7"><div class="spread"><h3>Próximas reavaliações</h3>'
     +'<button type="button" class="linkbtn" data-aba="alunos">Ver alunos</button></div>'
     +(reavaliacoes.length?'<table class="mt">'+reavaliacoes.map(r=>'<tr><td><b>'+esc(r.aluno.nome)+'</b></td><td>'+fmtData(r.data)+'</td><td>'+(r.dias<0?selo("Atrasada há "+Math.abs(r.dias)+"d","erro"):r.dias===0?selo("Hoje","warn"):selo("Em "+r.dias+"d"))+"</td></tr>").join("")+"</table>"
@@ -1614,21 +1742,24 @@ function htmlAlunos(){const q=normTxt(S.busca);
   if(S.filtroAlunos==="inativos")lista=lista.filter(a=>a.ativo===false);
   if(q)lista=lista.filter(a=>normTxt(a.nome+" "+(a.objetivo||"")+" "+(a.responsavelNome||"")).includes(q));
   const filtro=(id,rotulo)=>'<button type="button" data-filtro-alunos="'+id+'" class="'+(S.filtroAlunos===id?"on":"")+'" aria-pressed="'+(S.filtroAlunos===id)+'">'+rotulo+"</button>";
-  return'<div class="spread"><div><h1>Alunos</h1><p class="dim small">'+lista.length+" aluno(s)"+(ehAdmin()?"":" · você edita só os seus; os outros são somente leitura")+"</p></div>"
-    +'<button type="button" class="btn" id="btn-novo-aluno">'+icone("mais")+" Novo aluno</button></div>"
-    +'<div class="mt"><input class="input" id="busca-alunos" type="search" placeholder="Buscar aluno por nome, objetivo ou personal" aria-label="Buscar aluno" value="'+esc(S.busca)+'"></div>'
+  return'<section class="card-principal" style="margin-top:0"><div class="cab-lista"><div><h1 style="font-size:24px">Alunos</h1><p class="dim small">'+lista.length+" aluno(s)"+(ehAdmin()?"":" · você edita só os seus; os outros são somente leitura")+"</p></div>"
+    +'<button type="button" class="btn-adicionar" id="btn-novo-aluno">'+icone("mais")+" Aluno</button></div>"
+    +'<div class="busca-limpa"><input class="input" id="busca-alunos" type="search" placeholder="Procurar aluno por nome, objetivo ou personal" aria-label="Buscar aluno" value="'+esc(S.busca)+'"></div>'
     +'<div class="chips rolavel mt">'+filtro("todos","Todos")+filtro("meus","Meus alunos")+filtro("ativos","Ativos")+filtro("inativos","Inativos")+"</div>"
-    +'<div class="grid mt">'
+    +'<div class="lista-limpa">'
     +(lista.length?lista.map(a=>{const meu=podeEditar(a);const avs=avaliacoesDoAluno(a.id);const ultima=avs[avs.length-1];
-        return'<div class="card item-lista">'+avatarHtml(a.nome)
-          +'<div class="grow"><b>'+esc(a.nome)+"</b> "+(a.ativo===false?selo("Inativo","erro"):selo("Ativo","ok"))+" "+(meu?selo("Seu aluno"):selo("Outro personal","warn"))
-          +'<p class="small dim">'+esc(a.objetivo||"Sem objetivo")+" · "+esc(a.responsavelNome||"Sem responsável")
-          +(ultima?" · última avaliação "+fmtData(ultima.data):" · sem avaliação")+"</p></div>"
-          +'<div class="acoes"><button type="button" class="btn small" data-ver-aluno="'+a.id+'">Ver ficha</button>'
+        return'<div class="linha-aluno">'+avatarHtml(a.nome)
+          +'<div class="quem"><b>'+esc(a.nome)+"</b>"
+          +'<p>'+esc(a.objetivo||"Sem objetivo")+" · "+esc(a.responsavelNome||"Sem responsável")
+          +(ultima?" · última avaliação "+fmtData(ultima.data):" · sem avaliação")+"</p>"
+          +'<p style="margin-top:5px">'+(a.ativo===false?selo("Inativo","erro"):selo("Ativo","ok"))+" "+(meu?selo("Seu aluno"):selo("Outro personal","warn"))+"</p></div>"
+          +'<div class="acoes-linha">'
+          +(meu&&a.telefone?'<a class="btn-whats" target="_blank" rel="noopener" aria-label="WhatsApp de '+esc(a.nome)+'" href="'+esc(linkWhats(a.telefone,"Olá, "+a.nome.split(" ")[0]+"!"))+'">'+icone("telefone")+"</a>":"")
+          +'<button type="button" class="btn soft small" data-ver-aluno="'+a.id+'">Ver ficha</button>'
           +(meu?'<button type="button" class="btn ghost small" data-editar-aluno="'+a.id+'">'+icone("lapis")+" Editar</button>":"")
           +"</div></div>";}).join("")
-      :vazio("Nenhum aluno encontrado","Ajuste a busca ou cadastre o primeiro aluno no botão Novo aluno."))
-    +"</div>";}
+      :'<p class="dim small" style="padding:16px 2px">Nenhum aluno encontrado. Ajuste a busca ou cadastre o primeiro aluno no botão Aluno acima.</p>')
+    +"</div></section>";}
 function modalAluno(existente){const a=existente||{};
   const personais=S.usuarios.filter(u=>u.ativo&&u.papel==="personal");
   abreModal(existente?"Editar aluno":"Novo aluno",'<form class="grid">'
@@ -2688,7 +2819,8 @@ function htmlAluno(aluno,corpo){
   const botaoAba=a=>{const nl=a[0]==="chat"?naoLidas("aluno",aluno.id):0;
     return'<button type="button" data-aba-aluno="'+a[0]+'" class="'+(S.abaAluno===a[0]&&!S.subAluno?"on":"")+'" aria-label="'+a[1]+'"'+(S.abaAluno===a[0]&&!S.subAluno?' aria-current="page"':"")+'>'+icone(a[2])+'<span class="rotulo">'+a[1]+"</span>"
       +(nl?'<span class="ponto" aria-label="'+nl+' mensagens não lidas">'+nl+"</span>":"")+"</button>";};
-  const topo='<div class="cabecalho-app">'+topoApp(aluno.nome,"Aluno")
+  const topo='<div class="cabecalho-app">'+topoApp(aluno.nome,"Aluno",null,
+      '<button type="button" class="btn-editar-perfil" data-aba-aluno="perfil">Editar Perfil</button>')
     +'<nav class="nav-superior" aria-label="Navegação principal">'+ABAS_ALUNO.map(botaoAba).join("")+"</nav></div>";
   const itemInf=(aba,rotulo,ic)=>{const nl=aba==="chat"?naoLidas("aluno",aluno.id):0;
     return'<button type="button" data-aba-aluno="'+aba+'" class="'+(S.abaAluno===aba&&!S.subAluno?"on":"")+'" aria-label="'+rotulo+'"'+(S.abaAluno===aba&&!S.subAluno?' aria-current="page"':"")+'>'+icone(ic)+"<span>"+rotulo+"</span>"
@@ -2729,11 +2861,20 @@ function htmlAlunoHome(aluno){const tw=treinoDoDia(aluno);
   const nutri=nutricaoDoDia(aluno,hoje);const nl=naoLidas("aluno",aluno.id);
   const prox=agendaDoAluno(aluno.id).filter(a=>a.data>=hoje&&a.status==="agendada")[0];
   const dica=feedDoAluno(aluno.id)[0];
+  const atalhoCircAluno=(aba,rotulo,ic,badge,sub)=>'<button type="button" class="atalho-circular" data-aba-aluno="'+aba+'" aria-label="'+rotulo+(badge?", "+badge+" pendência(s)":"")+'"><span class="circulo">'+icone(ic)
+    +(badge?'<span class="ponto" aria-hidden="true">'+badge+"</span>":"")+"</span>"+rotulo+(sub?"<small>"+sub+"</small>":"")+"</button>";
+  const proximos=agendaDoAluno(aluno.id).filter(a=>a.data>=hoje&&a.status==="agendada").length;
   return'<div class="bento">'
-    +'<section class="card destaque topo-azul cel-7"><p class="kicker">Área do aluno</p>'
-    +"<h1>"+esc(aluno.nome.split(" ")[0])+"</h1>"
-    +'<p class="dim mt">Personal: '+esc(aluno.responsavelNome||"a definir")+(aluno.objetivo?" · Objetivo: "+esc(aluno.objetivo):"")+"</p></section>"
-    +'<section class="card cel-5"><div class="spread"><h3>Treino de hoje</h3>'+selo(SEMANA[new Date().getDay()])+"</div>"
+    +'<section class="card topo-mfit cel-12">'
+    +'<div class="perfil-linha">'+avatarHtml(aluno.nome)
+    +'<div class="quem"><b>'+esc(aluno.nome)+"</b><small>Personal: "+esc(aluno.responsavelNome||"a definir")+(aluno.objetivo?" · Objetivo: "+esc(aluno.objetivo):"")+"</small></div></div>"
+    +'<nav class="atalhos-circulares" aria-label="Atalhos">'
+    +atalhoCircAluno("chat","Chat","chat",nl,nl?"não lidas":"")
+    +atalhoCircAluno("agenda","Agenda","calendario",proximos,proximos?"próximo(s)":"")
+    +atalhoCircAluno("treinos","Treino","halter",0,tw?esc(tw.treino.name||"de hoje"):"")
+    +atalhoCircAluno("dicas","Dicas","dica",0,feedDoAluno(aluno.id).length+" do personal")
+    +"</nav></section>"
+    +'<section class="card-principal cel-12"><div class="cab-lista"><h2>Treino de hoje</h2>'+selo(SEMANA[new Date().getDay()])+"</div>"
     +(tw?'<p class="mt"><b>'+esc(tw.treino.name||"Treino")+"</b>"+(tw.treino.focus?' <span class="dim">· '+esc(tw.treino.focus)+"</span>":"")+"</p>"
         +'<p class="small dim">'+(tw.treino.exercises||[]).length+" exercícios"+(feitoHoje?" · feito hoje: "+feitoHoje.feitos+"/"+feitoHoje.total:"")+"</p>"
         +'<button type="button" class="btn block mt" data-aba-aluno="treinos">'+(feitoHoje?"Ver / corrigir treino":"Começar treino")+" "+icone("seta")+"</button>"
@@ -3113,8 +3254,9 @@ function renderiza(){const app=$("#app");
     $$("[data-ver-aluno]").forEach(b=>b.onclick=()=>{S.aba="alunos";S.alunoId=Number(b.dataset.verAluno);S.sub="resumo";renderiza();window.scrollTo(0,0);});
     $$("[data-editar-aluno]").forEach(b=>b.onclick=()=>modalAluno(alunoPorId(Number(b.dataset.editarAluno))));
     const novoAluno=$("#btn-novo-aluno");if(novoAluno)novoAluno.onclick=()=>modalAluno(null);
-    const busca=$("#busca-alunos");if(busca)busca.oninput=()=>{clearTimeout(busca._t);const valor=busca.value,pos=busca.selectionStart;
-      busca._t=setTimeout(()=>{S.busca=valor;renderiza();const novo=$("#busca-alunos");if(novo){novo.focus();novo.setSelectionRange(pos,pos);}},220);};
+    const ligaBusca=id=>{const busca=$(id);if(busca)busca.oninput=()=>{clearTimeout(busca._t);const valor=busca.value,pos=busca.selectionStart;
+      busca._t=setTimeout(()=>{S.busca=valor;renderiza();const novo=$(id);if(novo){novo.focus();novo.setSelectionRange(pos,pos);}},220);};};
+    ligaBusca("#busca-alunos");ligaBusca("#busca-painel");
     $$("[data-filtro-alunos]").forEach(b=>b.onclick=()=>{S.filtroAlunos=b.dataset.filtroAlunos;renderiza();});
     if(S.aba==="alunos"&&alunoFicha)ligaFichaAluno(alunoFicha);
     if(S.aba==="personais")ligaPersonais();
