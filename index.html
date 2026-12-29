@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- persoNaldo 2026-12-29-nomes-alunos: Jackson "Nomes de alunos cortados, colocar os icones abaixo do nome do aluno" — linha do aluno (Alunos + Painel) com nome inteiro sem reticencias, objetivo/personal/ultima avaliacao quebrando linha, selos legiveis e icones/acoes (WhatsApp, Ver ficha, Editar) em linha propria abaixo do nome, toque 44px, grade 320-411px. Base clone-layout-mfit intacta; funcionalidades/login/banco/regras intactos -->
+<!-- persoNaldo 2026-12-29-video-player: Jackson "O player nao esta reproduzindo o video" — botao Abrir video sempre visivel abaixo do player (fallback se Drive bloquear incorporacao) e dica de compartilhamento visivel; APK 1.9 liga cookies de terceiros e libera dominios do player no WebView. Base nomes-alunos intacta -->
+<!-- base anterior 2026-12-29-nomes-alunos: Jackson "Nomes de alunos cortados, colocar os icones abaixo do nome do aluno" — linha do aluno (Alunos + Painel) com nome inteiro sem reticencias, objetivo/personal/ultima avaliacao quebrando linha, selos legiveis e icones/acoes (WhatsApp, Ver ficha, Editar) em linha propria abaixo do nome, toque 44px, grade 320-411px. Base clone-layout-mfit intacta; funcionalidades/login/banco/regras intactos -->
 <!-- persoNaldo 2026-12-29-clone-layout-mfit: Jackson "Clona o layout e designer nos minimos detalhes" + "Organize a UI e UX" — recon da referencia (topo marinho largura toda, marca centralizada, avatar+nome+Editar Perfil, 4 circulos azuis iguais com badge vermelho, card branco sobreposto, titulo + botao escuro pequeno, busca so linha, lista avatar+nome+WhatsApp com divisorias) aplicado com marca/textos proprios; UI/UX organizado (grade, simetria, um destaque, toque 44px, acao so por botao, nav sem duplicar perfil). Sem marca/foto/texto da referencia, sem vendas/carteira/financeiro/premium/cadastro publico. Base layout-mfit, login limpo, lembrar logins, logo nova, sem sombras, sem menu lateral. Funcionalidades/login/banco/regras intactos -->
 <!-- base anterior 2026-12-29-layout-mfit: Jackson enviou imagem da MFIT Personal e mandou "Use o layout e designer como referencia" — topo azul suave arredondado com avatar+nome+Editar Perfil, atalhos circulares com badge de contagem real (chat/agenda), card branco principal de alunos ativos com botao pequeno de adicionar, busca limpa e lista avatar+nome+WhatsApp; Painel e Home do aluno na mesma arquitetura, lista de Alunos no mesmo respiro. Sem marca/texto da MFIT, sem saudacao vazia, sem Links de Vendas/Carteira/financeiro/premium/planos/cadastro publico. Base: sem-botao-novo, lembrar logins, cores suaves, logo nova, login limpo, sem sombras, sem menu lateral, fundo cinza bem claro. Funcionalidades/login/banco/regras intactos -->
 <!-- base anterior 2026-12-29-sem-botao-novo: Jackson mandou print da tela Alunos e disse "Botao novo fora de contexto remova" — removido o botao central elevado Novo da barra inferior da equipe (Novo aluno segue no botao da tela Alunos) e o central Treino do aluno normalizado: barra inferior so com itens iguais, simetricos, icone + nome, ativo em azul suave, sem circulo elevado. Base: lembrar logins + cores suaves, logo nova, login limpo, sem sombras, sem menu lateral, fundo cinza bem claro. Funcionalidades/login/banco/regras intactos -->
@@ -1620,7 +1621,8 @@ function modalVideo(nome,url){const embed=embedVideo(url);const u=analisaVideo(u
     +chip("auto","formatoAuto","Auto","automático")+chip("horizontal","formatoH","Horiz.","horizontal")+chip("vertical","formatoV","Vert.","vertical")+"</div>"
     +'<button type="button" class="video-tela" id="btn-video-tela-cheia" aria-label="Tela cheia" title="Tela cheia">'+icone("telaCheia")+"</button></div>"
     +'<p class="sr-only" id="video-formato" aria-live="polite"></p>'
-    +(ehDrive?'<p class="video-dica" id="video-dica-drive" hidden>Não abriu? Confira se o vídeo está compartilhado como “Qualquer pessoa com o link”.</p>':"");
+    +'<a class="btn ghost block mt" href="'+esc(u?u.href:url)+'" target="_blank" rel="noopener">'+icone("play")+" Abrir vídeo</a>"
+    +(ehDrive?'<p class="video-dica" id="video-dica-drive">Não reproduziu aqui? Toque em “Abrir vídeo”. Se pedir acesso, o arquivo precisa estar compartilhado no Drive como “Qualquer pessoa com o link”.</p>':"");
   const fundo=abreModal("Vídeo — "+nome,player);
   fundo.querySelector(".modal").classList.add("modal-video");
   const moldura=fundo.querySelector("#video-moldura");
@@ -1640,9 +1642,6 @@ function modalVideo(nome,url){const embed=embedVideo(url);const u=analisaVideo(u
     try{const p=pedir.call(alvo);if(p&&p.catch)p.catch(()=>aviso("Use o botão de tela cheia dentro do player."));}
     catch(e){aviso("Use o botão de tela cheia dentro do player.");}};
   aplica();
-  const iframeEl=moldura.querySelector("iframe");
-  if(ehDrive&&iframeEl){let carregou=false;iframeEl.addEventListener("load",()=>{carregou=true;});
-    setTimeout(()=>{const dica=fundo.querySelector("#video-dica-drive");if(!carregou&&dica&&document.body.contains(dica))dica.hidden=false;},8000);}
   const videoEl=moldura.querySelector("video");
   if(videoEl){
     const ler=()=>{if(videoEl.videoWidth&&videoEl.videoHeight){ratioDetectado=videoEl.videoWidth/videoEl.videoHeight;if(modo==="auto")aplica();else salvaFormatoVideo(url,{modo,ratio:ratioDetectado});}};
