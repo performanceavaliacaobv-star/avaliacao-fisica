@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- persoNaldo 2026-12-29-alinhamento-ui-ux: Jackson mandou print da tela Treinos do aluno e disse "Aplique ui e UX, estao desalinhadas" — grade do card de exercicio refeita (cabecalho icone+nome+prescricao+check do exercicio, acoes na mesma margem, carga em linha limpa com unidade, series em grade simetrica com check proporcional de 44px de toque e circulo de 30px), navegacao superior com item ativo visivel e fade de rolagem, botao central inferior com icone no circulo e nome abaixo; listas/formularios irmaos auditados pelo mesmo padrao. Base: sem sombras, sem menu lateral, fundo cinza bem claro, cores da logo. Funcionalidades/login/banco/regras intactos -->
+<!-- persoNaldo 2026-12-29-login-limpo: Jackson "Na tela login so as credenciais, lgdp e a logo O resto remove tudo" — app abre direto no login: so logo, escolha Equipe/Aluno, credenciais, Entrar e Privacidade (LGPD); sem headline, preview, faixa azul, Como entrar, Voltar ou texto explicativo. Base: alinhamento-ui-ux, sem sombras, sem menu lateral, fundo cinza bem claro, cores da logo. Funcionalidades/login/banco/regras intactos -->
+<!-- base anterior 2026-12-29-alinhamento-ui-ux: Jackson mandou print da tela Treinos do aluno e disse "Aplique ui e UX, estao desalinhadas" — grade do card de exercicio refeita (cabecalho icone+nome+prescricao+check do exercicio, acoes na mesma margem, carga em linha limpa com unidade, series em grade simetrica com check proporcional de 44px de toque e circulo de 30px), navegacao superior com item ativo visivel e fade de rolagem, botao central inferior com icone no circulo e nome abaixo; listas/formularios irmaos auditados pelo mesmo padrao. Base: sem sombras, sem menu lateral, fundo cinza bem claro, cores da logo. Funcionalidades/login/banco/regras intactos -->
 <!-- base anterior 2026-12-29-sem-sombra-sem-menu-fundo-claro: Jackson "Remova sombras e menu lateral" + "Usar fundo um cinza bem mais claro" — sem nenhuma sombra (elevacao so borda fina e camada de cor), sem menu lateral/gaveta em nenhuma largura (navegacao superior com todos os destinos + barra inferior no celular), fundo cinza bem mais claro #F5F7FA com cards brancos distinguiveis por borda; cores da logo azul/laranja e layout referencia wallet mantidos; funcionalidades/login/banco/regras intactos -->
 <html lang="pt-BR">
 <head>
@@ -623,6 +624,20 @@ summary{min-height:50px;display:flex;align-items:center;font-weight:700;cursor:p
   .nav-inferior .ponto{top:2px;right:calc(50% - 24px)}
 }
 @media print{.nav-inferior{display:none!important}.entrada::before,.login-wrap::before{display:none}}
+
+
+/* ---------- login limpo (2026-12-29, Jackson) ----------
+   So logo, credenciais e LGPD: sem faixa azul decorativa, sem
+   headline/preview/texto explicativo. Fundo cinza bem claro, card
+   branco sem sombra, so borda. */
+.login-wrap{align-items:center;background:var(--bg-app)}
+.login-wrap::before{display:none}
+.login-card{background:#fff;border:1px solid var(--border-subtle);border-radius:24px;
+  box-shadow:none;margin-top:0;width:min(100%,440px)}
+.login-logo{margin:0 auto 20px;border:none;padding:0;width:min(68vw,240px)}
+.login-card .abas{margin:0 0 20px}
+.login-lgpd{text-align:center;margin-top:14px}
+.login-esqueci{display:flex;justify-content:flex-end}
 
 /* ---------- alinhamento UI/UX (2026-12-29, print do Jackson) ----------
    Card de exercício em grade única: cabeçalho (ícone, nome/prescrição,
@@ -1440,40 +1455,9 @@ try{localStorage.removeItem("personaldo-tema");}catch(e){}
 
 /* ---------- entrada: splash e login ---------- */
 function htmlEntrada(){
-  if(S.entrada==="cadastro")return'<main class="login-wrap"><div class="login-card">'
-    +'<button type="button" class="linkbtn" data-entrada="splash">'+icone("voltar")+" Voltar</button>"
-    +'<div class="login-logo"><img alt="persoNaldo — Personal Trainer" src="'+LOGO+'"></div>'
-    +"<h1>Como entrar</h1>"
-    +'<p class="dim mt" >O cadastro é feito pelo seu personal, para seus dados ficarem protegidos.</p>'
-    +'<div class="empty mt2"><b>Peça ao seu personal para te cadastrar</b>Ele cadastra você no sistema e libera sua entrada com CPF e data de nascimento. Não há cadastro público.</div>'
-    +'<button type="button" class="btn block mt2" data-entrada-aluno>ÁREA DO ALUNO '+icone("seta")+"</button>"
-    +'<button type="button" class="btn soft block mt" data-entrada="login">Sou da equipe</button>'
-    +'<div style="text-align:center;margin-top:14px"><button type="button" class="linkbtn" data-privacidade>Privacidade (LGPD)</button></div>'
-    +"</div></main>";
-  if(S.entrada!=="login")return'<main class="entrada">'
-    +'<header class="entrada-topo"><div class="entrada-marca"><span class="logo-placa"><img alt="persoNaldo — Personal Trainer" src="'+LOGO+'"></span>'
-    +'<span><b>persoNaldo</b><small>PERSONAL TRAINER</small></span></div>'
-    +'<button type="button" class="btn" data-entrada="login">Entrar '+icone("seta")+"</button></header>"
-    +'<section class="entrada-hero"><div class="entrada-texto">'
-    +'<p class="kicker">Treino · Avaliação · Acompanhamento</p>'
-    +"<h1>O treino montado, executado e <em>acompanhado</em> num só lugar.</h1>"
-    +'<p class="sub">O personal monta o plano e avalia a evolução. O aluno treina, registra e conversa com o personal pelo mesmo sistema.</p>'
-    +'<div class="entrada-acoes"><button type="button" class="btn" data-entrada="login">Entrar '+icone("seta")+"</button>"
-    +'<button type="button" class="btn ghost" data-entrada="cadastro">Como entrar</button></div></div>'
-    +'<div class="preview" aria-hidden="true">'
-    +'<div class="pv pv-grande"><span class="ic">'+icone("halter")+"</span><b>Treino do dia</b>"
-    +'<p>Exercícios, séries, cargas e vídeo de execução.</p><div class="pv-linhas"><i></i><i></i><i></i></div></div>'
-    +'<div class="pv"><span class="ic">'+icone("grafico")+'</span><b>Avaliação física</b><p>Medidas, composição e evolução em fotos.</p></div>'
-    +'<div class="pv"><span class="ic">'+icone("calendario")+'</span><b>Agenda</b><p>Aulas, reavaliações e frequência.</p></div>'
-    +'<div class="pv"><span class="ic">'+icone("chat")+'</span><b>Chat</b><p>Conversa direta entre aluno e personal.</p></div>'
-    +'<div class="pv"><span class="ic">'+icone("maca")+'</span><b>Nutrição</b><p>Registro manual de refeições e água.</p></div>'
-    +"</div></section>"
-    +'<footer class="entrada-rodape"><span class="tiny">PERSONAL TRAINER</span>'
-    +'<button type="button" class="linkbtn" data-privacidade>'+icone("escudo")+" Privacidade (LGPD)</button></footer></main>";
   const aba=S.abaEntrada==="aluno"?"aluno":"equipe";let corpo="";
   if(S.instalado===false){
-    corpo='<p class="dim">Primeiro acesso: crie a conta do administrador para começar.</p>'
-      +'<form id="form-admin-inicial" class="grid mt">'
+    corpo='<form id="form-admin-inicial" class="grid">'
       +entrada("nome","Seu nome",'required maxlength="120" autocomplete="name" placeholder="Nome completo"')
       +campo("E-mail",'<span class="campo-icone"><span class="ic">'+icone("email")+'</span><input class="input" name="email" type="email" required autocomplete="email" placeholder="seu@email.com" aria-label="E-mail"></span>')
       +campo("Senha",'<span class="campo-icone"><span class="ic">'+icone("cadeado")+'</span><input class="input" name="senha" type="password" required minlength="6" autocomplete="new-password" placeholder="Mínimo 6 caracteres" aria-label="Senha"></span>')
@@ -1482,8 +1466,7 @@ function htmlEntrada(){
     corpo='<form id="form-equipe" class="grid" novalidate>'
       +campo("E-mail",'<span class="campo-icone"><span class="ic">'+icone("email")+'</span><input class="input" name="email" type="email" required autocomplete="email" placeholder="seu@email.com" aria-label="E-mail" aria-describedby="err-email"></span><span class="field-err" id="err-email"></span>')
       +campo("Senha",'<span class="campo-icone"><span class="ic">'+icone("cadeado")+'</span><input class="input" name="senha" type="password" required autocomplete="current-password" placeholder="Sua senha" aria-label="Senha" aria-describedby="err-senha" style="padding-right:56px"><button type="button" class="olho" id="btn-olho" aria-label="Mostrar ou ocultar a senha">'+icone("olho")+'</button></span><span class="field-err" id="err-senha"></span>')
-      +'<div class="spread"><label class="checkrow"><input type="checkbox" class="check" name="lembrar" checked> Lembrar de mim</label>'
-      +'<button type="button" class="linkbtn" id="btn-reset">Esqueci minha senha</button></div>'
+      +'<div class="login-esqueci"><button type="button" class="linkbtn" id="btn-reset">Esqueci minha senha</button></div>'
       +'<p class="err form-err" role="alert"></p>'
       +'<button class="btn block" type="submit">ENTRAR '+icone("seta")+"</button></form>";
   }else{
@@ -1491,17 +1474,14 @@ function htmlEntrada(){
       +campo("CPF (só números)",'<span class="campo-icone"><span class="ic">'+icone("id")+'</span><input class="input" name="cpf" inputmode="numeric" autocomplete="off" required placeholder="000.000.000-00" aria-label="CPF" aria-describedby="err-cpf"></span><span class="field-err" id="err-cpf"></span>')
       +campo("Data de nascimento (só números)",'<span class="campo-icone"><span class="ic">'+icone("calendario")+'</span><input class="input" name="nascimento" inputmode="numeric" autocomplete="off" required placeholder="DD/MM/AAAA" aria-label="Data de nascimento" aria-describedby="err-nasc"></span><span class="field-err" id="err-nasc"></span>')
       +'<p class="err form-err" role="alert"></p>'
-      +'<button class="btn block" type="submit">ENTRAR '+icone("seta")+"</button>"
-      +'<p class="tiny dim" style="text-align:center">Ainda não tem acesso? Peça ao seu personal para te cadastrar.</p></form>';
+      +'<button class="btn block" type="submit">ENTRAR '+icone("seta")+"</button></form>";
   }
   return'<main class="login-wrap"><div class="login-card">'
-    +'<button type="button" class="linkbtn" data-entrada="splash">'+icone("voltar")+" Voltar</button>"
     +'<div class="login-logo"><img alt="persoNaldo — Personal Trainer" src="'+LOGO+'"></div>'
-    +'<h1>Entrar</h1>'
     +(S.instalado===false?"":'<div class="abas" role="tablist"><button type="button" role="tab" data-aba-entrada="equipe" class="'+(aba==="equipe"?"on":"")+'">Equipe</button>'
       +'<button type="button" role="tab" data-aba-entrada="aluno" class="'+(aba==="aluno"?"on":"")+'">Aluno</button></div>')
     +corpo
-    +'<div style="text-align:center;margin-top:16px"><button type="button" class="linkbtn" data-privacidade>'+icone("escudo")+" Privacidade (LGPD)</button></div>"
+    +'<div class="login-lgpd"><button type="button" class="linkbtn" data-privacidade>'+icone("escudo")+" Privacidade (LGPD)</button></div>"
     +"</div></main>";}
 function erroCampo(form,nome,msg){const input=form.querySelector('[name="'+nome+'"]');
   const caixa=form.querySelector("#err-"+(nome==="nascimento"?"nasc":nome));
@@ -1509,9 +1489,7 @@ function erroCampo(form,nome,msg){const input=form.querySelector('[name="'+nome+
   if(caixa){caixa.textContent=msg||"";caixa.classList.toggle("show",!!msg);}
   return!msg;}
 function ligaEntrada(){
-  $$("[data-entrada]").forEach(b=>b.onclick=()=>{S.entrada=b.dataset.entrada;renderiza();});
   $$("[data-aba-entrada]").forEach(b=>b.onclick=()=>{S.abaEntrada=b.dataset.abaEntrada;renderiza();});
-  const btnAluno=$("[data-entrada-aluno]");if(btnAluno)btnAluno.onclick=()=>{S.entrada="login";S.abaEntrada="aluno";renderiza();};
   $$("[data-privacidade]").forEach(b=>b.onclick=modalPrivacidade);
   const olho=$("#btn-olho");if(olho)olho.onclick=()=>{const i=$('input[name="senha"]');if(i)i.type=i.type==="password"?"text":"password";};
   const reset=$("#btn-reset");if(reset)reset.onclick=async()=>{const email=($('input[name="email"]')||{}).value||"";
@@ -1523,7 +1501,7 @@ function ligaEntrada(){
     let ok=erroCampo(fe,"email",email?"":"Informe seu e-mail.");
     ok=erroCampo(fe,"senha",senha?"":"Informe sua senha.")&&ok;if(!ok)return;
     const btn=fe.querySelector('button[type="submit"]');btn.disabled=true;btn.textContent="Entrando…";
-    try{if(!DEMO&&window.firebase)await auth.setPersistence(fd.get("lembrar")?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION);
+    try{if(!DEMO&&window.firebase)await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
       await comPrazo(auth.signInWithEmailAndPassword(email,senha),20000,"O login demorou demais. Confira a internet e tente de novo.");
       if(document.activeElement)document.activeElement.blur();}
     catch(err){fe.querySelector(".form-err").textContent=erroAmigavel(err);btn.disabled=false;btn.innerHTML="ENTRAR "+icone("seta");}};
