@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- persoNaldo 2026-12-29-video-player: Jackson "O player nao esta reproduzindo o video" — botao Abrir video sempre visivel abaixo do player (fallback se Drive bloquear incorporacao) e dica de compartilhamento visivel; APK 1.9 liga cookies de terceiros e libera dominios do player no WebView. Base nomes-alunos intacta -->
+<!-- persoNaldo 2026-12-29-video-controles-compactos: Jackson "Teria como esses botoes e barra de progresso ocupar um pequeno espaco do video?" — iframe do player renderizado em largura virtual ~680px (layout compacto) e escalado para o quadro; controles viram barrinha fina na base, sem cobrir o exercicio. Base video-player intacta -->
+<!-- base anterior 2026-12-29-video-player: Jackson "O player nao esta reproduzindo o video" — botao Abrir video sempre visivel abaixo do player (fallback se Drive bloquear incorporacao) e dica de compartilhamento visivel; APK 1.9 liga cookies de terceiros e libera dominios do player no WebView. Base nomes-alunos intacta -->
 <!-- base anterior 2026-12-29-nomes-alunos: Jackson "Nomes de alunos cortados, colocar os icones abaixo do nome do aluno" — linha do aluno (Alunos + Painel) com nome inteiro sem reticencias, objetivo/personal/ultima avaliacao quebrando linha, selos legiveis e icones/acoes (WhatsApp, Ver ficha, Editar) em linha propria abaixo do nome, toque 44px, grade 320-411px. Base clone-layout-mfit intacta; funcionalidades/login/banco/regras intactos -->
 <!-- persoNaldo 2026-12-29-clone-layout-mfit: Jackson "Clona o layout e designer nos minimos detalhes" + "Organize a UI e UX" — recon da referencia (topo marinho largura toda, marca centralizada, avatar+nome+Editar Perfil, 4 circulos azuis iguais com badge vermelho, card branco sobreposto, titulo + botao escuro pequeno, busca so linha, lista avatar+nome+WhatsApp com divisorias) aplicado com marca/textos proprios; UI/UX organizado (grade, simetria, um destaque, toque 44px, acao so por botao, nav sem duplicar perfil). Sem marca/foto/texto da referencia, sem vendas/carteira/financeiro/premium/cadastro publico. Base layout-mfit, login limpo, lembrar logins, logo nova, sem sombras, sem menu lateral. Funcionalidades/login/banco/regras intactos -->
 <!-- base anterior 2026-12-29-layout-mfit: Jackson enviou imagem da MFIT Personal e mandou "Use o layout e designer como referencia" — topo azul suave arredondado com avatar+nome+Editar Perfil, atalhos circulares com badge de contagem real (chat/agenda), card branco principal de alunos ativos com botao pequeno de adicionar, busca limpa e lista avatar+nome+WhatsApp; Painel e Home do aluno na mesma arquitetura, lista de Alunos no mesmo respiro. Sem marca/texto da MFIT, sem saudacao vazia, sem Links de Vendas/Carteira/financeiro/premium/planos/cadastro publico. Base: sem-botao-novo, lembrar logins, cores suaves, logo nova, login limpo, sem sombras, sem menu lateral, fundo cinza bem claro. Funcionalidades/login/banco/regras intactos -->
@@ -450,9 +451,15 @@ figure{margin:0}figcaption{font-size:12.5px;color:var(--text-secondary);margin-t
 
 /* ---------- vídeo ---------- */
 .video-palco{display:flex;justify-content:center}
-.video-moldura{background:#000;border-radius:16px;overflow:hidden;width:100%;aspect-ratio:4/3;
+.video-moldura{--escala-player:.55;position:relative;background:#000;border-radius:16px;overflow:hidden;width:100%;aspect-ratio:4/3;
   max-height:min(74dvh,calc(100dvh - 164px));transition:width .35s ease}
-.video-moldura iframe,.video-moldura video{width:100%;height:100%;border:0;display:block}
+/* Controles compactos: o iframe nasce em largura virtual maior (layout
+   compacto do player) e e escalado para o quadro; botoes e progresso
+   ocupam so uma barrinha fina na base, sem cobrir o exercicio. */
+.video-moldura iframe{position:absolute;inset:0;border:0;display:block;
+  width:calc(100%/var(--escala-player,1));height:calc(100%/var(--escala-player,1));
+  transform:scale(var(--escala-player,1));transform-origin:0 0}
+.video-moldura video{width:100%;height:100%;border:0;display:block}
 .video-moldura:fullscreen{width:100%;height:100%;max-height:none;border-radius:0}
 .video-barra{display:flex;align-items:center;gap:8px;margin-top:9px}
 .video-seg{display:flex;flex:1 1 auto;min-width:0;background:var(--bg-inset);
@@ -1588,6 +1595,13 @@ function aplicaProporcaoVideo(moldura,ratio){
   moldura.style.aspectRatio=String(r);
   moldura.style.width="min(100%, calc(min(74dvh, calc(100dvh - 164px)) * "+r+"))";
   moldura.dataset.ratio=String(r);}
+function ajustaEscalaPlayer(moldura){
+  const iframe=moldura.querySelector("iframe");if(!iframe)return;
+  const largura=moldura.clientWidth;if(!largura)return;
+  /* Largura virtual alvo ~680px: nela o player do Drive/YouTube usa a
+     barra compacta de desktop. Escala = quadro/virtual, nunca amplia. */
+  const escala=Math.min(1,largura/680);
+  moldura.style.setProperty("--escala-player",String(Math.round(escala*1000)/1000));}
 function detectaProporcaoVideo(embed,url,cb){
   let feito=false;const fim=r=>{if(!feito){feito=true;cb(r&&isFinite(r)&&r>0?r:null);}};
   setTimeout(()=>fim(null),6000);
@@ -1633,15 +1647,19 @@ function modalVideo(nome,url){const embed=embedVideo(url);const u=analisaVideo(u
     else if(modo==="vertical"){aplicaProporcaoVideo(moldura,9/16);rotulo.textContent="Formato: vertical (9:16)";}
     else if(ratioDetectado){aplicaProporcaoVideo(moldura,ratioDetectado);rotulo.textContent="Formato automático: "+rotuloFormato(ratioDetectado).replace("Vídeo ","");}
     else{aplicaProporcaoVideo(moldura,4/3);rotulo.textContent="Ajustando o formato do vídeo…";}
-    salvaFormatoVideo(url,{modo,ratio:ratioDetectado});}
+    salvaFormatoVideo(url,{modo,ratio:ratioDetectado});
+    requestAnimationFrame(()=>ajustaEscalaPlayer(moldura));}
   fundo.querySelectorAll("[data-formato]").forEach(b=>{b.onclick=()=>{modo=b.dataset.formato;aplica();};});
   fundo.querySelector("#btn-video-tela-cheia").onclick=()=>{
-    const alvo=moldura.querySelector("video,iframe")||moldura;
+    const alvo=moldura.querySelector("video")||moldura;
     const pedir=(alvo.requestFullscreen||alvo.webkitRequestFullscreen||moldura.requestFullscreen);
     if(!pedir){aviso("Use o botão de tela cheia dentro do player.");return;}
     try{const p=pedir.call(alvo);if(p&&p.catch)p.catch(()=>aviso("Use o botão de tela cheia dentro do player."));}
     catch(e){aviso("Use o botão de tela cheia dentro do player.");}};
   aplica();
+  if(window.ResizeObserver)new ResizeObserver(()=>ajustaEscalaPlayer(moldura)).observe(moldura);
+  window.addEventListener("resize",()=>ajustaEscalaPlayer(moldura));
+  document.addEventListener("fullscreenchange",()=>setTimeout(()=>ajustaEscalaPlayer(moldura),60));
   const videoEl=moldura.querySelector("video");
   if(videoEl){
     const ler=()=>{if(videoEl.videoWidth&&videoEl.videoHeight){ratioDetectado=videoEl.videoWidth/videoEl.videoHeight;if(modo==="auto")aplica();else salvaFormatoVideo(url,{modo,ratio:ratioDetectado});}};
