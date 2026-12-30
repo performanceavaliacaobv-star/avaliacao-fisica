@@ -1560,6 +1560,123 @@ body{background:#F3F5F9}
   .logo-topo{height:80px}
   .logo-topo img{height:72px;max-width:min(90vw,calc(100vw - 106px))}
   .logo-topo .faixa-curva{flex-basis:96px;width:96px;height:72px}}
+
+/* ---------- reduzir tamanhos um pouco (2026-12-30) ----------
+   Jackson: "Reduzir um pouco os tamanhos dos elementos, texto,
+   Cards e icones". Reducao proporcional de ~10-15% no sistema
+   inteiro: texto 1-2px menor (corpo >=13px, rotulo >=11px),
+   cards com respiro/margens menores, icones menores no desenho
+   com area de toque sempre >=48px, botoes/busca/selos/avatar
+   mais compactos. A logo do header NAO reduz: fica no tamanho
+   ampliado de 150% que ele pediu. Design, cores, funcoes e
+   regras intactos; nome inteiro, sem quebra no meio da palavra. */
+body{font-size:14.5px;line-height:1.5}
+h1{font-size:clamp(23px,4vw,33px)}
+h2{font-size:clamp(18px,2.4vw,22px)}
+h3{font-size:15.5px}
+.small{font-size:13px}.tiny{font-size:12px}
+.mt{margin-top:12px}.mt2{margin-top:20px}
+.row{gap:10px}.spread{gap:10px}
+.grid{gap:12px}
+.bento{gap:15px}
+.card,.card-principal{padding:17px clamp(14px,2.2vw,20px);border-radius:20px}
+.card.destaque h1{font-size:clamp(27px,4.6vw,40px)}
+.empty{padding:22px 17px}.empty b{font-size:15px}
+.btn{min-height:48px;padding:10px 20px;font-size:14px;gap:7px}
+.btn.small{font-size:13.5px;padding:8px 15px}
+.btn svg,.iconbtn svg{width:18px;height:18px}
+.linkbtn{font-size:14px;padding:8px 10px}
+.linkbtn svg{width:16px;height:16px}
+.badge{padding:3px 9px;font-size:11.5px;gap:4px}
+.avatar{width:48px;height:48px;min-width:48px;font-size:16px;border-radius:14px}
+.avatar.lg{width:64px;height:64px;min-width:64px;font-size:21px;border-radius:18px}
+.stat .ic{width:40px;height:40px;border-radius:12px;margin-bottom:8px}
+.stat .ic svg{width:21px;height:21px}
+.stat .n{font-size:clamp(27px,4.2vw,37px)}
+.stat .l{font-size:12px}
+table{font-size:13.5px}
+td,th{padding:8px 7px}
+.chips{gap:7px}
+.chips button{padding:8px 15px;font-size:13.5px}
+label.f{font-size:13.5px}
+label.f>span:first-child{margin-bottom:6px}
+.input{min-height:50px;padding:11px 14px;font-size:15px}
+textarea.input{min-height:72px}
+.checkrow{font-size:14px;gap:9px}
+.err{font-size:13.5px}.field-err{font-size:13px}
+.acao-rapida{min-height:104px;padding:15px;font-size:15px;gap:6px}
+.acao-rapida .ic{width:40px;height:40px;border-radius:12px}
+.acao-rapida .ic svg{width:21px;height:21px}
+.acao-rapida small{font-size:13px}
+.data-selo{width:58px;min-width:58px;padding:8px 4px;border-radius:14px}
+.data-selo b{font-size:20px}
+.arquivo-thumb{width:56px;height:56px;min-width:56px}
+.arquivo-thumb svg{width:27px;height:27px}
+.balao{padding:10px 14px;font-size:14.5px;border-radius:16px}
+.balao .hora{font-size:11.5px}
+.chat-enviar textarea{min-height:50px}
+.ex-linha{gap:11px;padding:13px}
+.thumb{width:50px;height:50px;min-width:50px;border-radius:14px}
+.thumb svg{width:25px;height:25px}
+.medalha{padding:17px 12px}
+.medalha .ic{width:52px;height:52px;border-radius:16px}
+.medalha .ic svg{width:27px;height:27px}
+.treino-hoje .nome-treino{font-size:clamp(23px,5.8vw,30px)}
+.treino-hoje .detalhe-treino{font-size:13.5px}
+.btn-iniciar-treino{min-height:54px;font-size:15.5px;margin-top:14px}
+.btn-iniciar-treino svg{width:21px;height:21px}
+.metricas-rolavel .stat{padding:15px}
+.metricas-rolavel .stat .n{font-size:clamp(30px,8vw,37px)}
+.metricas-rolavel .stat-data .n{font-size:clamp(23px,6.4vw,28px)}
+.metricas-duas{gap:10px}
+.metricas-duas .stat{padding:14px}
+.metricas-duas .stat .n{font-size:clamp(25px,7.2vw,32px)}
+.modal{padding:19px 17px calc(19px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0}
+.modal-cab{margin-bottom:15px}
+.notice{padding:13px 16px}
+summary{min-height:48px}
+details{padding:5px 14px;border-radius:14px}
+.login-card{padding:clamp(20px,3.6vw,30px);border-radius:22px}
+.login-card h1{font-size:clamp(25px,4.6vw,32px)}
+.abas button{min-height:48px;font-size:14px}
+.btn-upload{min-height:50px;padding:11px 16px;font-size:14px}
+.btn-upload svg{width:19px;height:19px}
+/* atalhos do topo: circulo e icone menores, toque continua largo */
+.caixa-azul-fixa .atalhos-simples{margin-top:14px}
+.caixa-azul-fixa .atalho-circular{min-height:84px;gap:7px;font-size:12.5px}
+.caixa-azul-fixa .atalho-circular .circulo{width:50px;height:50px;min-width:50px}
+.caixa-azul-fixa .atalho-circular .circulo svg{width:24px;height:24px}
+@media(max-width:380px){
+  .caixa-azul-fixa .atalho-circular{min-height:80px}
+  .caixa-azul-fixa .atalho-circular .circulo{width:48px;height:48px;min-width:48px}}
+/* Resumo do dia mais compacto, rotulo sem quebrar no meio */
+.resumo-dia{gap:8px}
+.resumo-dia .num{padding:11px 10px;min-height:92px;border-radius:15px}
+.resumo-dia .num .num-ic svg{width:18px;height:18px}
+.resumo-dia .num b{font-size:23px}
+.resumo-dia .num>span{margin-top:6px;font-size:clamp(10px,2.8vw,12px)}
+@media(max-width:640px){.resumo-dia{gap:7px}
+  .resumo-dia .num{padding:10px 7px;min-height:88px}
+  .resumo-dia .num b{font-size:20px}}
+/* Alunos Ativos mais compacto */
+.btn-adicionar{padding:0 15px;font-size:14px;border-radius:13px}
+.busca-limpa{margin-top:12px}
+.busca-limpa::before{left:14px;width:18px;height:18px}
+.busca-limpa .input{min-height:48px;padding:11px 14px 11px 42px;font-size:14px;border-radius:15px}
+.linha-aluno{gap:12px;grid-template-columns:50px minmax(0,1fr)}
+.linha-aluno.com-selecao{grid-template-columns:48px 50px minmax(0,1fr)}
+.linha-aluno .avatar{width:50px;height:50px;min-width:50px;font-size:17px}
+.linha-aluno .quem b{font-size:15px}
+.linha-aluno .quem p{font-size:12px}
+.linha-aluno .acoes-linha{gap:8px}
+.linha-aluno .acoes-linha .btn-whats,.linha-aluno .acoes-linha .btn-ficha{height:48px;min-height:48px;font-size:13.5px;border-radius:13px}
+.linha-aluno .acoes-linha .btn-whats svg{width:17px;height:17px}
+.data-reavaliacao svg{width:16px;height:16px}
+.linha-reavaliacao{padding:10px 2px}
+/* menu inferior mais compacto, toque >=48px */
+.nav-inferior{padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+.nav-inferior button{min-height:50px;font-size:11.5px;gap:2px;padding:5px 2px;border-radius:17px}
+.nav-inferior button svg{width:21px;height:21px}
 </style>
 </head>
 <body>
