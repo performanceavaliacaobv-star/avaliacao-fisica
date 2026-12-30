@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- persoNaldo 2026-12-30-sem-topo-menu-fixo (LOCAL, nao publicado): Jackson mandou print e pediu "Remover menu superior e topo, colocar o botao de sair na mesma linha do usuario do lado direito, remover logo" + "Fixar o menu novo" — telas logadas sem topo/logo/menu superior; Sair (icone 48px) a direita na linha avatar+nome+Editar Perfil (Painel/Home, selo offline mantido); menu inferior FIXO em todas as larguras (celular largura toda, computador centralizado max 640px), respiro inferior no conteudo, safe-area; logo segue no login/favicon/relatorio. Base simplificado publicada 0fdb507, regras 2026-12-29.3 intactas -->
+<!-- persoNaldo 2026-12-30-barra-azul-cheia (LOCAL, nao publicado): Jackson mandou print e pediu "A barra azul pode pegar 100% das laterais e ficar zerada com o topo, remover essa linha laranja na caixa de treino" — barra azul do usuario (Home aluno/Painel equipe) sem margem lateral nem respiro superior, cantos superiores retos e inferiores arredondados, no computador 100% da largura do conteudo centralizado; filete laranja vertical removido do card Treino de hoje (botao laranja mantido). Base sem-topo-menu-fixo publicada fa31a2f, regras 2026-12-29.3 intactas -->
+<!-- base anterior 2026-12-30-sem-topo-menu-fixo (publicado fa31a2f): Jackson mandou print e pediu "Remover menu superior e topo, colocar o botao de sair na mesma linha do usuario do lado direito, remover logo" + "Fixar o menu novo" — telas logadas sem topo/logo/menu superior; Sair (icone 48px) a direita na linha avatar+nome+Editar Perfil (Painel/Home, selo offline mantido); menu inferior FIXO em todas as larguras (celular largura toda, computador centralizado max 640px), respiro inferior no conteudo, safe-area; logo segue no login/favicon/relatorio. Base simplificado publicada 0fdb507, regras 2026-12-29.3 intactas -->
 <!-- base anterior 2026-12-30-simplificado (publicado 0fdb507): Jackson "Muita informacao na tela, simplifique" — Home do aluno so topo limpo + Treino de hoje + 3 atalhos essenciais e Ver mais + 2 numeros; Painel com resumo do dia enxuto, listas curtas com Ver todos e Ver mais para o resto; Alunos com checkbox so no modo Selecionar. Nenhuma funcao removida (grafico/metricas extras em Progresso). Base layout-gemini publicada a67df52, regras 2026-12-29.3 intactas -->
 <!-- base anterior 2026-12-29-layout-gemini (publicado a67df52): visual aprovado pelo Jackson — treino de hoje em destaque com filete laranja e botao iniciar grande, selo offline junto ao avatar (faixa explicativa mantida), atalhos circulares deslizantes com indicacao, metricas do aluno em carrossel no celular/grade no desktop, selecao em lote na lista de alunos com barra de contagem e Enviar dica (feed existente; sem financeiro, sem excluir em lote), hierarquia do card do aluno (nome inteiro, WhatsApp/Ver ficha visiveis, tres pontos so secundario), carregando/sem clique duplo completado e toque minimo 48px/respiro 8px. Sem sombras, sem menu lateral, degrade so mesma cor, viewport sem zoom intacto, regras 2026-12-29.3 intactas -->
 <!-- persoNaldo 2026-12-29-melhorias: paginacao visual (alunos/historico/chat) com busca e contadores sobre a lista completa, faixa offline/sincronizado, atalho treino esquecido na Home, lembrete de reavaliacao (<=7d/vencida) e regras 2026-12-29.3 (fila offline ate 7 dias, so o proprio aluno). Base sem-zoom intacta -->
@@ -1126,6 +1127,21 @@ input[type="checkbox"].check{flex:none}
   .conteudo{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 }
 @media print{.nav-inferior,.btn-sair-usuario{display:none!important}.conteudo{padding-bottom:28px}}
+/* ---------- barra azul cheia + sem filete laranja (2026-12-30) ----------
+   Jackson: "A barra azul pode pegar 100% das laterais e ficar zerada
+   com o topo, remover essa linha laranja na caixa de treino".
+   Margens negativas cancelam exatamente o respiro do .conteudo
+   (topo 14px+safe-area, laterais clamp(14px,3vw,32px)): no celular
+   encosta nas bordas e no topo; no computador acompanha 100% da
+   largura do conteudo centralizado. Cantos superiores retos,
+   inferiores arredondados. Com faixa offline acima, ela nao sobe
+   por cima do aviso. */
+.topo-mfit{margin:calc(-14px - env(safe-area-inset-top)) calc(-1*clamp(14px,3vw,32px)) 0;
+  border-radius:0 0 26px 26px;
+  padding:calc(22px + env(safe-area-inset-top)) clamp(18px,3vw,32px) 46px}
+.faixa-offline+.bento .topo-mfit{margin-top:0;padding-top:22px}
+.treino-hoje{border-left:none}
+@media print{.topo-mfit{margin:0;padding:0;border-radius:0}}
 </style>
 </head>
 <body>
