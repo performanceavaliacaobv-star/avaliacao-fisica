@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- persoNaldo 2026-12-30-logo-editavel (LOCAL, nao publicado): Jackson "Em configuracoes a logo precisa ser editavel, com botao de upload" — Configuracoes (so administrador) com previa, upload no tema (Enviar/Trocar logo), compressao/redimensionamento no aparelho preservando transparencia quando possivel, limite seguro e Voltar a logo padrao com confirmacao. Logo guardada em imagens/logo (Firestore), leitura publica so desse documento para valer tambem no login, escrita/exclusao so administrador; regras 2026-12-30.1 preparadas para publicar junto. Cache local, leitura remota uma vez por abertura, aplicada na abertura/login/relatorio/favicon/configuracoes. Base sem-editar-perfil local/em publicacao -->
+<!-- persoNaldo 2026-12-30-icone-logo-automatico (LOCAL, nao publicado): Jackson "Quando eu trocar a logo do sistema teria como atualizar a do icone automatico" — ao salvar/trocar/voltar a logo padrao, favicon, apple-touch-icon e manifest PWA dinamico (icones quadrados 192/512 gerados da logo atual, fundo branco ou azul-marinho conforme contraste, sem distorcer/cortar) atualizam sozinhos; atalho novo na tela inicial ja pega o icone novo. Limite registrado na tela: icone do APK ja instalado e atalho antigo nao mudam sozinhos (Android fixa na instalacao) — so APK novo ou remover e adicionar o atalho de novo. Base logo-editavel commitada 88a70e44, regras 2026-12-30.1 sem mudanca -->
+<!-- base anterior 2026-12-30-logo-editavel: Jackson "Em configuracoes a logo precisa ser editavel, com botao de upload" — Configuracoes (so administrador) com previa, upload no tema (Enviar/Trocar logo), compressao/redimensionamento no aparelho preservando transparencia quando possivel, limite seguro e Voltar a logo padrao com confirmacao. Logo guardada em imagens/logo (Firestore), leitura publica so desse documento para valer tambem no login, escrita/exclusao so administrador; regras 2026-12-30.1 preparadas para publicar junto. Cache local, leitura remota uma vez por abertura, aplicada na abertura/login/relatorio/favicon/configuracoes. Base sem-editar-perfil local/em publicacao -->
 <!-- base anterior 2026-12-30-sem-editar-perfil-topo (LOCAL, nao publicado): Jackson "Remover editar perfil no topo de usuario" — barra fixa do usuario so com avatar + nome inteiro (sem cortar) a esquerda e Sair a direita, em todas as telas logadas (aluno e equipe); funcao mantida fora do topo: aluno pelo Perfil do menu inferior, administrador em Ver mais > Personais > Editar/Foto no proprio card (senha em Configuracoes). Base reavaliacoes-organizadas local/em publicacao, regras 2026-12-29.3 intactas -->
 <!-- base anterior 2026-12-30-reavaliacoes-organizadas (LOCAL, nao publicado): Jackson mandou print do Painel e pediu "Em proximas avaliacoes texto cortado e fora de lugar, organize" — lista de Proximas reavaliacoes sem tabela apertada: nome inteiro (quebra so entre palavras), data inteira numa linha e selo inteiro numa linha; no celular nome em cima e data a esquerda/selo a direita embaixo, no computador nome a esquerda e data+selo alinhados a direita. Mesmo padrao nas listas irmas: selo nunca quebra no meio, data marcada nao quebra, celula de tabela quebra entre palavras. Base ux-ui publicada 8739dba, regras 2026-12-29.3 intactas -->
 <!-- base anterior 2026-12-30-ux-ui (publicado 8739dba): Jackson "Aplique UX e UX" (UX+UI, skills ux_design/ui_design/ui_ux_pro_max) — aviso de sucesso com icone some sozinho e aviso de erro fica ate fechar (botao 48px); validacao em portugues junto do campo ao sair e ao enviar nos modais (foco no primeiro erro, sem apagar o digitado); teclado certo com enterkeyhint e sem autocorrecao em e-mail/CPF/senha/link; toque minimo 48px nos botoes de 44px; fonte minima 12px; foco visivel branco sobre a caixa azul; scroll-margin sob as barras fixas. Decisoes literais intactas (caixa azul fixa toda pagina mesma cor, cantos retos, respiro, menu inferior fixo, Sair a direita, simplificacao, upload no tema, sem sombras, tela presa sem zoom). Base caixa-azul-todas publicada fc19b8e, regras 2026-12-29.3 intactas -->
@@ -34,6 +35,11 @@
 <meta name="description" content="persoNaldo — Personal Trainer. Treino, avaliação física, frequência, chat e nutrição manual do aluno.">
 <title>persoNaldo — Personal Trainer</title>
 <link id="favicon-personaldo" rel="icon" type="image/png" href="data:image/png;base64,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">
+<link id="apple-touch-personaldo" rel="apple-touch-icon" sizes="180x180" href="">
+<link id="manifest-personaldo" rel="manifest" href="">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="persoNaldo">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* persoNaldo — DESIGN EDITORIAL BENTO + CORES DA LOGO (Jackson, 2026-12-29:
@@ -1404,8 +1410,88 @@ let logoRemotaCarregada = false;
 const logoAtual = () => logoPersonalizadaUrl || LOGO;
 function aplicaLogoNaTela(){
   document.querySelectorAll("img[data-logo-atual]").forEach(img=>{img.src=logoAtual();});
+  atualizaIconesDaLogo();}
+
+/* ---------- ícone automático a partir da logo ----------
+   Trocar a logo atualiza favicon, apple-touch-icon e o manifest PWA
+   (ícones quadrados gerados da logo atual), para atalho novo na tela
+   inicial já nascer com o ícone novo. Limite do Android: ícone do APK
+   já instalado e atalho antigo NÃO mudam sozinhos. */
+let iconeLogoToken=0,manifestLogoUrl=null;
+function fundoDoIcone(img){
+  try{
+    const c=document.createElement("canvas");c.width=48;c.height=48;
+    const x=c.getContext("2d");x.drawImage(img,0,0,48,48);
+    const d=x.getImageData(0,0,48,48).data;
+    const canto=i=>[d[i],d[i+1],d[i+2],d[i+3]];
+    const cantos=[canto(0),canto(47*4),canto(47*48*4),canto((47*48+47)*4)];
+    const opacos=cantos.filter(q=>q[3]>200);
+    if(opacos.length>=3){
+      const m=[0,1,2].map(k=>Math.round(opacos.reduce((a,q)=>a+q[k],0)/opacos.length));
+      const perto=opacos.every(q=>Math.abs(q[0]-m[0])+Math.abs(q[1]-m[1])+Math.abs(q[2]-m[2])<90);
+      if(perto)return "rgb("+m[0]+","+m[1]+","+m[2]+")";}
+    let soma=0,conta=0;
+    for(let i=0;i<d.length;i+=16){if(d[i+3]>128){soma+=0.2126*d[i]+0.7152*d[i+1]+0.0722*d[i+2];conta++;}}
+    const lum=conta?soma/conta:0;
+    return lum>170?"#122A47":"#FFFFFF";
+  }catch(e){return "#FFFFFF";}}
+function iconeQuadrado(img,tamanho,fundo){
+  const c=document.createElement("canvas");c.width=tamanho;c.height=tamanho;
+  const x=c.getContext("2d");
+  x.fillStyle=fundo;x.fillRect(0,0,tamanho,tamanho);
+  const respiro=Math.round(tamanho*0.11),area=tamanho-respiro*2;
+  const esc=Math.min(area/img.naturalWidth,area/img.naturalHeight);
+  const w=Math.round(img.naturalWidth*esc),h=Math.round(img.naturalHeight*esc);
+  x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";
+  x.drawImage(img,Math.round((tamanho-w)/2),Math.round((tamanho-h)/2),w,h);
+  return c.toDataURL("image/png");}
+function aplicaIconesGerados(icone192,icone512,icone180){
   const fav=document.getElementById("favicon-personaldo");
-  if(fav)fav.href=logoPersonalizadaUrl || faviconPadrao || LOGO;}
+  if(fav)fav.href=icone192;
+  const apple=document.getElementById("apple-touch-personaldo");
+  if(apple)apple.href=icone180;
+  const man=document.getElementById("manifest-personaldo");
+  if(man){
+    const base=location.href.split(/[?#]/)[0];
+    const escopo=base.slice(0,base.lastIndexOf("/")+1);
+    const manifest={name:"persoNaldo — Personal Trainer",short_name:"persoNaldo",
+      description:"Treino, avaliação física, frequência, chat e nutrição do aluno.",
+      lang:"pt-BR",start_url:base,scope:escopo,display:"standalone",
+      orientation:"portrait",theme_color:"#122A47",background_color:"#122A47",
+      icons:[
+        {src:icone192,sizes:"192x192",type:"image/png",purpose:"any"},
+        {src:icone512,sizes:"512x512",type:"image/png",purpose:"any"},
+        {src:icone512,sizes:"512x512",type:"image/png",purpose:"maskable"}]};
+    try{
+      const texto=JSON.stringify(manifest);
+      let nova=null;
+      try{nova=URL.createObjectURL(new Blob([texto],{type:"application/manifest+json"}));}
+      catch(e){nova="data:application/manifest+json;base64,"
+        +btoa(unescape(encodeURIComponent(texto)));}
+      man.href=nova;
+      if(manifestLogoUrl&&manifestLogoUrl.indexOf("blob:")===0)URL.revokeObjectURL(manifestLogoUrl);
+      manifestLogoUrl=nova;
+    }catch(e){/* sem manifest dinâmico, favicon/apple já valem */}}}
+function atualizaIconesDaLogo(){
+  const token=++iconeLogoToken,url=logoAtual();
+  /* Troca imediata com a própria logo; o ícone quadrado gerado
+     substitui logo em seguida, quando a imagem carregar. */
+  aplicaIconesGerados(logoPersonalizadaUrl||faviconPadrao||url,url,url);
+  const img=new Image();
+  img.onload=()=>{
+    if(token!==iconeLogoToken)return;
+    try{
+      const fundo=fundoDoIcone(img);
+      aplicaIconesGerados(iconeQuadrado(img,192,fundo),
+        iconeQuadrado(img,512,fundo),iconeQuadrado(img,180,fundo));
+    }catch(e){
+      /* canvas indisponível: usa a logo direto nos ícones */
+      aplicaIconesGerados(url,url,url);}};
+  img.onerror=()=>{
+    if(token!==iconeLogoToken)return;
+    const fav=document.getElementById("favicon-personaldo");
+    if(fav)fav.href=logoPersonalizadaUrl || faviconPadrao || LOGO;};
+  img.src=url;}
 function defineLogoPersonalizada(url){
   logoPersonalizadaUrl=logoUrlValida(url)?url:null;
   try{
@@ -1436,6 +1522,8 @@ function carregaLogoRemota(){
     }
   })();
   return logoRemotaPromise;}
+
+aplicaLogoNaTela();
 
 /* ---------- utilidades ---------- */
 const $=(s,r)=>(r||document).querySelector(s);
@@ -3233,12 +3321,12 @@ function htmlConfiguracoes(){
     +'<div class="grid g2desk mt"><div class="card"><h3>Logo</h3>'
     +'<div class="logo-config-previa"><img id="logo-preview" data-logo-atual alt="Logo atual do persoNaldo" src="'+logoAtual()+'"></div>'
     +'<p class="small dim">'+(logoPersonalizadaUrl
-      ?"Logo personalizada em uso na abertura, no login, nos relatórios e no ícone da aba."
-      :"Logo padrão em uso na abertura, no login, nos relatórios e no ícone da aba.")+'</p>'
+      ?"Logo personalizada em uso na abertura, no login, nos relatórios e no ícone da aba e do atalho."
+      :"Logo padrão em uso na abertura, no login, nos relatórios e no ícone da aba e do atalho.")+'</p>'
     +'<form id="form-logo" class="grid mt" novalidate>'
     +campoUpload("Nova logo (JPG, PNG ou WebP)","logo","image/jpeg,image/png,image/webp",
       logoPersonalizadaUrl?"Trocar logo":"Enviar logo",{required:true,aria:"Enviar nova logo",icone:"upload"})
-    +'<p class="small dim">A imagem é reduzida e comprimida automaticamente antes de salvar.</p>'
+    +'<p class="small dim">A imagem é reduzida e comprimida automaticamente antes de salvar. Ao trocar, o ícone da aba e de atalho novo na tela inicial atualiza sozinho; o ícone do aplicativo já instalado e de atalho antigo só muda reinstalando o app ou removendo e adicionando o atalho de novo.</p>'
     +'<p class="err logo-erro" id="logo-erro" role="alert"></p>'
     +'<button class="btn block" type="submit" id="btn-salvar-logo">'+icone("check")+' Salvar logo</button>'
     +'<button class="btn soft block" type="button" id="btn-logo-padrao"'+(logoPersonalizadaUrl?"":" disabled")+'>Voltar à logo padrão</button>'
@@ -3292,7 +3380,7 @@ function ligaConfiguracoes(){
       try{
         await salvaLogoPersonalizada(arquivo);
         if(previaUrl){URL.revokeObjectURL(previaUrl);previaUrl=null;}
-        aviso("Logo salva. Ela já vale na abertura, no login e nos relatórios.");
+        aviso("Logo salva. Ela já vale na abertura, no login, nos relatórios e no ícone.");
         renderiza();
       }catch(err){
         mostraErroLogo(erroAmigavel(err));
@@ -3307,7 +3395,7 @@ function ligaConfiguracoes(){
   if(btnLogoPadrao)btnLogoPadrao.onclick=()=>{
     if(!logoPersonalizadaUrl)return;
     confirma("Voltar à logo padrão",
-      "A logo personalizada será removida e o sistema volta a usar a logo padrão na abertura, no login e nos relatórios.",
+      "A logo personalizada será removida e o sistema volta a usar a logo padrão na abertura, no login, nos relatórios e no ícone.",
       "Voltar à logo padrão",
       async()=>{await removeLogoPersonalizada();
         aviso("Logo padrão restaurada.");renderiza();});};
@@ -4324,7 +4412,7 @@ aplicaLogoNaTela();
 carregaLogoRemota();
 if(auth)auth.onAuthStateChanged(aoMudarLogin);
 else renderiza();
-if(DEMO)window.__personaldoDemo={S,db:()=>db,dados:()=>demoDados,renderiza,logoAtual,carregaLogoRemota,comprimeLogo};
+if(DEMO)window.__personaldoDemo={S,db:()=>db,dados:()=>demoDados,renderiza,logoAtual,carregaLogoRemota,comprimeLogo,atualizaIconesDaLogo,defineLogoPersonalizada};
 </script>
 </body>
 </html>
