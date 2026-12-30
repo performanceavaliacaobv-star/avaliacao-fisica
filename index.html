@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- persoNaldo 2026-12-29-layout-gemini (LOCAL, nao publicado): visual aprovado pelo Jackson — treino de hoje em destaque com filete laranja e botao iniciar grande, selo offline junto ao avatar (faixa explicativa mantida), atalhos circulares deslizantes com indicacao, metricas do aluno em carrossel no celular/grade no desktop, selecao em lote na lista de alunos com barra de contagem e Enviar dica (feed existente; sem financeiro, sem excluir em lote), hierarquia do card do aluno (nome inteiro, WhatsApp/Ver ficha visiveis, tres pontos so secundario), carregando/sem clique duplo completado e toque minimo 48px/respiro 8px. Sem sombras, sem menu lateral, degrade so mesma cor, viewport sem zoom intacto, regras 2026-12-29.3 intactas -->
+<!-- persoNaldo 2026-12-30-simplificado (LOCAL, nao publicado): Jackson "Muita informacao na tela, simplifique" — Home do aluno so topo limpo + Treino de hoje + 3 atalhos essenciais e Ver mais + 2 numeros; Painel com resumo do dia enxuto, listas curtas com Ver todos e Ver mais para o resto; Alunos com checkbox so no modo Selecionar. Nenhuma funcao removida (grafico/metricas extras em Progresso). Base layout-gemini publicada a67df52, regras 2026-12-29.3 intactas -->
+<!-- base anterior 2026-12-29-layout-gemini (publicado a67df52): visual aprovado pelo Jackson — treino de hoje em destaque com filete laranja e botao iniciar grande, selo offline junto ao avatar (faixa explicativa mantida), atalhos circulares deslizantes com indicacao, metricas do aluno em carrossel no celular/grade no desktop, selecao em lote na lista de alunos com barra de contagem e Enviar dica (feed existente; sem financeiro, sem excluir em lote), hierarquia do card do aluno (nome inteiro, WhatsApp/Ver ficha visiveis, tres pontos so secundario), carregando/sem clique duplo completado e toque minimo 48px/respiro 8px. Sem sombras, sem menu lateral, degrade so mesma cor, viewport sem zoom intacto, regras 2026-12-29.3 intactas -->
 <!-- persoNaldo 2026-12-29-melhorias: paginacao visual (alunos/historico/chat) com busca e contadores sobre a lista completa, faixa offline/sincronizado, atalho treino esquecido na Home, lembrete de reavaliacao (<=7d/vencida) e regras 2026-12-29.3 (fila offline ate 7 dias, so o proprio aluno). Base sem-zoom intacta -->
 <!-- persoNaldo 2026-12-29-sem-zoom: Jackson "No app nao quero a funcao de zoom, quero tela presa" — viewport com escala travada (maximum-scale=1, user-scalable=no) e APK 2.0 sem zoom de pinca/duplo toque no WebView; rolagem vertical, teclado, camera e player intactos. Base personal-so-proprios intacta -->
 <!-- base anterior 2026-12-29-personal-so-proprios: Jackson "Um personal nao pode ver os alunos do outro, apenas o proprio aluno" — personal le somente os proprios alunos em tudo (consultas filtradas por responsavelUid; avaliacoes/planos/fotos ganham responsavelUid/Id com regularizacao do legado); administrador ve todos; aluno so a si. Regras Firestore 2026-12-29.2 fecham alunos/avaliacoes/planos/fotos/imagens/transferencias por responsavel. Base video-controles-compactos intacta -->
@@ -1072,6 +1073,25 @@ input[type="checkbox"].check{flex:none}
   .atalho-circular{flex-basis:72px}
 }
 @media print{.barra-lote,.sel-aluno,.btn-mais-aluno,.dica-deslize{display:none!important}}
+
+/* ---------- simplificado 2026-12-30: menos informacao por tela ---------- */
+.bento{gap:18px}
+.atalhos-simples{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
+.atalhos-simples .atalho-circular{flex:none;width:100%}
+.atalhos-extras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.atalhos-extras[hidden]{display:none}
+.metricas-duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.metricas-duas .stat{padding:16px}
+.metricas-duas .stat .n{font-size:clamp(28px,8vw,36px)}
+.resumo-dia{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.resumo-dia .num{text-align:center;padding:10px 4px;border-radius:14px;background:var(--azul-soft)}
+.resumo-dia .num b{display:block;font-size:22px;line-height:1.1;color:var(--marinho-clone)}
+.resumo-dia .num span{display:block;font-size:11px;font-weight:700;color:var(--text-secondary);margin-top:3px;line-height:1.25}
+@media(max-width:380px){.resumo-dia{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.aviso-discreto{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:12px 16px;border:1px solid var(--border-subtle);border-radius:16px;background:#fff}
+.btn-esquecido-discreto{margin-top:8px;width:100%}
+.cab-acoes{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 </style>
 </head>
 <body>
@@ -1368,7 +1388,7 @@ const S={usuario:null,perfil:null,papel:null,instalado:null,entrada:"splash",aba
   exerciciosCustom:[],videosExercicios:[],chat:[],nutricao:[],agenda:[],arquivos:[],feed:[],comentariosFotos:[],anamneseRespostas:[],mapaCpf:{},
   aba:"painel",alunoId:null,sub:"resumo",abaAluno:"home",subAluno:"",busca:"",filtroAlunos:"todos",
   bibCat:"",bibQ:"",treinoAlunoId:null,treinoSel:null,chatAlunoId:null,nutriData:null,player:null,
-  ouvintes:[],pronto:false,selecionadosAlunos:new Set(),limiteAlunos:20,limiteTreinoAlunos:20,limiteChatAlunos:20,limiteHistoricoAluno:8,limiteHistoricoEquipe:8,limiteChatMsgs:30};
+  ouvintes:[],pronto:false,selecionadosAlunos:new Set(),modoSelecaoAlunos:false,verMaisAluno:false,verMaisEquipe:false,verMaisPainel:false,limiteAlunos:20,limiteTreinoAlunos:20,limiteChatAlunos:20,limiteHistoricoAluno:8,limiteHistoricoEquipe:8,limiteChatMsgs:30};
 const ehAdmin=()=>!!(S.perfil&&S.perfil.papel==="administrador");
 const eu=()=>S.perfil;
 const alunoPorId=id=>S.alunos.find(a=>a.id===id)||null;
@@ -2041,40 +2061,51 @@ function htmlPainel(){const mes=hojeStr().slice(0,7);
     +'<section class="card topo-mfit cel-12">'
     +'<div class="perfil-linha"><span class="avatar-wrap"><span data-avatar-usuario="'+esc(eu().uid)+'">'+avatarHtml(eu().nome)+"</span>"+htmlSeloOffline()+"</span>"
     +'<div class="quem"><b>'+esc(eu().nome)+"</b>"+(ehAdmin()?'<button type="button" class="btn-editar-perfil" data-editar-perfil>Editar Perfil</button>':"<small>Personal · "+resumoDia+"</small>")+"</div></div>"
-    +'<div class="atalhos-wrap"><nav class="atalhos-circulares" aria-label="Atalhos">'
-    +atalhoCirc("chat","Chat","chat",naoLidasChat,"")
-    +atalhoCirc("agenda","Agenda","calendario",agHoje.length,"")
+    +'<nav class="atalhos-simples" aria-label="Atalhos principais">'
     +atalhoCirc("alunos","Alunos","alunos",0,"")
-    +atalhoCirc("dicas","Dicas","dica",0,"")
-    +atalhoCirc("treino","Treino","halter",0,"")
-    +atalhoCirc("frequencia","Frequência","check",0,"")
-    +atalhoCirc("exercicios","Exercícios","livro",0,"")
-    +atalhoCirc("personais","Personais","pessoa",0,"")
-    +(ehAdmin()?atalhoCirc("configuracoes","Configurações","engrenagem",0,""):"")
-    +'</nav><span class="dica-deslize" aria-hidden="true">›</span></div></section>'
+    +atalhoCirc("agenda","Agenda","calendario",agHoje.length,"")
+    +atalhoCirc("chat","Chat","chat",naoLidasChat,"")
+    +'<button type="button" class="atalho-circular" data-ver-mais="equipe" aria-expanded="'+!!S.verMaisEquipe+'"><span class="circulo">'+icone("pontos")+'</span>'+(S.verMaisEquipe?"Ver menos":"Ver mais")+"</button>"
+    +"</nav>"
+    +(S.verMaisEquipe?'<nav class="atalhos-extras" aria-label="Mais atalhos">'
+      +atalhoCirc("dicas","Dicas","dica",0,"")
+      +atalhoCirc("treino","Treino","halter",0,"")
+      +atalhoCirc("frequencia","Frequência","check",0,"")
+      +atalhoCirc("exercicios","Exercícios","livro",0,"")
+      +atalhoCirc("personais","Personais","pessoa",0,"")
+      +(ehAdmin()?atalhoCirc("configuracoes","Configurações","engrenagem",0,""):"")
+      +"</nav>":"")
+    +"</section>"
+    +'<section class="card cel-12"><h3>Resumo do dia</h3><div class="resumo-dia mt">'
+    +'<div class="num"><b>'+ativos.length+'</b><span>Alunos ativos</span></div>'
+    +'<div class="num"><b>'+aulasHoje+'</b><span>Aulas hoje</span></div>'
+    +'<div class="num"><b>'+naoLidasChat+'</b><span>Mensagens não lidas</span></div>'
+    +'<div class="num"><b>'+(reavAtrasadas+reavProximas)+'</b><span>Reavaliações vencendo</span></div>'
+    +"</div></section>"
     +'<section class="card-principal cel-12"><div class="cab-lista"><h2>Alunos Ativos</h2>'
     +'<button type="button" class="btn-adicionar" id="btn-novo-aluno">'+icone("mais")+" Aluno</button></div>"
     +'<div class="busca-limpa"><input class="input" id="busca-painel" type="search" placeholder="Procurar" aria-label="Procurar aluno" value="'+esc(S.busca)+'"></div>'
     +'<div class="lista-limpa">'
-    +(ativosLista.length?ativosLista.slice(0,8).map(linhaAluno).join("")
+    +(ativosLista.length?ativosLista.slice(0,5).map(linhaAluno).join("")
       :'<p class="dim small" style="padding:16px 2px">'+(qPainel?"Nenhum aluno ativo encontrado para essa busca.":"Nenhum aluno ativo ainda. Cadastre no botão Aluno acima.")+"</p>")
     +"</div>"
-    +(ativosLista.length>8?'<button type="button" class="btn soft block mt" data-aba="alunos">Ver todos os '+ativosLista.length+" alunos</button>":"")
+    +(ativosLista.length>5?'<button type="button" class="btn soft block mt" data-aba="alunos">Ver todos os '+ativosLista.length+" alunos</button>":"")
     +"</section>"
     +(agHoje.length?'<section class="card cel-12"><div class="spread"><h3>Agenda de hoje</h3>'
       +'<button type="button" class="btn soft small" data-aba="agenda">Ver agenda</button></div>'
-      +'<div class="grid mt">'+agHoje.slice(0,3).map(a=>htmlItemAgenda(a,true)).join("")+"</div></section>":"")
-    +stat("alunos",ativos.length,ehAdmin()?"Alunos ativos":"Meus alunos ativos")
-    +stat("halter",treinosMes.length,"Treinos concluídos no mês",true)
-    +stat("calendario",presMes.length,"Presenças no mês")
-    +stat("chat",naoLidasChat,"Mensagens não lidas",true)
+      +'<div class="grid mt">'+agHoje.slice(0,2).map(a=>htmlItemAgenda(a,true)).join("")+"</div></section>":"")
     +'<section class="card cel-7"><div class="spread"><h3>Próximas reavaliações</h3>'
     +'<button type="button" class="linkbtn" data-aba="alunos">Ver alunos</button></div>'
     +((reavAtrasadas||reavProximas)?'<p class="small mt"><b>'+[reavAtrasadas?reavAtrasadas+" vencida(s)":"",reavProximas?reavProximas+" vencendo em até 7 dias":""].filter(Boolean).join(" · ")+"</b></p>":"")
-    +(reavaliacoes.length?'<table class="mt">'+reavaliacoes.map(r=>'<tr><td><b>'+esc(r.aluno.nome)+'</b></td><td>'+fmtData(r.data)+'</td><td>'+(r.dias<0?selo("Atrasada há "+Math.abs(r.dias)+"d","erro"):r.dias===0?selo("Hoje","warn"):selo("Em "+r.dias+"d",r.dias<=7?"warn":""))+"</td></tr>").join("")+"</table>"
+    +(reavaliacoes.length?'<table class="mt">'+reavaliacoes.slice(0,3).map(r=>'<tr><td><b>'+esc(r.aluno.nome)+'</b></td><td>'+fmtData(r.data)+'</td><td>'+(r.dias<0?selo("Atrasada há "+Math.abs(r.dias)+"d","erro"):r.dias===0?selo("Hoje","warn"):selo("Em "+r.dias+"d",r.dias<=7?"warn":""))+"</td></tr>").join("")+"</table>"
       :'<p class="dim small mt">Nenhuma reavaliação marcada. Ao salvar uma avaliação, informe a data da próxima.</p>')
     +"</section>"
-    +'<section class="card cel-5"><h3>Alunos sem treino montado</h3>'
+    +'<button type="button" class="btn soft block cel-12" data-ver-mais="painel" aria-expanded="'+!!S.verMaisPainel+'">'+(S.verMaisPainel?"Ver menos":"Ver mais do painel")+"</button>"
+    +(S.verMaisPainel
+      ?'<section class="card cel-12"><h3>Este mês</h3><div class="resumo-dia mt" style="grid-template-columns:repeat(2,minmax(0,1fr))">'
+        +'<div class="num"><b>'+treinosMes.length+'</b><span>Treinos concluídos</span></div>'
+        +'<div class="num"><b>'+presMes.length+'</b><span>Presenças</span></div></div></section>'
+        +'<section class="card cel-5"><h3>Alunos sem treino montado</h3>'
     +(semTreino.length?'<div class="grid mt">'+semTreino.map(a=>'<div class="spread"><span><b>'+esc(a.nome)+'</b><br><span class="small dim">'+esc(a.objetivo||"Sem objetivo")+'</span></span><button type="button" class="btn soft small" data-ver-aluno="'+a.id+'">Ver ficha</button></div>').join("")+"</div>"
       :'<p class="dim small mt">Todos os alunos ativos têm treino montado.</p>')
     +"</section>"
@@ -2086,7 +2117,9 @@ function htmlPainel(){const mes=hojeStr().slice(0,7);
           +(f.mensagem?'<br><span class="small dim">“'+esc(f.mensagem)+'”</span>':"")+(f.dor?'<br><span class="small" style="color:var(--aviso)">Dor: '+esc(f.dor)+"</span>":"")
           +'</span><span class="small dim">'+fmtData(f.data)+"</span></div>";}).join("")+"</div>"
       :'<p class="dim small mt">Nenhum feedback ainda. O aluno envia pelo Treino do Dia.</p>')
-    +"</section></div>";}
+        +"</section>"
+      :"")
+    +"</div>";}
 
 function htmlAlunos(){const q=normTxt(S.busca);
   // Personal só vê os próprios alunos; administrador vê todos.
@@ -2102,22 +2135,29 @@ function htmlAlunos(){const q=normTxt(S.busca);
   const qtdSelecionados=S.selecionadosAlunos.size;
   const filtro=(id,rotulo)=>'<button type="button" data-filtro-alunos="'+id+'" class="'+(S.filtroAlunos===id?"on":"")+'" aria-pressed="'+(S.filtroAlunos===id)+'">'+rotulo+"</button>";
   return'<section class="card-principal" style="margin-top:0"><div class="cab-lista"><div><h1 style="font-size:24px">Alunos</h1><p class="dim small">'+lista.length+" aluno(s)"+(ehAdmin()?"":" · só os seus alunos")+"</p></div>"
-    +'<button type="button" class="btn-adicionar" id="btn-novo-aluno">'+icone("mais")+" Aluno</button></div>"
+    +'<span class="cab-acoes"><button type="button" class="btn soft small" id="btn-modo-selecao" aria-pressed="'+!!S.modoSelecaoAlunos+'">'+(S.modoSelecaoAlunos?"Cancelar seleção":"Selecionar")+'</button>'
+    +'<button type="button" class="btn-adicionar" id="btn-novo-aluno">'+icone("mais")+" Aluno</button></span></div>"
     +'<div class="busca-limpa"><input class="input" id="busca-alunos" type="search" placeholder="Procurar aluno por nome ou objetivo" aria-label="Buscar aluno" value="'+esc(S.busca)+'"></div>'
     +'<div class="chips rolavel mt">'+filtro("todos","Todos")+(ehAdmin()?filtro("meus","Meus alunos"):"")+filtro("ativos","Ativos")+filtro("inativos","Inativos")+"</div>"
-    +'<p class="small dim mt">Marque alunos ativos para enviar uma dica para vários de uma vez.</p>'
+    +(S.modoSelecaoAlunos?'<p class="small dim mt">Marque alunos ativos para enviar uma dica para vários de uma vez.</p>':"")
     +'<div class="lista-limpa">'
     +(lista.length?lista.slice(0,S.limiteAlunos).map(a=>{const meu=podeEditar(a);const avs=avaliacoesDoAluno(a.id);const ultima=avs[avs.length-1];
         const selecionado=S.selecionadosAlunos.has(a.id);
-        return'<div class="linha-aluno com-selecao'+(selecionado?" selecionado":"")+'">'
-          +(a.ativo!==false
-            ?'<label class="sel-aluno"><input type="checkbox" data-selecionar-aluno="'+a.id+'" aria-label="Selecionar '+esc(a.nome)+' para enviar dica"'+(selecionado?" checked":"")+'></label>'
-            :'<span class="sel-aluno" aria-hidden="true"></span>')
+        return'<div class="linha-aluno'+(S.modoSelecaoAlunos?" com-selecao":"")+(selecionado?" selecionado":"")+'">'
+          +(S.modoSelecaoAlunos
+            ?(a.ativo!==false
+              ?'<label class="sel-aluno"><input type="checkbox" data-selecionar-aluno="'+a.id+'" aria-label="Selecionar '+esc(a.nome)+' para enviar dica"'+(selecionado?" checked":"")+'></label>'
+              :'<span class="sel-aluno" aria-hidden="true"></span>')
+            :"")
           +avatarHtml(a.nome)
           +'<div class="quem"><b>'+esc(a.nome)+"</b>"
-          +'<p>'+esc(a.objetivo||"Sem objetivo")+" · "+esc(a.responsavelNome||"Sem responsável")
-          +(ultima?" · última avaliação "+fmtData(ultima.data):" · sem avaliação")+"</p>"
-          +'<p style="margin-top:5px">'+(a.ativo===false?selo("Inativo","erro"):selo("Ativo","ok"))+(ultima&&ultima.proximaData&&diasAte(ultima.proximaData)<=7?" "+selo(diasAte(ultima.proximaData)<0?"Reavaliação vencida há "+Math.abs(diasAte(ultima.proximaData))+"d":diasAte(ultima.proximaData)===0?"Reavaliação hoje":"Reavaliação em "+diasAte(ultima.proximaData)+"d",diasAte(ultima.proximaData)<0?"erro":"warn"):"")+" "+(ehAdmin()?(a.responsavelUid===eu().uid?selo("Seu aluno"):selo(a.responsavelNome||"Sem responsável")):"")+"</p></div>"
+          +'<p>'+esc(a.objetivo||"Sem objetivo")+(ehAdmin()?" · "+esc(a.responsavelNome||"Sem responsável"):"")+"</p>"
+          +((a.ativo===false||(ultima&&ultima.proximaData&&diasAte(ultima.proximaData)<=7))
+            ?'<p style="margin-top:5px">'+(a.ativo===false?selo("Inativo","erro"):"")
+              +(a.ativo===false&&ultima&&ultima.proximaData&&diasAte(ultima.proximaData)<=7?" ":"")
+              +(ultima&&ultima.proximaData&&diasAte(ultima.proximaData)<=7?selo(diasAte(ultima.proximaData)<0?"Reavaliação vencida há "+Math.abs(diasAte(ultima.proximaData))+"d":diasAte(ultima.proximaData)===0?"Reavaliação hoje":"Reavaliação em "+diasAte(ultima.proximaData)+"d",diasAte(ultima.proximaData)<0?"erro":"warn"):"")
+              +"</p>":"")
+          +"</div>"
           +'<div class="acoes-linha">'
           +(meu&&a.telefone?'<a class="btn-whats" target="_blank" rel="noopener" aria-label="WhatsApp de '+esc(a.nome)+'" href="'+esc(linkWhats(a.telefone,"Olá, "+a.nome.split(" ")[0]+"!"))+'">'+icone("telefone")+"<span>WhatsApp</span></a>":"")
           +'<button type="button" class="btn-ficha" data-ver-aluno="'+a.id+'" aria-label="Ver ficha de '+esc(a.nome)+'">Ver ficha '+icone("seta")+'</button>'
@@ -2126,7 +2166,7 @@ function htmlAlunos(){const q=normTxt(S.busca);
           +"</div></div>";}).join("")
       :'<p class="dim small" style="padding:16px 2px">Nenhum aluno encontrado. Ajuste a busca ou cadastre o primeiro aluno no botão Aluno acima.</p>')
     +"</div>"+htmlMostrarMais("alunos",Math.min(S.limiteAlunos,lista.length),lista.length,"alunos")
-    +'<div class="barra-lote" id="barra-lote"'+(qtdSelecionados?"":" hidden")+' role="region" aria-label="Ações para alunos selecionados">'
+    +'<div class="barra-lote" id="barra-lote"'+(S.modoSelecaoAlunos&&qtdSelecionados?"":" hidden")+' role="region" aria-label="Ações para alunos selecionados">'
     +'<span class="contagem">'+icone("alunos")+'<span id="contagem-lote">'+qtdSelecionados+" selecionado(s)</span></span>"
     +'<span class="acoes-lote"><button type="button" class="btn btn-limpar" id="btn-limpar-lote">Limpar</button>'
     +'<button type="button" class="btn btn-enviar-dica" id="btn-dica-lote">'+icone("enviar")+" Enviar dica</button></span></div>"
@@ -2134,6 +2174,9 @@ function htmlAlunos(){const q=normTxt(S.busca);
 /* Liga a seleção em lote sem re-renderizar (mantém rolagem e foco):
    contagem da barra sempre igual ao tamanho real da seleção. */
 function ligaSelecaoAlunos(){
+  const modoBtn=$("#btn-modo-selecao");
+  if(modoBtn)modoBtn.onclick=()=>{S.modoSelecaoAlunos=!S.modoSelecaoAlunos;
+    if(!S.modoSelecaoAlunos)S.selecionadosAlunos.clear();renderiza();};
   const atualizaBarra=()=>{const barra=$("#barra-lote"),cont=$("#contagem-lote");
     if(cont)cont.textContent=S.selecionadosAlunos.size+" selecionado(s)";
     if(barra)barra.hidden=!S.selecionadosAlunos.size;};
@@ -3295,48 +3338,40 @@ function htmlAlunoHome(aluno){const tw=treinoDoDia(aluno);
     +'<section class="card topo-mfit cel-12">'
     +'<div class="perfil-linha"><span class="avatar-wrap">'+avatarHtml(aluno.nome)+htmlSeloOffline()+"</span>"
     +'<div class="quem"><b>'+esc(aluno.nome)+'</b><button type="button" class="btn-editar-perfil" data-aba-aluno="perfil">Editar Perfil</button></div></div>'
-    +'<div class="atalhos-wrap"><nav class="atalhos-circulares" aria-label="Atalhos">'
+    +'<nav class="atalhos-simples" aria-label="Atalhos principais">'
+    +atalhoCircAluno("treinos","Treinos","halter",0,"")
     +atalhoCircAluno("chat","Chat","chat",nl,"")
-    +atalhoCircAluno("agenda","Agenda","calendario",proximos,"")
-    +atalhoCircAluno("treinos","Treino","halter",0,"")
     +atalhoCircAluno("dicas","Dicas","dica",0,"")
-    +atalhoCircAluno("sub:progresso","Progresso","grafico",0,"")
-    +atalhoCircAluno("sub:avaliacao","Avaliação","prancheta",0,"")
-    +atalhoCircAluno("nutricao","Nutrição","maca",0,"")
-    +'</nav><span class="dica-deslize" aria-hidden="true">›</span></div></section>'
+    +'<button type="button" class="atalho-circular" data-ver-mais="aluno" aria-expanded="'+!!S.verMaisAluno+'"><span class="circulo">'+icone("pontos")+'</span>'+(S.verMaisAluno?"Ver menos":"Ver mais")+"</button>"
+    +"</nav>"
+    +(S.verMaisAluno?'<nav class="atalhos-extras" aria-label="Mais atalhos">'
+      +atalhoCircAluno("agenda","Agenda","calendario",proximos,"")
+      +atalhoCircAluno("sub:progresso","Progresso","grafico",0,"")
+      +atalhoCircAluno("sub:avaliacao","Avaliação","prancheta",0,"")
+      +atalhoCircAluno("nutricao","Nutrição","maca",0,"")
+      +atalhoCircAluno("sub:anamnese","Anamnese","prancheta",0,"")
+      +atalhoCircAluno("sub:biblioteca","Biblioteca","livro",0,"")
+      +"</nav>":"")
+    +"</section>"
     +'<section class="card-principal treino-hoje cel-12"><div class="cab-lista"><span class="kicker-treino">Treino de hoje</span>'+selo(SEMANA[new Date().getDay()])+"</div>"
     +(tw?'<p class="nome-treino">'+esc(tw.treino.name||"Treino")+(tw.treino.focus?' <span class="foco">· '+esc(tw.treino.focus)+"</span>":"")+"</p>"
         +'<p class="small dim detalhe-treino">'+(tw.treino.exercises||[]).length+" exercícios"+(feitoHoje?" · feito hoje: "+feitoHoje.feitos+"/"+feitoHoje.total:"")+"</p>"
         +'<button type="button" class="btn laranja block btn-iniciar-treino" data-aba-aluno="treinos">'+icone("halter")+(feitoHoje?" Ver / corrigir treino":" Iniciar treino")+"</button>"
-        +'<button type="button" class="btn soft block mt" id="btn-esquecido-home">'+icone("calendario")+" Registrar treino esquecido</button>"
+        +'<button type="button" class="btn ghost small btn-esquecido-discreto" id="btn-esquecido-home">'+icone("calendario")+" Registrar treino esquecido</button>"
       :'<p class="nome-treino">Sem treino montado</p>'
         +'<p class="dim small detalhe-treino">Nenhum treino montado ainda. Fale com seu personal para montar seu treino.</p>'
         +'<button type="button" class="btn soft block mt" data-aba-aluno="chat">Falar com meu personal</button>')
     +"</section>"
     +'<section class="metricas-aluno cel-12"><div class="spread"><h3>Seu progresso</h3>'
     +'<button type="button" class="linkbtn" data-sub-aluno="progresso">Ver tudo '+icone("seta")+"</button></div>"
-    +'<div class="metricas-wrap"><div class="metricas-rolavel" aria-label="Suas métricas, deslize para ver mais">'
+    +'<div class="metricas-duas">'
     +'<div class="card stat"><div class="ic">'+icone("halter")+'</div><div class="n">'+semana+'</div><div class="l">Treinos nos últimos 7 dias</div></div>'
     +'<div class="card stat"><div class="ic">'+icone("grafico")+'</div><div class="n">'+(calc&&calc.peso!=null?fmtNum(calc.peso,1)+" kg":"—")+'</div><div class="l">Peso na última avaliação</div></div>'
-    +'<div class="card stat"><div class="ic">'+icone("gota")+'</div><div class="n">'+fmtNum(nutri?nutri.aguaMl||0:0)+'</div><div class="l">ml de água hoje</div></div>'
-    +'<div class="card stat"><div class="ic laranja">'+icone("cardio")+'</div><div class="n">'+(calc&&calc.gordura!=null?fmtNum(calc.gordura,1)+"%":"—")+'</div><div class="l">Gordura corporal</div></div>'
-    +'<div class="card stat stat-data"><div class="ic">'+icone("calendario")+'</div><div class="n">'+(ultima&&ultima.proximaData?fmtData(ultima.proximaData):"—")+'</div><div class="l">Próxima reavaliação</div></div>'
-    +'</div><span class="dica-deslize" aria-hidden="true">›</span></div></section>'
-    +'<section class="card cel-12"><h3>Meus treinos nos últimos 7 dias</h3>'
-    +graficoBarrasSemana(contagemSemana(checklistDoAluno(aluno.id).filter(c=>c.feitos>0)))+"</section>"
+    +"</div></section>"
     +(nl?'<button type="button" class="btn laranja block cel-12" data-aba-aluno="chat">'+icone("chat")+" Você tem "+nl+" mensagem(ns) do seu personal</button>":"")
-    +'<nav class="acoes-rapidas seis cel-12" aria-label="Ações rápidas">'
-    +'<button type="button" class="acao-rapida" data-aba-aluno="treinos"><span class="ic">'+icone("halter")+'</span>Treinos<small>Rotina da semana</small></button>'
-    +'<button type="button" class="acao-rapida" data-aba-aluno="agenda"><span class="ic">'+icone("calendario")+'</span>Agenda<small>'+agendaDoAluno(aluno.id).filter(a=>a.data>=hoje&&a.status==="agendada").length+' próximo(s)</small></button>'
-    +'<button type="button" class="acao-rapida" data-aba-aluno="dicas"><span class="ic">'+icone("dica")+'</span>Dicas<small>'+feedDoAluno(aluno.id).length+' do personal</small></button>'
-    +'<button type="button" class="acao-rapida" data-sub-aluno="progresso"><span class="ic">'+icone("grafico")+'</span>Progresso<small>Medidas e conquistas</small></button>'
-    +'<button type="button" class="acao-rapida" data-sub-aluno="anamnese"><span class="ic">'+icone("prancheta")+'</span>Anamnese<small>'+perguntasAnamnese(aluno).length+' pergunta(s)</small></button>'
-    +'<button type="button" class="acao-rapida" data-sub-aluno="biblioteca"><span class="ic">'+icone("livro")+'</span>Biblioteca<small>Exercícios e vídeos</small></button>'
-    +"</nav>"
-    +(prox?'<section class="card cel-6"><div class="spread"><h3>Próximo compromisso</h3><button type="button" class="btn soft small" data-aba-aluno="agenda">Ver agenda</button></div><div class="grid mt">'+htmlItemAgenda(prox,false)+"</div></section>":"")
-    +(dica?'<div class="'+(prox?"cel-6":"cel-12")+'">'+htmlFeedItem(dica,false)+"</div>":"")
-    +(ultima&&ultima.proximaData?'<section class="card cel-12"><div class="spread"><span><b>'+(diasAte(ultima.proximaData)<0?"Sua reavaliação venceu":diasAte(ultima.proximaData)<=7?"Sua reavaliação está chegando":"Reavaliação marcada")+'</b><br><span class="small dim">'+fmtData(ultima.proximaData)+(diasAte(ultima.proximaData)<=7?" · fale com seu personal para confirmar/remarcar":"")+"</span></span>"
-      +selo(diasAte(ultima.proximaData)<0?"Passou — remarque":diasAte(ultima.proximaData)===0?"É hoje":"Em "+diasAte(ultima.proximaData)+" dia(s)",diasAte(ultima.proximaData)<0?"erro":"warn")+"</div></section>":"")
+    +(prox?'<div class="aviso-discreto cel-12"><span><b>Próximo compromisso</b><br><span class="small dim">'+fmtData(prox.data)+(prox.horaInicio?" · "+esc(prox.horaInicio):"")+(prox.titulo?" · "+esc(prox.titulo):"")+'</span></span><button type="button" class="btn soft small" data-aba-aluno="agenda">Ver agenda</button></div>':"")
+    +(ultima&&ultima.proximaData&&diasAte(ultima.proximaData)<=7?'<div class="aviso-discreto cel-12"><span><b>'+(diasAte(ultima.proximaData)<0?"Sua reavaliação venceu":"Sua reavaliação está chegando")+'</b><br><span class="small dim">'+fmtData(ultima.proximaData)+" · fale com seu personal para confirmar/remarcar</span></span>"
+      +selo(diasAte(ultima.proximaData)<0?"Passou — remarque":diasAte(ultima.proximaData)===0?"É hoje":"Em "+diasAte(ultima.proximaData)+" dia(s)",diasAte(ultima.proximaData)<0?"erro":"warn")+"</div>":"")
     +"</div>";}
 
 function htmlRotinaAluno(aluno,sel){if(!sel)return vazio("Nenhum treino montado ainda","Fale com seu personal para montar seu treino.");
@@ -3515,6 +3550,8 @@ function ligaAlunoTreinos(aluno){const pd=dadosPlano(aluno.id);const ws=pd.dados
     finally{btn.disabled=false;btn.innerHTML=rotulo;}};
   ligaBotoesVideo(document);}
 function htmlAlunoProgresso(aluno){const avs=avaliacoesDoAluno(aluno.id);
+  const ultimaP=avs[avs.length-1];const calcP=ultimaP?avaliacaoCalculada(aluno,ultimaP):null;
+  const nutriP=nutricaoDoDia(aluno,hojeStr());
   const pontos=chave=>avs.map(a=>{const c=avaliacaoCalculada(aluno,a);return c[chave]!=null?{label:fmtData(a.data).slice(0,5),value:c[chave]}:null;}).filter(Boolean);
   const conq=conquistasDoAluno(aluno);
   return'<button type="button" class="linkbtn" data-sub-aluno="">'+icone("voltar")+" Voltar</button>"
@@ -3525,6 +3562,12 @@ function htmlAlunoProgresso(aluno){const avs=avaliacoesDoAluno(aluno.id);
     +'<div class="grid mt"><div class="card"><h3>Peso (kg)</h3>'+graficoLinha(pontos("peso"),"")+"</div>"
     +'<div class="card"><h3>% de gordura</h3>'+graficoLinha(pontos("gordura"),"%","#D95500")+"</div>"
     +'<div class="card"><h3>Massa magra (kg)</h3>'+graficoLinha(pontos("massaMagra"),"")+"</div></div>"
+    +'<div class="grid stats g3 mt">'
+    +'<div class="card stat"><div class="n">'+fmtNum(nutriP?nutriP.aguaMl||0:0)+'</div><div class="l">ml de água hoje</div></div>'
+    +'<div class="card stat"><div class="n">'+(calcP&&calcP.gordura!=null?fmtNum(calcP.gordura,1)+"%":"—")+'</div><div class="l">Gordura corporal</div></div>'
+    +'<div class="card stat"><div class="n" style="font-size:20px">'+(ultimaP&&ultimaP.proximaData?fmtData(ultimaP.proximaData):"—")+'</div><div class="l">Próxima reavaliação</div></div></div>'
+    +'<div class="card mt"><h3>Meus treinos nos últimos 7 dias</h3>'
+    +graficoBarrasSemana(contagemSemana(checklistDoAluno(aluno.id).filter(c=>c.feitos>0)))+"</div>"
     +'<button type="button" class="btn block mt" id="btn-relatorio-aluno">'+icone("prancheta")+" Meu relatório (imprimir / salvar PDF)</button>";}
 function htmlAlunoBiblioteca(){
   return'<button type="button" class="linkbtn" data-sub-aluno="">'+icone("voltar")+" Voltar</button>"
@@ -3676,6 +3719,11 @@ function htmlMostrarMais(chave,mostrando,total,rotulo){
   if(total<=mostrando)return"";
   return'<button type="button" class="btn soft block mostrar-mais" data-mostrar-mais="'+chave+'">Mostrar mais '+rotulo+' ('+mostrando+" de "+total+")</button>";}
 function ligaMostrarMais(){
+  $$("[data-ver-mais]").forEach(b=>b.onclick=()=>{const k=b.dataset.verMais;
+    if(k==="aluno")S.verMaisAluno=!S.verMaisAluno;
+    else if(k==="equipe")S.verMaisEquipe=!S.verMaisEquipe;
+    else if(k==="painel")S.verMaisPainel=!S.verMaisPainel;
+    renderiza();});
   $$("[data-mostrar-mais]").forEach(b=>b.onclick=()=>{
     const k=b.dataset.mostrarMais;
     if(k==="alunos")S.limiteAlunos+=20;
