@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<!-- persoNaldo 2026-12-30-ux-ui (LOCAL, nao publicado): Jackson "Aplique UX e UX" (UX+UI, skills ux_design/ui_design/ui_ux_pro_max) — aviso de sucesso com icone some sozinho e aviso de erro fica ate fechar (botao 48px); validacao em portugues junto do campo ao sair e ao enviar nos modais (foco no primeiro erro, sem apagar o digitado); teclado certo com enterkeyhint e sem autocorrecao em e-mail/CPF/senha/link; toque minimo 48px nos botoes de 44px; fonte minima 12px; foco visivel branco sobre a caixa azul; scroll-margin sob as barras fixas. Decisoes literais intactas (caixa azul fixa toda pagina mesma cor, cantos retos, respiro, menu inferior fixo, Sair a direita, simplificacao, upload no tema, sem sombras, tela presa sem zoom). Base caixa-azul-todas publicada fc19b8e, regras 2026-12-29.3 intactas -->
+<!-- persoNaldo 2026-12-30-sem-editar-perfil-topo (LOCAL, nao publicado): Jackson "Remover editar perfil no topo de usuario" — barra fixa do usuario so com avatar + nome inteiro (sem cortar) a esquerda e Sair a direita, em todas as telas logadas (aluno e equipe); funcao mantida fora do topo: aluno pelo Perfil do menu inferior, administrador em Ver mais > Personais > Editar/Foto no proprio card (senha em Configuracoes). Base reavaliacoes-organizadas local/em publicacao, regras 2026-12-29.3 intactas -->
+<!-- base anterior 2026-12-30-reavaliacoes-organizadas (LOCAL, nao publicado): Jackson mandou print do Painel e pediu "Em proximas avaliacoes texto cortado e fora de lugar, organize" — lista de Proximas reavaliacoes sem tabela apertada: nome inteiro (quebra so entre palavras), data inteira numa linha e selo inteiro numa linha; no celular nome em cima e data a esquerda/selo a direita embaixo, no computador nome a esquerda e data+selo alinhados a direita. Mesmo padrao nas listas irmas: selo nunca quebra no meio, data marcada nao quebra, celula de tabela quebra entre palavras. Base ux-ui publicada 8739dba, regras 2026-12-29.3 intactas -->
+<!-- base anterior 2026-12-30-ux-ui (publicado 8739dba): Jackson "Aplique UX e UX" (UX+UI, skills ux_design/ui_design/ui_ux_pro_max) — aviso de sucesso com icone some sozinho e aviso de erro fica ate fechar (botao 48px); validacao em portugues junto do campo ao sair e ao enviar nos modais (foco no primeiro erro, sem apagar o digitado); teclado certo com enterkeyhint e sem autocorrecao em e-mail/CPF/senha/link; toque minimo 48px nos botoes de 44px; fonte minima 12px; foco visivel branco sobre a caixa azul; scroll-margin sob as barras fixas. Decisoes literais intactas (caixa azul fixa toda pagina mesma cor, cantos retos, respiro, menu inferior fixo, Sair a direita, simplificacao, upload no tema, sem sombras, tela presa sem zoom). Base caixa-azul-todas publicada fc19b8e, regras 2026-12-29.3 intactas -->
 <!-- base anterior 2026-12-30-caixa-azul-todas-paginas (LOCAL, nao publicado): Jackson "Usar a caixa azul em toda a pagina igual a caixa de usuario" — caixa azul de atalhos fixa logo abaixo da caixa do usuario em TODAS as telas logadas (aluno e equipe), mesma cor solida #122A47, cantos retos, 100% laterais, uma peca so; Home/Painel sem duplicar; respiro do conteudo medido pela altura do conjunto fixo +14px (Ver mais incluso); atalho da tela atual destacado. Base mesma-cor publicada d7688be, regras 2026-12-29.3 intactas -->
 <!-- base anterior 2026-12-30-mesma-cor (LOCAL, nao publicado): Jackson "Preciso que a caixa de usuario seja mesma cor da caixa azul" — barra fixa do usuario e caixa azul de atalhos (Home/Painel) com EXATAMENTE o mesmo fundo azul-marinho solido #122A47, sem degrade nem brilho, visual de uma peca so em todas as telas logadas. Base cantos-retos+respiro local, regras 2026-12-29.3 intactas -->
 <!-- base anterior 2026-12-30-cantos-retos (LOCAL, nao publicado): Jackson "Nao usar cantos arendodados na caixa azul preciso que ela fique a uma pequena distancia da caixa de treino" — caixa azul (barra fixa + atalhos Home/Painel) com TODOS os cantos retos (raio 0 em cima e embaixo), 100% das laterais, zerada com o topo e fixa; pequena distancia de 14px entre a caixa azul e a caixa de treino/primeiro card, sem sobreposicao. Base caixa-fixa+upload-tema local, regras 2026-12-29.3 intactas -->
@@ -1292,6 +1294,52 @@ input,select,textarea,button{scroll-margin-top:190px;scroll-margin-bottom:112px}
   color:var(--erro);font-weight:800;font-size:14px;border-radius:12px;padding:8px 10px}
 .notice .notice-fechar:active{transform:scale(.96)}
 @media print{#notice{display:none!important}}
+/* ---------- proximas reavaliacoes organizadas (2026-12-30) ----------
+   Jackson mandou print: nome, data ("20/02/202/7") e selo
+   ("Em/52d") quebrando no meio na tabela apertada, por causa do
+   overflow-wrap:anywhere do card/celula. Agora a lista e propria:
+   nome inteiro (quebra so entre palavras, nunca corta), data e
+   selo sempre inteiros numa linha. Celular: nome em cima, data a
+   esquerda e selo a direita embaixo, alinhados e simetricos.
+   Computador: nome a esquerda, data + selo a direita na mesma
+   linha. Listas irmas: selo nunca quebra no meio (desce inteiro),
+   data marcada nao quebra e celula de tabela quebra entre
+   palavras em vez de no meio da data. */
+.badge{white-space:nowrap;overflow-wrap:normal;word-break:normal;flex:none;max-width:100%}
+/* selo longo dentro de texto/tabela: quebra so entre palavras, nunca corta */
+.linha-aluno .quem p .badge,td .badge{white-space:normal;overflow-wrap:break-word;text-align:center}
+td,th{overflow-wrap:break-word}
+.data-inteira{white-space:nowrap;overflow-wrap:normal;word-break:normal;flex:none;
+  font-variant-numeric:tabular-nums}
+.lista-reavaliacoes{margin-top:8px}
+.linha-reavaliacao{display:grid;align-items:center;column-gap:12px;row-gap:6px;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"nome nome" "data selo";
+  padding:12px 2px;border-bottom:1px solid var(--border-subtle)}
+.linha-reavaliacao:last-child{border-bottom:none;padding-bottom:2px}
+.linha-reavaliacao .nome-reavaliacao{grid-area:nome;min-width:0;font-weight:800;
+  line-height:1.35;overflow-wrap:break-word}
+.linha-reavaliacao .data-reavaliacao{grid-area:data;justify-self:start;
+  white-space:nowrap;overflow-wrap:normal;word-break:normal;
+  font-variant-numeric:tabular-nums;color:var(--text-secondary);font-weight:700}
+.linha-reavaliacao .badge{grid-area:selo;justify-self:end}
+@media(min-width:641px){
+  .linha-reavaliacao{grid-template-columns:minmax(0,1fr) auto auto;
+    grid-template-areas:"nome data selo";row-gap:0}
+  .linha-reavaliacao .data-reavaliacao{justify-self:end;text-align:right}
+}
+.aviso-discreto>span{min-width:0;overflow-wrap:break-word}
+.item-lista .grow{min-width:0}
+.item-lista .grow p{overflow-wrap:break-word}
+@media print{.linha-reavaliacao{break-inside:avoid}}
+/* ---------- sem Editar Perfil no topo (2026-12-30) ----------
+   Jackson: "Remover editar perfil no topo de usuario". Linha do
+   usuario limpa: avatar + nome inteiro a esquerda (quebra so entre
+   palavras, nunca corta com reticencias), Sair a direita; atalhos
+   abaixo intactos. Editar perfil segue fora do topo: aluno pelo
+   Perfil do menu inferior; administrador em Ver mais > Personais. */
+.caixa-azul-fixa .perfil-linha .quem b{white-space:normal;overflow:visible;
+  text-overflow:clip;overflow-wrap:break-word;line-height:1.25}
 </style>
 </head>
 <body>
@@ -2307,12 +2355,12 @@ if(typeof window!=="undefined")window.addEventListener("resize",ajustaRespiroTop
 function htmlCaixaAzulEquipe(){
   return'<header class="caixa-azul-fixa"><div class="perfil-linha">'
     +'<span class="avatar-wrap"><span data-avatar-usuario="'+esc(eu().uid)+'">'+avatarHtml(eu().nome)+"</span>"+htmlSeloOffline()+"</span>"
-    +'<div class="quem"><b>'+esc(eu().nome)+"</b>"+(ehAdmin()?'<button type="button" class="btn-editar-perfil" data-editar-perfil>Editar Perfil</button>':"<small>Personal</small>")+"</div>"
+    +'<div class="quem"><b>'+esc(eu().nome)+"</b></div>"
     +botaoSairUsuario()+"</div>"+htmlAtalhosEquipe()+"</header>";}
 function htmlCaixaAzulAluno(aluno){
   return'<header class="caixa-azul-fixa aluno"><div class="perfil-linha">'
     +'<span class="avatar-wrap">'+avatarHtml(aluno.nome)+htmlSeloOffline()+"</span>"
-    +'<div class="quem"><b>'+esc(aluno.nome)+'</b><button type="button" class="btn-editar-perfil" data-aba-aluno="perfil">Editar Perfil</button></div>'
+    +'<div class="quem"><b>'+esc(aluno.nome)+"</b></div>"
     +botaoSairUsuario()+"</div>"+htmlAtalhosAluno(aluno)+"</header>";}
 function ligaAvataresUsuario(){
   $$("[data-avatar-usuario]").forEach(async el=>{const u=S.usuarios.find(x=>x.uid===el.dataset.avatarUsuario);
@@ -2328,7 +2376,6 @@ function htmlEquipe(corpo){
   return '<div class="app-equipe">'+topo+'<main class="conteudo">'+corpo+"</main></div>"+inferior;}
 function ligaShell(){
   ligaAvataresUsuario();
-  const ep=$("[data-editar-perfil]");if(ep)ep.onclick=()=>modalPersonal(eu());
   $$("[data-aba]").forEach(b=>b.onclick=()=>{S.aba=b.dataset.aba;if(S.aba!=="alunos")S.alunoId=null;S.player=null;renderiza();window.scrollTo(0,0);});
   $$("[data-sair]").forEach(b=>b.onclick=()=>comBotaoCarregando(b,"Saindo…",async()=>{await auth.signOut();S.entrada="splash";}));
   ligaBotoesVideo(document);}
@@ -2386,7 +2433,7 @@ function htmlPainel(){const mes=hojeStr().slice(0,7);
     +'<section class="card cel-7"><div class="spread"><h3>Próximas reavaliações</h3>'
     +'<button type="button" class="linkbtn" data-aba="alunos">Ver alunos</button></div>'
     +((reavAtrasadas||reavProximas)?'<p class="small mt"><b>'+[reavAtrasadas?reavAtrasadas+" vencida(s)":"",reavProximas?reavProximas+" vencendo em até 7 dias":""].filter(Boolean).join(" · ")+"</b></p>":"")
-    +(reavaliacoes.length?'<table class="mt">'+reavaliacoes.slice(0,3).map(r=>'<tr><td><b>'+esc(r.aluno.nome)+'</b></td><td>'+fmtData(r.data)+'</td><td>'+(r.dias<0?selo("Atrasada há "+Math.abs(r.dias)+"d","erro"):r.dias===0?selo("Hoje","warn"):selo("Em "+r.dias+"d",r.dias<=7?"warn":""))+"</td></tr>").join("")+"</table>"
+    +(reavaliacoes.length?'<div class="lista-reavaliacoes">'+reavaliacoes.slice(0,3).map(r=>'<div class="linha-reavaliacao"><span class="nome-reavaliacao">'+esc(r.aluno.nome)+'</span><span class="data-reavaliacao">'+fmtData(r.data)+'</span>'+(r.dias<0?selo("Atrasada há "+Math.abs(r.dias)+"d","erro"):r.dias===0?selo("Hoje","warn"):selo("Em "+r.dias+"d",r.dias<=7?"warn":""))+"</div>").join("")+"</div>"
       :'<p class="dim small mt">Nenhuma reavaliação marcada. Ao salvar uma avaliação, informe a data da próxima.</p>')
     +"</section>"
     +'<button type="button" class="btn soft block cel-12" data-ver-mais="painel" aria-expanded="'+!!S.verMaisPainel+'">'+(S.verMaisPainel?"Ver menos":"Ver mais do painel")+"</button>"
@@ -2404,7 +2451,7 @@ function htmlPainel(){const mes=hojeStr().slice(0,7);
     +(feedbacks.length?'<div class="grid mt">'+feedbacks.map(f=>{const a=alunoPorId(f.alunoId);
         return'<div class="spread"><span><b>'+esc(a?a.nome:"Aluno")+"</b> · nota "+f.nota+"/5 · energia "+esc(f.energia||"—")
           +(f.mensagem?'<br><span class="small dim">“'+esc(f.mensagem)+'”</span>':"")+(f.dor?'<br><span class="small" style="color:var(--aviso)">Dor: '+esc(f.dor)+"</span>":"")
-          +'</span><span class="small dim">'+fmtData(f.data)+"</span></div>";}).join("")+"</div>"
+          +'</span><span class="small dim data-inteira">'+fmtData(f.data)+"</span></div>";}).join("")+"</div>"
       :'<p class="dim small mt">Nenhum feedback ainda. O aluno envia pelo Treino do Dia.</p>')
         +"</section>"
       :"")
@@ -2564,7 +2611,7 @@ function htmlFichaAluno(aluno){const meu=podeEditar(aluno);const cpf=cpfDoAluno(
     corpo='<div class="spread"><h3>Avaliações ('+avs.length+")</h3>"
       +(meu?'<button type="button" class="btn small" id="btn-nova-avaliacao">'+icone("mais")+" Nova avaliação</button>":"")+'</div><div class="grid mt">'
       +(avs.length?avs.slice().reverse().map(a=>{const c=avaliacaoCalculada(aluno,a);
-          return'<div class="card"><div class="spread"><b>'+fmtData(a.data)+"</b>"+selo((PROTOCOLOS.find(p=>p.id===c.proto)||{}).rotulo||c.proto)+"</div>"
+          return'<div class="card"><div class="spread"><b class="data-inteira">'+fmtData(a.data)+"</b>"+selo((PROTOCOLOS.find(p=>p.id===c.proto)||{}).rotulo||c.proto)+"</div>"
             +'<p class="small dim mt">Peso '+(c.peso!=null?fmtNum(c.peso,1)+" kg":"—")+" · IMC "+(c.imc!=null?fmtNum(c.imc,1):"—")+" · Gordura "+(c.gordura!=null?fmtNum(c.gordura,1)+"%":"—")+" · Massa magra "+(c.massaMagra!=null?fmtNum(c.massaMagra,1)+" kg":"—")
             +(a.avaliadorNome?" · por "+esc(a.avaliadorNome):"")+(a.proximaData?" · reavaliação "+fmtData(a.proximaData):"")+"</p>"
             +(c.dados.posturaCabeca||c.dados.posturaOmbros||c.dados.posturaColuna||c.dados.posturaQuadril||c.dados.posturaObs
