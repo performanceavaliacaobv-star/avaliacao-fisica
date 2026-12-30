@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<!-- persoNaldo 2026-12-30-upload-tema (LOCAL, nao publicado): Jackson "Botao de upload no tema do site" — todos os uploads (fotos de evolucao da avaliacao, foto do personal, arquivo do aluno PDF/foto) com botao pilula no tema azul/laranja, icone SVG, toque 52px, nome do arquivo escolhido, input nativo invisivel mas funcional/acessivel; tipos, limites, compressao e destinos intactos. Base caixa-azul-fixa local, regras 2026-12-29.3 intactas -->
+<!-- persoNaldo 2026-12-30-mesma-cor (LOCAL, nao publicado): Jackson "Preciso que a caixa de usuario seja mesma cor da caixa azul" — barra fixa do usuario e caixa azul de atalhos (Home/Painel) com EXATAMENTE o mesmo fundo azul-marinho solido #122A47, sem degrade nem brilho, visual de uma peca so em todas as telas logadas. Base cantos-retos+respiro local, regras 2026-12-29.3 intactas -->
+<!-- base anterior 2026-12-30-cantos-retos (LOCAL, nao publicado): Jackson "Nao usar cantos arendodados na caixa azul preciso que ela fique a uma pequena distancia da caixa de treino" — caixa azul (barra fixa + atalhos Home/Painel) com TODOS os cantos retos (raio 0 em cima e embaixo), 100% das laterais, zerada com o topo e fixa; pequena distancia de 14px entre a caixa azul e a caixa de treino/primeiro card, sem sobreposicao. Base caixa-fixa+upload-tema local, regras 2026-12-29.3 intactas -->
+<!-- base anterior 2026-12-30-upload-tema (LOCAL, nao publicado): Jackson "Botao de upload no tema do site" — todos os uploads (fotos de evolucao da avaliacao, foto do personal, arquivo do aluno PDF/foto) com botao pilula no tema azul/laranja, icone SVG, toque 52px, nome do arquivo escolhido, input nativo invisivel mas funcional/acessivel; tipos, limites, compressao e destinos intactos. Base caixa-azul-fixa local, regras 2026-12-29.3 intactas -->
 <!-- base anterior 2026-12-30-barra-azul-cheia (LOCAL, nao publicado): Jackson mandou print e pediu "A barra azul pode pegar 100% das laterais e ficar zerada com o topo, remover essa linha laranja na caixa de treino" — barra azul do usuario (Home aluno/Painel equipe) sem margem lateral nem respiro superior, cantos superiores retos e inferiores arredondados, no computador 100% da largura do conteudo centralizado; filete laranja vertical removido do card Treino de hoje (botao laranja mantido). Base sem-topo-menu-fixo publicada fa31a2f, regras 2026-12-29.3 intactas -->
 <!-- base anterior 2026-12-30-sem-topo-menu-fixo (publicado fa31a2f): Jackson mandou print e pediu "Remover menu superior e topo, colocar o botao de sair na mesma linha do usuario do lado direito, remover logo" + "Fixar o menu novo" — telas logadas sem topo/logo/menu superior; Sair (icone 48px) a direita na linha avatar+nome+Editar Perfil (Painel/Home, selo offline mantido); menu inferior FIXO em todas as larguras (celular largura toda, computador centralizado max 640px), respiro inferior no conteudo, safe-area; logo segue no login/favicon/relatorio. Base simplificado publicada 0fdb507, regras 2026-12-29.3 intactas -->
 <!-- base anterior 2026-12-30-simplificado (publicado 0fdb507): Jackson "Muita informacao na tela, simplifique" — Home do aluno so topo limpo + Treino de hoje + 3 atalhos essenciais e Ver mais + 2 numeros; Painel com resumo do dia enxuto, listas curtas com Ver todos e Ver mais para o resto; Alunos com checkbox so no modo Selecionar. Nenhuma funcao removida (grafico/metricas extras em Progresso). Base layout-gemini publicada a67df52, regras 2026-12-29.3 intactas -->
@@ -1199,6 +1201,33 @@ input[type="checkbox"].check{flex:none}
 .upload-tema.com-arquivo .upload-nome{display:block}
 .upload-tema input[type="file"]:disabled{cursor:not-allowed}
 .upload-tema.desabilitado{opacity:.55;pointer-events:none}
+/* ---------- caixa azul cantos retos + respiro (2026-12-30) ----------
+   Jackson: "Nao usar cantos arendodados na caixa azul preciso que
+   ela fique a uma pequena distancia da caixa de treino".
+   Todos os cantos da caixa azul retos (raio 0 em cima e embaixo,
+   barra fixa e caixa de atalhos), 100% das laterais, zerada com o
+   topo e fixa. Sem sobreposicao do card seguinte: a pequena
+   distancia ate a caixa de treino (Home) / primeiro card (Painel)
+   e de 14px (gap 18px da grade menos 4px de margem), e o
+   respiro interno inferior da caixa azul cai de 46px para 18px,
+   que existia so para a sobreposicao antiga. */
+.caixa-azul-fixa,.topo-mfit{border-radius:0}
+.topo-mfit{padding-bottom:18px;margin-bottom:-4px}
+.bento>.card-principal{margin-top:0}
+@media print{.topo-mfit{margin:0;padding:0;border-radius:0}}
+/* ---------- caixa do usuario mesma cor da caixa azul (2026-12-30) ----------
+   Jackson: "Preciso que a caixa de usuario seja mesma cor da caixa
+   azul". Antes a barra fixa do usuario era azul mais claro com
+   brilho laranja (degrade azul-superficie) e a caixa de atalhos
+   azul-marinho escuro (marinho-clone): dois tons, emenda visivel.
+   Agora as duas usam EXATAMENTE o mesmo fundo solido #122A47
+   (marinho da caixa azul), sem degrade para nao criar emenda onde
+   encostam: visual de uma peca azul so, aluno e equipe, celular
+   e computador. Texto branco/claro e circulos #1287D8 dos atalhos
+   seguem legiveis e distinguiveis sobre o fundo. */
+.caixa-azul-fixa,.topo-mfit{background:#122A47}
+@media print{.caixa-azul-fixa{display:none!important}
+  .topo-mfit{background:#fff;color:#000}}
 </style>
 </head>
 <body>
