@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- persoNivel 2026-12-30-descanso-dialogo (LOCAL, nao publicado): Jackson "Colocar tempo de descanso em caixa de dialogo" — ao iniciar o descanso (botao Descanso do exercicio ou ao marcar serie/exercicio feito, usando o tempo ja configurado no exercicio), abre caixa de dialogo por cima da tela com contagem regressiva grande, anel de progresso, nome do exercicio/proxima serie, botoes grandes -15s/Pausar/+15s, Pular descanso e Minimizar. Minimizar/tocar fora nao cancela: o timer continua no indicador fixo da tela e reabre tocando nele. Ao terminar: vibracao + bip curto + aviso, caixa mostra "Descanso concluido" com Continuar (fecha sozinha em 6s se ninguem tocar). Contagem por relogio (nao atrasa com a tela ocupada). Base menu-esconde local. Funcoes/regras/dados/logo salva intactos -->
 <!-- persoNivel 2026-12-30-menu-esconde (LOCAL, nao publicado): Jackson "Ao rolar a pagina para cima quero que o menu superior se esconda atras do topo" — rolando para cima (conteudo subindo) alem de limiar pequeno, a linha de atalhos desliza e some atras do header fixo (logo + Sair sempre visiveis); rolando para baixo ou no inicio da pagina, os atalhos voltam deslizando. Respiro do conteudo fica na altura cheia do topo (sem pulo, nada escondido atras), menu inferior fixo sempre, atalho escondido sem toque/foco (inert), movimento reduzido respeitado. Equipe e aluno, todas as telas logadas. Base ver-treino-dialogo local. Funcoes/regras/dados/logo salva intactos -->
 <!-- persoNivel 2026-12-30-ver-treino-dialogo (LOCAL, nao publicado): Jackson "Ao clicar em ver treino aparecer em uma caixa de dialogo, e campo de busca em treino para buscar alunos" — na tela Treino da equipe, Ver treino abre o plano em caixa de dialogo por cima da lista (fechar no X, tocando fora, Esc ou botao Fechar; acoes Editar/Periodo/Clonar/extra/historico dentro dela, subdialogos voltam para ela ao fechar); busca de alunos em Treino por nome/objetivo/personal filtrando o ja carregado/escopado (personal so os proprios, administrador todos), espera curta, limpar busca e mensagem sem resultado. Base tamanhos-reduzidos local. Funcoes/regras/dados/logo salva intactos -->
 <!-- persoNivel 2026-12-30-logo-150 (LOCAL, nao publicado): Jackson "Ampliar a logo em 150%" — logo do header 56px->84px (48px->72px em tela <=380px), faixa diagonal/varredura/linha laranja acompanhando, Sair alinhado e visivel, respiro do conteudo medido pela altura real do topo fixo. So o header; login/abertura/Configuracoes/relatorio e resto intocados. Funcoes/regras/dados/logo salva intactos -->
@@ -1716,6 +1717,50 @@ details{padding:5px 14px;border-radius:14px}
   .caixa-azul-fixa.menu-oculto .atalhos-fixos{transition:none}}
 @media print{.caixa-azul-fixa .atalhos-fixos{max-height:none!important;opacity:1;
   transform:none;visibility:visible}}
+
+/* ---------- descanso em caixa de dialogo (2026-12-30) ----------
+   Jackson: "Colocar tempo de descanso em caixa de dialogo".
+   Contagem grande com anel, botoes grandes; minimizar nao
+   cancela, o indicador fixo na tela reabre a caixa. */
+.descanso-fundo{position:fixed;inset:0;z-index:130;background:rgba(11,42,107,.42);
+  display:flex;align-items:flex-end;justify-content:center;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.descanso-caixa{background:linear-gradient(180deg,var(--bg-surface-elevated),var(--bg-surface) 200px);
+  border:1px solid var(--border-subtle);color:var(--text-primary);width:min(100%,440px);
+  max-height:94dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:24px 24px 0 0;
+  padding:17px 17px calc(17px + env(safe-area-inset-bottom));
+  box-shadow:0 18px 44px rgba(11,42,107,.22);animation:sobe .32s var(--mola);text-align:center}
+.descanso-caixa::before{content:"";display:block;width:46px;height:5px;border-radius:var(--pilula);
+  background:var(--border-strong);margin:-6px auto 12px}
+@media(min-width:720px){.descanso-fundo{align-items:center;padding:22px}
+  .descanso-caixa{border-radius:24px}.descanso-caixa::before{display:none}}
+.descanso-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left}
+.descanso-cab h2{margin:0;overflow-wrap:break-word}
+.descanso-cab .iconbtn{width:52px;height:52px;min-width:52px}
+.descanso-contexto{margin:4px 0 0;text-align:left;overflow-wrap:break-word}
+.descanso-anel{position:relative;width:min(62vw,230px);aspect-ratio:1;margin:16px auto 4px}
+.descanso-anel svg{width:100%;height:100%;transform:rotate(-90deg)}
+.descanso-anel .trilho{fill:none;stroke:var(--azul-soft);stroke-width:11}
+.descanso-anel .progresso{fill:none;stroke:var(--accent);stroke-width:11;stroke-linecap:round;
+  transition:stroke-dashoffset .3s linear}
+.descanso-caixa.concluido .descanso-anel .progresso{stroke:var(--success)}
+.descanso-centro{position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:2px;padding:0 18px}
+.descanso-tempo{font-size:clamp(44px,13vw,58px);font-weight:800;letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;line-height:1}
+.descanso-estado{font-size:13px;font-weight:700;color:var(--text-secondary)}
+.descanso-ajustes{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:8px;margin-top:14px}
+.descanso-ajustes .btn,.descanso-acoes .btn{min-height:52px;white-space:nowrap}
+.descanso-acoes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.descanso-acoes .btn:only-child{grid-column:1/-1}
+#timer-box .timer-abrir{width:100%;min-height:52px;display:flex;align-items:center;
+  justify-content:space-between;gap:10px;background:none;border:0;padding:0;
+  color:inherit;font:inherit;cursor:pointer;text-align:left}
+#timer-box .timer-abrir .timer-numero{font-size:26px}
+#timer-box .timer-dica{font-size:12.5px;font-weight:700;color:var(--text-secondary)}
+@media(prefers-reduced-motion:reduce){.descanso-caixa{animation:none}
+  .descanso-anel .progresso{transition:none}}
+@media print{.descanso-fundo{display:none!important}}
 </style>
 </head>
 <body>
@@ -4390,7 +4435,7 @@ function htmlRotinaAluno(aluno,sel){if(!sel)return vazio("Nenhum treino montado 
         +(x.e.rest?" · descanso "+esc(x.e.rest)+"s":"")+(x.e.note?" · "+esc(x.e.note):"")+"</p></div>"
         +'<button type="button" class="checkbtn'+(x.feito?" on":"")+'" data-check-ex="'+x.i+'" aria-pressed="'+x.feito+'" aria-label="Marcar '+esc(x.e.name)+' como feito">'+icone("check")+"</button></div>"
         +((botaoVideo(x.e.name,x.video)||x.e.rest)?'<div class="ex-acoes">'+botaoVideo(x.e.name,x.video)
-          +(x.e.rest?'<button type="button" class="btn ghost small" data-descanso="'+esc(x.e.rest)+'">'+icone("relogio")+" Descanso "+esc(x.e.rest)+"s</button>":"")
+          +(x.e.rest?'<button type="button" class="btn ghost small" data-descanso="'+esc(x.e.rest)+'" data-descanso-nome="'+esc(x.e.name)+'">'+icone("relogio")+" Descanso "+esc(x.e.rest)+"s</button>":"")
           +"</div>":"")
         +'<div class="carga-linha"><label for="carga-ex-'+x.i+'">Carga usada<small>Digite com vírgula se precisar</small></label>'
         +'<span class="campo-unidade"><input class="input" id="carga-ex-'+x.i+'" data-carga-ex="'+x.i+'" inputmode="decimal" placeholder="Ex.: 20" value="'+esc(x.carga)+'" aria-label="Carga usada em '+esc(x.e.name)+'"><span class="unidade">kg</span></span></div>'
@@ -4414,33 +4459,115 @@ function htmlRotinaAluno(aluno,sel){if(!sel)return vazio("Nenhum treino montado 
     +campo("Mensagem para o personal",'<textarea class="input" name="mensagem" aria-label="Mensagem" rows="2" maxlength="1000"></textarea>')
     +'<button class="btn block" type="submit">'+icone("enviar")+" Enviar feedback</button></form></div>"
     +'<div class="card mt timer-fixo" id="timer-box" hidden role="timer" aria-label="Timer de descanso">'
-    +'<div class="spread"><h3>'+icone("relogio")+' Descanso</h3><span class="timer-numero" id="timer-num">0s</span></div>'
-    +'<div class="barra mt"><i id="timer-barra" style="width:100%"></i></div>'
-    +'<div class="wrapflex mt"><button type="button" class="btn soft small" id="btn-reiniciar-timer">Reiniciar</button>'
-    +'<button type="button" class="btn soft small" id="btn-pausar-timer">Pausar</button>'
-    +'<button type="button" class="btn soft small" id="btn-mais10-timer">+10s</button>'
-    +'<button type="button" class="btn ghost small" id="btn-parar-timer">Fechar</button></div></div>';}
+    +'<button type="button" class="timer-abrir" id="btn-abrir-descanso" aria-label="Abrir o tempo de descanso">'
+    +'<span><b>'+icone("relogio")+' Descanso</b><br><span class="timer-dica" id="timer-dica">Toque para abrir</span></span>'
+    +'<span class="timer-numero" id="timer-num">0:00</span></button>'
+    +'<div class="barra mt"><i id="timer-barra" style="width:100%"></i></div></div>';}
+/* Descanso em caixa de dialogo (2026-12-30): contagem por relogio,
+   minimizar nao cancela (indicador fixo reabre), fim com vibracao,
+   bip curto e "Descanso concluido" com Continuar. */
 let timerDescanso=null,timerTotal=0,timerResta=0,timerPausado=false;
-function mostraTimer(){const n=$("#timer-num"),b=$("#timer-barra"),p=$("#btn-pausar-timer");
-  if(n)n.textContent=timerResta+"s";
+let timerFimEm=0,timerContexto="",timerConcluido=false,timerFechaAuto=null;
+const TIMER_ANEL_C=2*Math.PI*84;
+function fmtTimer(seg){seg=Math.max(0,Math.ceil(seg));
+  return Math.floor(seg/60)+":"+String(seg%60).padStart(2,"0");}
+function raizDescanso(){let r=$("#descanso-root");
+  if(!r){r=document.createElement("div");r.id="descanso-root";document.body.appendChild(r);}
+  return r;}
+function mostraTimer(){const n=$("#timer-num"),b=$("#timer-barra"),d=$("#timer-dica");
+  if(n)n.textContent=fmtTimer(timerResta);
   if(b)b.style.width=(timerTotal?Math.round(timerResta/timerTotal*100):0)+"%";
-  if(p)p.textContent=timerPausado?"Continuar":"Pausar";}
-function iniciaDescanso(segundos){const caixa=$("#timer-box");if(!caixa||!segundos)return;
-  caixa.hidden=false;timerTotal=segundos;timerResta=segundos;timerPausado=false;
-  mostraTimer();clearInterval(timerDescanso);
-  timerDescanso=setInterval(()=>{if(timerPausado)return;timerResta--;
-    if(timerResta<=0){timerResta=0;clearInterval(timerDescanso);mostraTimer();
-      aviso("Descanso acabou. Bora para a próxima série!");
-      try{navigator.vibrate&&navigator.vibrate(200);}catch(e){}}
-    else mostraTimer();},1000);
-  const reiniciar=$("#btn-reiniciar-timer");
-  if(reiniciar)reiniciar.onclick=()=>iniciaDescanso(timerTotal);
-  const pausar=$("#btn-pausar-timer");
-  if(pausar)pausar.onclick=()=>{timerPausado=!timerPausado;mostraTimer();};
-  const mais10=$("#btn-mais10-timer");
-  if(mais10)mais10.onclick=()=>{timerResta+=10;timerTotal+=10;mostraTimer();};
-  const parar=$("#btn-parar-timer");
-  if(parar)parar.onclick=()=>{clearInterval(timerDescanso);caixa.hidden=true;};}
+  if(d)d.textContent=timerConcluido?"Descanso concluído · toque para abrir"
+    :(timerPausado?"Pausado · toque para abrir":"Toque para abrir");
+  const t=$("#descanso-tempo"),anel=$("#descanso-progresso"),est=$("#descanso-estado"),
+    pausar=$("#btn-descanso-pausar");
+  if(t)t.textContent=fmtTimer(timerResta);
+  if(anel)anel.style.strokeDashoffset=String(TIMER_ANEL_C*(1-(timerTotal?timerResta/timerTotal:0)));
+  if(est)est.textContent=timerConcluido?"Descanso concluído"
+    :(timerPausado?"Pausado":"Respire e prepare a próxima série");
+  if(pausar)pausar.textContent=timerPausado?"Continuar":"Pausar";}
+function sincronizaTimerTela(){const caixa=$("#timer-box");
+  if(caixa)caixa.hidden=!(timerDescanso||timerConcluido);
+  const abrir=$("#btn-abrir-descanso");
+  if(abrir)abrir.onclick=abreDialogoDescanso;
+  mostraTimer();}
+function bipDescanso(){try{const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;const ctx=bipDescanso._ctx||(bipDescanso._ctx=new AC());
+  if(ctx.resume)ctx.resume();
+  [0,220].forEach(atraso=>{const o=ctx.createOscillator(),g=ctx.createGain();
+    o.type="sine";o.frequency.value=880;g.gain.value=0.12;
+    o.connect(g);g.connect(ctx.destination);
+    const t=ctx.currentTime+atraso/1000;
+    g.gain.setValueAtTime(0.12,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.18);
+    o.start(t);o.stop(t+0.2);});}catch(e){}}
+function concluiDescanso(){timerResta=0;timerConcluido=true;timerPausado=false;
+  clearInterval(timerDescanso);timerDescanso=null;
+  aviso("Descanso acabou. Bora para a próxima série!");
+  try{navigator.vibrate&&navigator.vibrate([200,100,200]);}catch(e){}
+  bipDescanso();
+  abreDialogoDescanso();sincronizaTimerTela();
+  clearTimeout(timerFechaAuto);
+  timerFechaAuto=setTimeout(()=>{if(timerConcluido)encerraDescanso();},6000);}
+function tiqueDescanso(){if(timerPausado)return;
+  timerResta=Math.max(0,Math.ceil((timerFimEm-Date.now())/1000));
+  if(timerResta<=0){concluiDescanso();return;}
+  mostraTimer();}
+function ajustaDescanso(delta){clearTimeout(timerFechaAuto);
+  if(timerConcluido&&delta<=0)return;
+  timerConcluido=false;
+  timerResta=Math.max(1,timerResta+delta);
+  timerTotal=Math.max(timerResta,timerTotal+delta);
+  if(!timerPausado)timerFimEm=Date.now()+timerResta*1000;
+  if(!timerDescanso)timerDescanso=setInterval(tiqueDescanso,250);
+  const caixa=$("#descanso-caixa");if(caixa)caixa.classList.remove("concluido");
+  const pular=$("#btn-descanso-pular");if(pular)pular.textContent="Pular descanso";
+  sincronizaTimerTela();}
+function encerraDescanso(){clearInterval(timerDescanso);timerDescanso=null;
+  clearTimeout(timerFechaAuto);timerConcluido=false;timerPausado=false;
+  timerTotal=0;timerResta=0;raizDescanso().innerHTML="";
+  const caixa=$("#timer-box");if(caixa)caixa.hidden=true;}
+function minimizaDescanso(){raizDescanso().innerHTML="";sincronizaTimerTela();}
+function abreDialogoDescanso(){if(!timerDescanso&&!timerConcluido)return;
+  const raiz=raizDescanso();
+  raiz.innerHTML='<div class="descanso-fundo"><div class="descanso-caixa'+(timerConcluido?" concluido":"")+'" id="descanso-caixa" role="dialog" aria-modal="true" aria-label="Tempo de descanso">'
+    +'<div class="descanso-cab"><h2>'+icone("relogio")+' Descanso</h2>'
+    +'<button type="button" class="iconbtn" id="btn-descanso-minimizar" aria-label="Minimizar o descanso">'+icone("fechar")+"</button></div>"
+    +(timerContexto?'<p class="small dim descanso-contexto">'+esc(timerContexto)+"</p>":"")
+    +'<div class="descanso-anel"><svg viewBox="0 0 200 200" aria-hidden="true">'
+    +'<circle class="trilho" cx="100" cy="100" r="84"></circle>'
+    +'<circle class="progresso" id="descanso-progresso" cx="100" cy="100" r="84" stroke-dasharray="'+TIMER_ANEL_C.toFixed(1)+'" stroke-dashoffset="0"></circle></svg>'
+    +'<div class="descanso-centro"><span class="descanso-tempo" id="descanso-tempo" role="timer" aria-label="Tempo restante de descanso">'+fmtTimer(timerResta)+"</span>"
+    +'<span class="descanso-estado" id="descanso-estado"></span></div></div>'
+    +'<div class="descanso-ajustes">'
+    +'<button type="button" class="btn soft" id="btn-descanso-menos15">−15s</button>'
+    +'<button type="button" class="btn soft" id="btn-descanso-pausar">Pausar</button>'
+    +'<button type="button" class="btn soft" id="btn-descanso-mais15">+15s</button></div>'
+    +'<div class="descanso-acoes">'
+    +'<button type="button" class="btn ghost" id="btn-descanso-minimizar2">Minimizar</button>'
+    +'<button type="button" class="btn laranja" id="btn-descanso-pular">'+(timerConcluido?"Continuar":"Pular descanso")+"</button></div>"
+    +"</div></div>";
+  const fundo=raiz.firstElementChild;
+  fundo.addEventListener("click",e=>{if(e.target===fundo)minimizaDescanso();});
+  $("#btn-descanso-minimizar").onclick=minimizaDescanso;
+  $("#btn-descanso-minimizar2").onclick=minimizaDescanso;
+  $("#btn-descanso-pular").onclick=encerraDescanso;
+  $("#btn-descanso-mais15").onclick=()=>ajustaDescanso(15);
+  $("#btn-descanso-menos15").onclick=()=>ajustaDescanso(-15);
+  $("#btn-descanso-pausar").onclick=()=>{if(timerConcluido)return;
+    timerPausado=!timerPausado;
+    if(timerPausado)timerResta=Math.max(0,Math.ceil((timerFimEm-Date.now())/1000));
+    else timerFimEm=Date.now()+timerResta*1000;
+    mostraTimer();};
+  mostraTimer();}
+function iniciaDescanso(segundos,contexto){segundos=Math.round(Number(segundos)||0);
+  if(!segundos||segundos<1)return;
+  clearTimeout(timerFechaAuto);
+  timerTotal=segundos;timerResta=segundos;timerPausado=false;timerConcluido=false;
+  timerContexto=String(contexto||"");
+  timerFimEm=Date.now()+segundos*1000;
+  clearInterval(timerDescanso);
+  timerDescanso=setInterval(tiqueDescanso,250);
+  sincronizaTimerTela();abreDialogoDescanso();}
 function leSeriesDaTela(i,qtd){
   return Array.from({length:qtd},(_,j)=>{
     const reps=document.querySelector('[data-reps-ex="'+i+'"][data-reps-serie="'+j+'"]');
@@ -4517,18 +4644,29 @@ function htmlAlunoTreinos(aluno){const pd=dadosPlano(aluno.id);const ws=pd.dados
 function ligaAlunoTreinos(aluno){const pd=dadosPlano(aluno.id);const ws=pd.dados.workouts||[];const tw=treinoDoDia(aluno);
   const sel=S.treinoSel!=null&&ws[S.treinoSel]?{plano:pd.plano,treino:ws[S.treinoSel],indice:S.treinoSel,todos:ws}:tw;
   $$("[data-sel-treino]").forEach(b=>b.onclick=()=>{S.treinoSel=Number(b.dataset.selTreino);renderiza();});
-  $$("[data-descanso]").forEach(b=>b.onclick=()=>iniciaDescanso(numero(b.dataset.descanso)));
+  $$("[data-descanso]").forEach(b=>b.onclick=()=>iniciaDescanso(numero(b.dataset.descanso),
+    b.dataset.descansoNome?"Descanso de "+b.dataset.descansoNome:""));
+  sincronizaTimerTela();
   if(sel){
     $$("[data-check-ex]").forEach(b=>b.onclick=async()=>{const idx=Number(b.dataset.checkEx);
       const feito=b.classList.contains("on");b.disabled=true;
-      try{await gravaItemChecklist(aluno,sel,idx,{done:!feito});renderiza();}
+      try{await gravaItemChecklist(aluno,sel,idx,{done:!feito});renderiza();
+        const ex=(sel.treino.exercises||[])[idx];
+        if(!feito&&ex&&numero(ex.rest)>0){const prox=(sel.treino.exercises||[])[idx+1];
+          iniciaDescanso(numero(ex.rest),prox?"Próximo exercício: "+prox.name:"Descanso de "+ex.name);}}
       catch(e){avisoErro(erroAmigavel(e));b.disabled=false;}});
     $$("[data-carga-ex]").forEach(inp=>inp.onchange=async()=>{const idx=Number(inp.dataset.cargaEx);
       try{await gravaItemChecklist(aluno,sel,idx,{load:inp.value.trim()});aviso("Carga registrada.");}
       catch(e){avisoErro(erroAmigavel(e));}});
     $$("[data-serie-ex]").forEach(b=>b.onclick=async()=>{const idx=Number(b.dataset.serieEx);
       const feita=b.classList.contains("on");b.disabled=true;
-      try{await gravaItemChecklist(aluno,sel,idx,{serie:Number(b.dataset.serieIdx),serieFeita:!feita});renderiza();}
+      try{await gravaItemChecklist(aluno,sel,idx,{serie:Number(b.dataset.serieIdx),serieFeita:!feita});renderiza();
+        const ex=(sel.treino.exercises||[])[idx];
+        if(!feita&&ex&&numero(ex.rest)>0){const qtd=Math.max(1,Math.min(10,parseInt(ex.sets,10)||1));
+          const prox=(sel.treino.exercises||[])[idx+1];
+          iniciaDescanso(numero(ex.rest),Number(b.dataset.serieIdx)+1<qtd
+            ?"Próxima série de "+ex.name
+            :(prox?"Próximo exercício: "+prox.name:"Descanso de "+ex.name));}}
       catch(e){avisoErro(erroAmigavel(e));b.disabled=false;}});
     $$("[data-reps-ex]").forEach(inp=>inp.onchange=async()=>{const idx=Number(inp.dataset.repsEx);
       try{await gravaItemChecklist(aluno,sel,idx,{});aviso("Repetições registradas.");}
@@ -4832,7 +4970,7 @@ aplicaLogoNaTela();
 carregaLogoRemota();
 if(auth)auth.onAuthStateChanged(aoMudarLogin);
 else renderiza();
-if(DEMO)window.__personaldoDemo={S,db:()=>db,dados:()=>demoDados,renderiza,logoAtual,carregaLogoRemota,comprimeLogo,atualizaIconesDaLogo,defineLogoPersonalizada};
+if(DEMO)window.__personaldoDemo={S,db:()=>db,dados:()=>demoDados,renderiza,logoAtual,carregaLogoRemota,comprimeLogo,atualizaIconesDaLogo,defineLogoPersonalizada,iniciaDescanso,estadoDescanso:()=>({total:timerTotal,resta:timerResta,pausado:timerPausado,concluido:timerConcluido,contexto:timerContexto})};
 </script>
 </body>
 </html>
