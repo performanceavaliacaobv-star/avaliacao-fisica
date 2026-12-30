@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!-- persoNível 2026-12-30-personivel (LOCAL, nao publicado): Jackson "Mudar o nome do sistema para persoNivel" — nome exibido persoNível (Treino & Evolução) em titulo/login/abertura/manifest/relatorio/textos; logo padrao embutida trocada pela persoNivel; chaves internas personaldo-* mantidas para nao quebrar login/cache; link/banco/regras intactos. Base icone-logo commitada db98cd3 -->
-<!-- persoNivel 2026-12-30-design-print (LOCAL, nao publicado): Jackson mandou print e pediu "Deixe o sistema com esse designer" — topo branco com logo persoNivel larga a esquerda + faixa curva azul-clara/laranja + Sair em quadrado azul bem claro; atalhos em circulos azul bem claro com nome embaixo; fundo cinza bem claro, cards brancos arredondados; Resumo do dia em 4 caixinhas coloridas suaves (azul/laranja/verde-agua/rosa) com icone+numero+rotulo; Alunos Ativos com +Aluno azul, busca arredondada com lupa, avatar circular azul, selos verdes Ativo/Em dia, WhatsApp verde claro e Ver ficha azul claro; Proximas reavaliacoes com Ver alunos laranja, data com calendario e selo laranja; menu inferior branco com item atual azul bem claro. Caixa azul-marinho sai. Funcoes/regras/logo salva intactas -->
+<!-- persoNivel 2026-12-30-design-descricao (LOCAL, nao publicado): Jackson mandou a descricao detalhada do design — faixa diagonal curva cinza bem claro atras da logo horizontal, onda laranja sutil embaixo do topo, atalhos pastel com respiro generoso, Resumo pastel borda fina/numero negrito, +Aluno azul royal, WhatsApp menta/Ver ficha azul suave, menu inferior com pilula suave, sombras nitidas leves. Funcoes/regras/logo salva intactas -->
+<!-- base anterior 2026-12-30-design-print (LOCAL, nao publicado): Jackson mandou print e pediu "Deixe o sistema com esse designer" — topo branco com logo persoNivel larga a esquerda + faixa curva azul-clara/laranja + Sair em quadrado azul bem claro; atalhos em circulos azul bem claro com nome embaixo; fundo cinza bem claro, cards brancos arredondados; Resumo do dia em 4 caixinhas coloridas suaves (azul/laranja/verde-agua/rosa) com icone+numero+rotulo; Alunos Ativos com +Aluno azul, busca arredondada com lupa, avatar circular azul, selos verdes Ativo/Em dia, WhatsApp verde claro e Ver ficha azul claro; Proximas reavaliacoes com Ver alunos laranja, data com calendario e selo laranja; menu inferior branco com item atual azul bem claro. Caixa azul-marinho sai. Funcoes/regras/logo salva intactas -->
 <!-- base anterior 2026-12-30-icone-logo-automatico (LOCAL, nao publicado): Jackson "Quando eu trocar a logo do sistema teria como atualizar a do icone automatico" — ao salvar/trocar/voltar a logo padrao, favicon, apple-touch-icon e manifest PWA dinamico (icones quadrados 192/512 gerados da logo atual, fundo branco ou azul-marinho conforme contraste, sem distorcer/cortar) atualizam sozinhos; atalho novo na tela inicial ja pega o icone novo. Limite registrado na tela: icone do APK ja instalado e atalho antigo nao mudam sozinhos (Android fixa na instalacao) — so APK novo ou remover e adicionar o atalho de novo. Base logo-editavel commitada 88a70e44, regras 2026-12-30.1 sem mudanca -->
 <!-- base anterior 2026-12-30-logo-editavel: Jackson "Em configuracoes a logo precisa ser editavel, com botao de upload" — Configuracoes (so administrador) com previa, upload no tema (Enviar/Trocar logo), compressao/redimensionamento no aparelho preservando transparencia quando possivel, limite seguro e Voltar a logo padrao com confirmacao. Logo guardada em imagens/logo (Firestore), leitura publica so desse documento para valer tambem no login, escrita/exclusao so administrador; regras 2026-12-30.1 preparadas para publicar junto. Cache local, leitura remota uma vez por abertura, aplicada na abertura/login/relatorio/favicon/configuracoes. Base sem-editar-perfil local/em publicacao -->
 <!-- base anterior 2026-12-30-sem-editar-perfil-topo (LOCAL, nao publicado): Jackson "Remover editar perfil no topo de usuario" — barra fixa do usuario so com avatar + nome inteiro (sem cortar) a esquerda e Sair a direita, em todas as telas logadas (aluno e equipe); funcao mantida fora do topo: aluno pelo Perfil do menu inferior, administrador em Ver mais > Personais > Editar/Foto no proprio card (senha em Configuracoes). Base reavaliacoes-organizadas local/em publicacao, regras 2026-12-29.3 intactas -->
@@ -1451,6 +1452,55 @@ body{background:#F3F5F9}
 .login-wrap{background:#F3F5F9}
 .login-card{background:#fff;border:1px solid #E8EDF4;border-radius:24px;box-shadow:none}
 .login-logo img{object-fit:contain}
+
+/* ---------- design da descricao (2026-12-30) ----------
+   Jackson mandou a descricao detalhada do design (refinamento do
+   print): faixa diagonal curva cinza bem claro no canto superior
+   esquerdo atras da logo horizontal, onda curva laranja sutil
+   embaixo do topo, Sair arredondado azul claro; 4 atalhos em
+   circulos pastel suaves com espacamento vertical generoso;
+   Resumo do dia pastel com borda fina colorida e numero em
+   negrito; +Aluno azul royal, WhatsApp verde-menta suave, Ver
+   ficha azul suave; menu inferior claro com pilula suave no item
+   atual; sombras nitidas e leves (crisp shadows), cantos
+   arredondados, legibilidade alta. Funcoes/regras intactas. */
+.caixa-azul-fixa{border-bottom:none;padding-bottom:16px;
+  box-shadow:0 1px 2px rgba(22,35,59,.05),0 10px 28px -18px rgba(22,35,59,.28)}
+.topo-logo-linha{position:relative;padding-bottom:12px}
+.topo-logo-linha::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;
+  pointer-events:none;opacity:.9;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 14' preserveAspectRatio='none'%3E%3Cpath d='M0 12 C110 2 250 2 400 10 L400 14 L0 14 Z' fill='%23F47A20' fill-opacity='.28'/%3E%3Cpath d='M0 13 C120 5 260 5 400 12' fill='none' stroke='%23F47A20' stroke-width='2'/%3E%3C/svg%3E") left bottom/100% 100% no-repeat}
+.logo-topo{padding:6px 4px 6px 2px;border-radius:18px}
+.logo-topo::before{content:"";position:absolute;inset:-14px auto -10px -34px;width:78%;
+  background:linear-gradient(112deg,#EEF1F6 0%,#F4F6FA 62%,rgba(244,246,250,0) 100%);
+  border-radius:0 0 90px 0;transform:skewX(-14deg);pointer-events:none}
+.logo-topo img{position:relative;z-index:1}
+.logo-topo .faixa-curva{position:relative;z-index:1;opacity:.85}
+.btn-sair-usuario{border-radius:18px;box-shadow:0 4px 14px -8px rgba(29,95,191,.55)}
+.caixa-azul-fixa .atalhos-simples{margin-top:18px}
+.caixa-azul-fixa .atalho-circular{min-height:94px;gap:9px;padding:6px 2px}
+.caixa-azul-fixa .atalho-circular .circulo{width:58px;height:58px;min-width:58px;
+  box-shadow:inset 0 0 0 1px rgba(22,35,59,.05),0 5px 14px -9px rgba(22,35,59,.45)}
+.caixa-azul-fixa .atalho-circular:nth-child(1) .circulo{background:#EAF2FD;color:#1D5FBF}
+.caixa-azul-fixa .atalho-circular:nth-child(2) .circulo{background:#FFF1E3;color:#D96A11}
+.caixa-azul-fixa .atalho-circular:nth-child(3) .circulo{background:#E7F6EC;color:#12805C}
+.caixa-azul-fixa .atalho-circular:nth-child(4) .circulo{background:#F0EBFD;color:#6D4AC8}
+.caixa-azul-fixa .atalho-circular.on{color:#16233B;font-weight:800}
+.caixa-azul-fixa .atalho-circular.on .circulo{box-shadow:inset 0 0 0 2px currentColor,0 6px 16px -9px rgba(22,35,59,.5)}
+@media(max-width:380px){
+  .caixa-azul-fixa .atalho-circular{min-height:88px}
+  .caixa-azul-fixa .atalho-circular .circulo{width:52px;height:52px;min-width:52px}}
+.card,.card-principal{box-shadow:0 1px 2px rgba(22,35,59,.06),0 12px 28px -18px rgba(22,35,59,.30)}
+.resumo-dia .num{border-width:1px;box-shadow:0 4px 14px -10px rgba(22,35,59,.35)}
+.resumo-dia .num b{font-weight:800}
+.btn-adicionar{background:#1D4ED8;box-shadow:0 8px 18px -10px rgba(29,78,216,.75)}
+.linha-aluno .btn-whats{background:#E3F6EC;color:#0E7C4F}
+.linha-aluno .btn-ficha{background:#E8F1FE;color:#1D4ED8}
+.nav-inferior{box-shadow:0 -1px 2px rgba(22,35,59,.05),0 -12px 28px -20px rgba(22,35,59,.35)}
+.nav-inferior button{margin:2px 4px;border-radius:20px}
+.nav-inferior button.on{background:#EAF2FD;color:#1D5FBF;
+  box-shadow:inset 0 0 0 1px #D6E6FB}
+.login-card{box-shadow:0 1px 2px rgba(22,35,59,.06),0 16px 36px -20px rgba(22,35,59,.35)}
 @media print{.caixa-azul-fixa{display:none!important}.conteudo{padding-top:28px!important}}
 </style>
 </head>
@@ -2655,12 +2705,12 @@ function ajustaRespiroTopo(){const caixa=$(".caixa-azul-fixa"),conteudo=$(".cont
 if(typeof window!=="undefined")window.addEventListener("resize",ajustaRespiroTopo);
 function htmlCaixaAzulEquipe(){
   return'<header class="caixa-azul-fixa"><div class="perfil-linha topo-logo-linha">'
-    +'<div class="logo-topo"><img data-logo-atual alt="persoNível — Treino & Evolução" src="'+logoAtual()+'"><svg class="faixa-curva" viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><path d="M8 60 C50 58 84 34 120 0 L120 60 Z" fill="#DCEBFD"/><path d="M26 60 C64 56 94 34 120 10 L120 26 C96 46 66 58 34 60 Z" fill="#F47A20"/></svg></div>'
+    +'<div class="logo-topo"><img data-logo-atual alt="persoNível — Treino & Evolução" src="'+logoAtual()+'"><svg class="faixa-curva" viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><path d="M8 60 C50 58 84 34 120 0 L120 60 Z" fill="#EEF1F6"/><path d="M26 60 C64 56 94 34 120 10 L120 26 C96 46 66 58 34 60 Z" fill="#F47A20"/></svg></div>'
     +htmlSeloOffline()
     +botaoSairUsuario()+"</div>"+htmlAtalhosEquipe()+"</header>";}
 function htmlCaixaAzulAluno(aluno){
   return'<header class="caixa-azul-fixa aluno"><div class="perfil-linha topo-logo-linha">'
-    +'<div class="logo-topo"><img data-logo-atual alt="persoNível — Treino & Evolução" src="'+logoAtual()+'"><svg class="faixa-curva" viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><path d="M8 60 C50 58 84 34 120 0 L120 60 Z" fill="#DCEBFD"/><path d="M26 60 C64 56 94 34 120 10 L120 26 C96 46 66 58 34 60 Z" fill="#F47A20"/></svg></div>'
+    +'<div class="logo-topo"><img data-logo-atual alt="persoNível — Treino & Evolução" src="'+logoAtual()+'"><svg class="faixa-curva" viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><path d="M8 60 C50 58 84 34 120 0 L120 60 Z" fill="#EEF1F6"/><path d="M26 60 C64 56 94 34 120 10 L120 26 C96 46 66 58 34 60 Z" fill="#F47A20"/></svg></div>'
     +htmlSeloOffline()
     +botaoSairUsuario()+"</div>"+htmlAtalhosAluno(aluno)+"</header>";}
 function ligaAvataresUsuario(){
