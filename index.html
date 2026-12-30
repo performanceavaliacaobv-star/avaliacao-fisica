@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- persoNivel 2026-12-30-menu-esconde (LOCAL, nao publicado): Jackson "Ao rolar a pagina para cima quero que o menu superior se esconda atras do topo" — rolando para cima (conteudo subindo) alem de limiar pequeno, a linha de atalhos desliza e some atras do header fixo (logo + Sair sempre visiveis); rolando para baixo ou no inicio da pagina, os atalhos voltam deslizando. Respiro do conteudo fica na altura cheia do topo (sem pulo, nada escondido atras), menu inferior fixo sempre, atalho escondido sem toque/foco (inert), movimento reduzido respeitado. Equipe e aluno, todas as telas logadas. Base ver-treino-dialogo local. Funcoes/regras/dados/logo salva intactos -->
 <!-- persoNivel 2026-12-30-ver-treino-dialogo (LOCAL, nao publicado): Jackson "Ao clicar em ver treino aparecer em uma caixa de dialogo, e campo de busca em treino para buscar alunos" — na tela Treino da equipe, Ver treino abre o plano em caixa de dialogo por cima da lista (fechar no X, tocando fora, Esc ou botao Fechar; acoes Editar/Periodo/Clonar/extra/historico dentro dela, subdialogos voltam para ela ao fechar); busca de alunos em Treino por nome/objetivo/personal filtrando o ja carregado/escopado (personal so os proprios, administrador todos), espera curta, limpar busca e mensagem sem resultado. Base tamanhos-reduzidos local. Funcoes/regras/dados/logo salva intactos -->
 <!-- persoNivel 2026-12-30-logo-150 (LOCAL, nao publicado): Jackson "Ampliar a logo em 150%" — logo do header 56px->84px (48px->72px em tela <=380px), faixa diagonal/varredura/linha laranja acompanhando, Sair alinhado e visivel, respiro do conteudo medido pela altura real do topo fixo. So o header; login/abertura/Configuracoes/relatorio e resto intocados. Funcoes/regras/dados/logo salva intactos -->
 <!-- persoNivel 2026-12-30-header-logo (LOCAL, nao publicado): Jackson mandou print do aparelho e pediu editar SOMENTE o header usando a logo do upload/salva — emblema+perso azul royal #1E56B8/Nivel laranja #FF6600+tagline dentro de faixa diagonal curva cinza bem claro, varredura curva laranja vibrante fina fluindo a direita, Sair quadrado arredondado azul claro alinhado, linha fina laranja na borda inferior do header. Resto intocado; unica excecao: rotulos do Resumo do dia nao quebram mais no meio da palavra (quebra so entre palavras). Funcoes/regras/dados/logo salva intactos -->
@@ -1692,6 +1693,29 @@ details{padding:5px 14px;border-radius:14px}
   color:#5B6B84;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .busca-treino .limpar-busca svg{width:20px;height:20px}
 .busca-treino .limpar-busca:active{background:#EAF2FD;color:#1D5FBF}
+
+/* ---------- menu superior esconde ao rolar (2026-12-30) ----------
+   Jackson: "Ao rolar a pagina para cima quero que o menu
+   superior se esconda atras do topo". Rolando para cima, a
+   linha de atalhos desliza para cima e some atras do header
+   (logo + Sair sempre visiveis); rolando para baixo ou no
+   inicio, ela volta. O respiro do conteudo continua medido
+   pela altura CHEIA do topo (ajustaRespiroTopo soma a altura
+   dos atalhos quando escondidos): o conteudo nao pula e nada
+   fica escondido atras do header. Menu inferior intacto. */
+.caixa-azul-fixa{transition:padding-bottom .30s ease}
+.caixa-azul-fixa .atalhos-fixos{overflow:hidden;max-height:340px;opacity:1;
+  transform:translateY(0);visibility:visible;
+  transition:max-height .30s ease,opacity .22s ease,transform .30s ease,visibility 0s}
+.caixa-azul-fixa.menu-oculto{padding-bottom:6px}
+.caixa-azul-fixa.menu-oculto .atalhos-fixos{max-height:0!important;opacity:0;
+  transform:translateY(-26px);visibility:hidden;pointer-events:none;
+  transition:max-height .30s ease,opacity .22s ease,transform .30s ease,visibility 0s linear .30s}
+@media (prefers-reduced-motion:reduce){
+  .caixa-azul-fixa,.caixa-azul-fixa .atalhos-fixos,
+  .caixa-azul-fixa.menu-oculto .atalhos-fixos{transition:none}}
+@media print{.caixa-azul-fixa .atalhos-fixos{max-height:none!important;opacity:1;
+  transform:none;visibility:visible}}
 </style>
 </head>
 <body>
@@ -2889,17 +2913,53 @@ function htmlAtalhosAluno(aluno){
     +"</div>";}
 /* respiro do conteudo = altura real do conjunto fixo (usuario +
    atalhos, com ou sem "Ver mais") + 14px: nada escondido atras */
+/* menu superior esconde ao rolar para cima, volta ao rolar para
+   baixo ou no inicio; header (logo + Sair) sempre visivel */
+let menuSuperiorOculto=false,ultimoScrollY=0,acumuladoScroll=0,scrollMenuAgendado=false;
+function aplicaEstadoMenuSuperior(){const caixa=$(".caixa-azul-fixa");if(!caixa)return;
+  caixa.classList.toggle("menu-oculto",menuSuperiorOculto);
+  const atalhos=caixa.querySelector(".atalhos-fixos");if(!atalhos)return;
+  if(menuSuperiorOculto){atalhos.setAttribute("aria-hidden","true");atalhos.inert=true;}
+  else{atalhos.removeAttribute("aria-hidden");atalhos.inert=false;
+    if(atalhos.scrollHeight)atalhos.style.maxHeight=atalhos.scrollHeight+"px";}}
+function defineMenuSuperior(oculto){if(menuSuperiorOculto===oculto)return;
+  menuSuperiorOculto=oculto;aplicaEstadoMenuSuperior();}
+function aoRolarPaginaMenu(){if(scrollMenuAgendado)return;scrollMenuAgendado=true;
+  requestAnimationFrame(()=>{scrollMenuAgendado=false;
+    const y=Math.max(0,window.scrollY||document.documentElement.scrollTop||0);
+    const delta=y-ultimoScrollY;ultimoScrollY=y;
+    if(!$(".caixa-azul-fixa")){acumuladoScroll=0;return;}
+    if(y<=24){acumuladoScroll=0;defineMenuSuperior(false);return;}
+    if(Math.abs(delta)<2)return;
+    acumuladoScroll=(acumuladoScroll*delta>0)?acumuladoScroll+delta:delta;
+    const focoNosAtalhos=document.activeElement&&document.activeElement.closest
+      &&document.activeElement.closest(".atalhos-fixos");
+    if(acumuladoScroll>28&&y>120&&!focoNosAtalhos){defineMenuSuperior(true);acumuladoScroll=0;}
+    else if(acumuladoScroll<-18){defineMenuSuperior(false);acumuladoScroll=0;}});}
+if(typeof window!=="undefined"){ultimoScrollY=Math.max(0,window.scrollY||0);
+  window.addEventListener("scroll",aoRolarPaginaMenu,{passive:true});}
 function ajustaRespiroTopo(){const caixa=$(".caixa-azul-fixa"),conteudo=$(".conteudo");
   if(!caixa||!conteudo)return;
-  conteudo.style.paddingTop=(caixa.offsetHeight+14)+"px";}
+  const atalhos=caixa.querySelector(".atalhos-fixos");
+  let extra=0;
+  if(atalhos&&menuSuperiorOculto){
+    /* respiro na altura cheia: soma atalhos escondidos + a
+       diferenca do padding-bottom (16px visivel, 6px oculto),
+       para o conteudo nao pular quando o menu some/volta */
+    extra=(atalhos.scrollHeight||Number(caixa.dataset.alturaAtalhos)||0)
+      -atalhos.offsetHeight+10;}
+  else if(atalhos&&atalhos.scrollHeight){
+    caixa.dataset.alturaAtalhos=atalhos.scrollHeight;}
+  aplicaEstadoMenuSuperior();
+  conteudo.style.paddingTop=(caixa.offsetHeight+extra+14)+"px";}
 if(typeof window!=="undefined")window.addEventListener("resize",ajustaRespiroTopo);
 function htmlCaixaAzulEquipe(){
-  return'<header class="caixa-azul-fixa"><div class="perfil-linha topo-logo-linha">'
+  return'<header class="caixa-azul-fixa'+(menuSuperiorOculto?" menu-oculto":"")+'"><div class="perfil-linha topo-logo-linha">'
     +'<div class="logo-topo"><img data-logo-atual alt="persoNível — Treino & Evolução" src="'+logoAtual()+'"><svg class="faixa-curva" viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="varredura-laranja" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FF6600" stop-opacity=".55"/><stop offset="1" stop-color="#FF6600"/></linearGradient></defs><path d="M8 60 C50 58 84 34 120 0 L120 60 Z" fill="#EEF1F6"/><path d="M22 60 C62 57 94 33 120 8 L120 19 C96 42 64 56 30 60 Z" fill="url(#varredura-laranja)"/></svg></div>'
     +htmlSeloOffline()
     +botaoSairUsuario()+"</div>"+htmlAtalhosEquipe()+"</header>";}
 function htmlCaixaAzulAluno(aluno){
-  return'<header class="caixa-azul-fixa aluno"><div class="perfil-linha topo-logo-linha">'
+  return'<header class="caixa-azul-fixa aluno'+(menuSuperiorOculto?" menu-oculto":"")+'"><div class="perfil-linha topo-logo-linha">'
     +'<div class="logo-topo"><img data-logo-atual alt="persoNível — Treino & Evolução" src="'+logoAtual()+'"><svg class="faixa-curva" viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="varredura-laranja" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FF6600" stop-opacity=".55"/><stop offset="1" stop-color="#FF6600"/></linearGradient></defs><path d="M8 60 C50 58 84 34 120 0 L120 60 Z" fill="#EEF1F6"/><path d="M22 60 C62 57 94 33 120 8 L120 19 C96 42 64 56 30 60 Z" fill="url(#varredura-laranja)"/></svg></div>'
     +htmlSeloOffline()
     +botaoSairUsuario()+"</div>"+htmlAtalhosAluno(aluno)+"</header>";}
