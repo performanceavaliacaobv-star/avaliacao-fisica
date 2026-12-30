@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // Avaliação Física — Academia Performance
-// Regras versão 2026-12-29.2
+// Regras versão 2026-12-29.3
 // Sem login: só a leitura do documento de instalação (para a tela de
 // entrada saber se o sistema já foi instalado).
 // Equipe (administrador/personal com perfil ativo em usuarios/{uid}):
@@ -64,6 +64,19 @@ rules_version = '2';
 // personal. Administrador lê todos; aluno só os próprios. Publicar a
 // tela nova ANTES destas regras (ela já grava o campo e filtra a
 // consulta); regra antiga com tela nova também funciona.
+// Versão 2026-12-29.3 (fila offline do checklist, aditiva): a criação
+// do checklist pelo próprio aluno passa a aceitar criadoEm de até
+// 7 dias atrás (antes 48h) e a correção pelo próprio aluno passa a
+// valer por até 7 dias da criação (antes 24h), para a marcação feita
+// sem internet sincronizar quando a conexão voltar. Nada mais muda:
+// continua só o próprio aluno ativo (acessoUid == auth, studentSelf),
+// schema validChecklist, plano do próprio aluno, responsável igual ao
+// do cadastro e, na correção, aluno/plano/data/criadoEm imutáveis.
+// Excluir segue só nas primeiras 24h. O aluno já podia registrar
+// "treino esquecido" de qualquer data passada com criadoEm de hoje,
+// então a janela maior não abre backdating novo — só não perde a
+// marcação guardada no aparelho. Publicar a tela ANTES destas regras;
+// com a regra antiga a fila continua guardada e tenta de novo.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -548,7 +561,8 @@ service cloud.firestore {
     }
 
     // Checklist de treino: o aluno conclui o treino dele e pode
-    // corrigir/excluir o registro nas primeiras 24h (mesmo dia).
+    // corrigir o registro por até 7 dias da criação (inclui a fila
+    // offline guardada no aparelho); excluir, só nas primeiras 24h.
     // Administrador e personal responsável acompanham (somente
     // leitura); a equipe só ajusta os campos de vínculo/responsável
     // quando o acesso ou o responsável muda. Personal de outro aluno
@@ -567,13 +581,13 @@ service cloud.firestore {
         && exists(/databases/$(database)/documents/planos/$(string(request.resource.data.planoId)))
         && get(/databases/$(database)/documents/planos/$(string(request.resource.data.planoId))).data.alunoId == request.resource.data.alunoId
         && request.resource.data.criadoEm <= request.time.toMillis() + 600000
-        && request.resource.data.criadoEm >= request.time.toMillis() - 172800000;
+        && request.resource.data.criadoEm >= request.time.toMillis() - 604800000;
       allow update: if validChecklist(request.resource.data)
         && request.resource.data.id == resource.data.id
         && request.resource.data.alunoId == resource.data.alunoId
         && (
           (
-            // Correção pelo próprio aluno, só nas primeiras 24h e sem
+            // Correção pelo próprio aluno, por até 7 dias e sem
             // trocar aluno, plano, data nem o momento da criação.
             resource.data.acessoUid == request.auth.uid
             && studentSelf(resource.data.alunoId)
@@ -584,7 +598,7 @@ service cloud.firestore {
             && request.resource.data.planoId == resource.data.planoId
             && request.resource.data.data == resource.data.data
             && request.resource.data.criadoEm == resource.data.criadoEm
-            && request.time.toMillis() - resource.data.criadoEm <= 86400000
+            && request.time.toMillis() - resource.data.criadoEm <= 604800000
           )
           || (
             // Equipe ajustando vínculo/responsável (troca de acesso,
