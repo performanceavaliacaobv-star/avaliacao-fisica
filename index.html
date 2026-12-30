@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!-- persoNível 2026-12-30-personivel (LOCAL, nao publicado): Jackson "Mudar o nome do sistema para persoNivel" — nome exibido persoNível (Treino & Evolução) em titulo/login/abertura/manifest/relatorio/textos; logo padrao embutida trocada pela persoNivel; chaves internas personaldo-* mantidas para nao quebrar login/cache; link/banco/regras intactos. Base icone-logo commitada db98cd3 -->
-<!-- persoNaldo 2026-12-30-icone-logo-automatico (LOCAL, nao publicado): Jackson "Quando eu trocar a logo do sistema teria como atualizar a do icone automatico" — ao salvar/trocar/voltar a logo padrao, favicon, apple-touch-icon e manifest PWA dinamico (icones quadrados 192/512 gerados da logo atual, fundo branco ou azul-marinho conforme contraste, sem distorcer/cortar) atualizam sozinhos; atalho novo na tela inicial ja pega o icone novo. Limite registrado na tela: icone do APK ja instalado e atalho antigo nao mudam sozinhos (Android fixa na instalacao) — so APK novo ou remover e adicionar o atalho de novo. Base logo-editavel commitada 88a70e44, regras 2026-12-30.1 sem mudanca -->
+<!-- persoNivel 2026-12-30-design-print (LOCAL, nao publicado): Jackson mandou print e pediu "Deixe o sistema com esse designer" — topo branco com logo persoNivel larga a esquerda + faixa curva azul-clara/laranja + Sair em quadrado azul bem claro; atalhos em circulos azul bem claro com nome embaixo; fundo cinza bem claro, cards brancos arredondados; Resumo do dia em 4 caixinhas coloridas suaves (azul/laranja/verde-agua/rosa) com icone+numero+rotulo; Alunos Ativos com +Aluno azul, busca arredondada com lupa, avatar circular azul, selos verdes Ativo/Em dia, WhatsApp verde claro e Ver ficha azul claro; Proximas reavaliacoes com Ver alunos laranja, data com calendario e selo laranja; menu inferior branco com item atual azul bem claro. Caixa azul-marinho sai. Funcoes/regras/logo salva intactas -->
+<!-- base anterior 2026-12-30-icone-logo-automatico (LOCAL, nao publicado): Jackson "Quando eu trocar a logo do sistema teria como atualizar a do icone automatico" — ao salvar/trocar/voltar a logo padrao, favicon, apple-touch-icon e manifest PWA dinamico (icones quadrados 192/512 gerados da logo atual, fundo branco ou azul-marinho conforme contraste, sem distorcer/cortar) atualizam sozinhos; atalho novo na tela inicial ja pega o icone novo. Limite registrado na tela: icone do APK ja instalado e atalho antigo nao mudam sozinhos (Android fixa na instalacao) — so APK novo ou remover e adicionar o atalho de novo. Base logo-editavel commitada 88a70e44, regras 2026-12-30.1 sem mudanca -->
 <!-- base anterior 2026-12-30-logo-editavel: Jackson "Em configuracoes a logo precisa ser editavel, com botao de upload" — Configuracoes (so administrador) com previa, upload no tema (Enviar/Trocar logo), compressao/redimensionamento no aparelho preservando transparencia quando possivel, limite seguro e Voltar a logo padrao com confirmacao. Logo guardada em imagens/logo (Firestore), leitura publica so desse documento para valer tambem no login, escrita/exclusao so administrador; regras 2026-12-30.1 preparadas para publicar junto. Cache local, leitura remota uma vez por abertura, aplicada na abertura/login/relatorio/favicon/configuracoes. Base sem-editar-perfil local/em publicacao -->
 <!-- base anterior 2026-12-30-sem-editar-perfil-topo (LOCAL, nao publicado): Jackson "Remover editar perfil no topo de usuario" — barra fixa do usuario so com avatar + nome inteiro (sem cortar) a esquerda e Sair a direita, em todas as telas logadas (aluno e equipe); funcao mantida fora do topo: aluno pelo Perfil do menu inferior, administrador em Ver mais > Personais > Editar/Foto no proprio card (senha em Configuracoes). Base reavaliacoes-organizadas local/em publicacao, regras 2026-12-29.3 intactas -->
 <!-- base anterior 2026-12-30-reavaliacoes-organizadas (LOCAL, nao publicado): Jackson mandou print do Painel e pediu "Em proximas avaliacoes texto cortado e fora de lugar, organize" — lista de Proximas reavaliacoes sem tabela apertada: nome inteiro (quebra so entre palavras), data inteira numa linha e selo inteiro numa linha; no celular nome em cima e data a esquerda/selo a direita embaixo, no computador nome a esquerda e data+selo alinhados a direita. Mesmo padrao nas listas irmas: selo nunca quebra no meio, data marcada nao quebra, celula de tabela quebra entre palavras. Base ux-ui publicada 8739dba, regras 2026-12-29.3 intactas -->
@@ -1358,6 +1359,99 @@ td,th{overflow-wrap:break-word}
 .logo-erro{margin-top:8px}
 .login-logo img,.logo-card img{max-height:180px;object-fit:contain}
 @media print{.logo-config-previa{border:0}}
+
+/* ---------- design do print (2026-12-30) ----------
+   Jackson: "Deixe o sistema com esse designer" (print do Painel).
+   Topo branco com logo + faixa curva + Sair azul bem claro, atalhos
+   em circulos azul bem claro, fundo cinza bem claro, cards brancos,
+   Resumo do dia colorido suave, menu inferior branco. A caixa
+   azul-marinho sai; funcoes e regras intactas. */
+body{background:#F3F5F9}
+.caixa-azul-fixa{background:#fff;color:#16233B;border-bottom:1px solid #E6EBF2;
+  padding:calc(10px + env(safe-area-inset-top)) clamp(16px,3vw,32px) 10px}
+.caixa-azul-fixa .perfil-linha{max-width:1240px}
+.topo-logo-linha{gap:12px}
+.logo-topo{position:relative;display:flex;align-items:center;flex:1 1 auto;min-width:0;overflow:hidden}
+.logo-topo img{display:block;height:56px;width:auto;max-width:min(56vw,330px);
+  object-fit:contain;object-position:left center;background:transparent}
+.logo-topo .faixa-curva{flex:none;width:110px;height:56px;margin-left:2px}
+.topo-logo-linha .selo-offline{position:static;flex:none;font-size:12px}
+.btn-sair-usuario{width:52px;height:52px;min-width:52px;min-height:52px;border:none;
+  border-radius:16px;background:#EAF2FD;color:#1D5FBF}
+.btn-sair-usuario svg{width:24px;height:24px}
+.caixa-azul-fixa .atalhos-simples{margin-top:12px}
+.caixa-azul-fixa .atalho-circular{min-height:86px;gap:7px;color:#1B2A44;
+  font-size:13.5px;font-weight:600;border-radius:18px;background:transparent}
+.caixa-azul-fixa .atalho-circular .circulo{width:56px;height:56px;min-width:56px;
+  background:#EAF2FD;color:#1D5FBF}
+.caixa-azul-fixa .atalho-circular .circulo svg{width:27px;height:27px}
+.caixa-azul-fixa .atalho-circular.on{background:transparent;color:#1D5FBF;font-weight:800}
+.caixa-azul-fixa .atalho-circular.on .circulo{background:#1D6FE0;color:#fff}
+.caixa-azul-fixa :focus-visible{outline:3px solid #1D6FE0;outline-offset:2px}
+@media(max-width:380px){
+  .logo-topo img{height:48px;max-width:52vw}
+  .logo-topo .faixa-curva{width:72px;height:48px}
+  .caixa-azul-fixa .atalho-circular .circulo{width:50px;height:50px;min-width:50px}
+  .caixa-azul-fixa .atalho-circular{min-height:80px;font-size:12.5px}}
+.card,.card-principal{background:#fff;border:1px solid #E8EDF4;border-radius:22px;
+  box-shadow:none;padding:20px clamp(16px,2.4vw,24px)}
+.card h3,.card-principal h2{color:#16233B;font-weight:800}
+.resumo-dia{gap:10px}
+.resumo-dia .num{text-align:left;padding:13px 12px;border-radius:16px;border:1.5px solid;
+  min-height:104px;display:flex;flex-direction:column;justify-content:flex-start}
+.resumo-dia .num .num-topo{display:flex;align-items:center;gap:7px}
+.resumo-dia .num .num-ic{display:inline-flex}
+.resumo-dia .num .num-ic svg{width:21px;height:21px}
+.resumo-dia .num b{display:inline;font-size:26px;line-height:1;color:inherit}
+.resumo-dia .num>span{display:block;font-size:12.5px;font-weight:600;color:#33415C;
+  margin-top:8px;line-height:1.3}
+.resumo-dia .num.c-azul{background:#EEF4FE;border-color:#CFE0FA;color:#1D5FBF}
+.resumo-dia .num.c-laranja{background:#FFF3E8;border-color:#FBD9BE;color:#D96A11}
+.resumo-dia .num.c-verde{background:#E9F7F3;border-color:#BFE8DC;color:#0E7C6B}
+.resumo-dia .num.c-rosa{background:#FDEEF0;border-color:#F6CBD2;color:#C92A42}
+@media(max-width:640px){.resumo-dia{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .resumo-dia .num{padding:11px 9px;min-height:100px}
+  .resumo-dia .num b{font-size:23px}}
+@media(max-width:340px){.resumo-dia{gap:6px}.resumo-dia .num{padding:10px 7px}
+  .resumo-dia .num>span{font-size:12px}}
+.btn-adicionar{min-height:48px;padding:0 18px;border-radius:14px;background:#1D6FE0;
+  color:#fff;font-size:15px;font-weight:800}
+.busca-limpa{position:relative;margin-top:14px}
+.busca-limpa::before{content:"";position:absolute;left:16px;top:50%;width:20px;height:20px;
+  transform:translateY(-50%);pointer-events:none;opacity:.55;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B6B84' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.8-3.8'/%3E%3C/svg%3E") center/contain no-repeat}
+.busca-limpa .input{border:1.5px solid #E1E8F2;border-radius:16px;background:#fff;
+  min-height:52px;padding:12px 16px 12px 46px;font-size:15px}
+.busca-limpa .input:focus{border-color:#1D6FE0;outline:none}
+.linha-aluno .avatar{width:56px;height:56px;min-width:56px;border:none;border-radius:50%;
+  background:linear-gradient(145deg,#2E7DE0,#1D5FBF);color:#fff;font-size:19px}
+.linha-aluno .quem b{font-size:16.5px;color:#16233B}
+.linha-aluno .quem p{color:#5B6B84}
+.selos-linha{display:inline-flex;gap:6px;flex-wrap:wrap;vertical-align:middle;margin-left:8px}
+.conteudo .badge{border-color:transparent;background:#EEF2F8;color:#41526E}
+.conteudo .badge.ok{background:#E7F6EC;color:#12805C}
+.conteudo .badge.warn{background:#FFF1E3;color:#D96A11}
+.conteudo .badge.erro{background:#FDECEC;color:#C92A42}
+.linha-aluno .acoes-linha{gap:10px}
+.linha-aluno .btn-whats{flex:1 1 0;width:auto;min-width:0;height:52px;min-height:52px;
+  border:none;border-radius:14px;background:#E7F6EC;color:#12805C;font-weight:800;font-size:14.5px}
+.linha-aluno .btn-ficha{flex:1 1 0;width:auto;min-width:0;height:52px;min-height:52px;
+  border:none;border-radius:14px;background:#EAF2FD;color:#1D5FBF;font-weight:800;font-size:14.5px}
+.linkbtn{color:#E86A10;font-weight:800;min-height:48px}
+.data-reavaliacao{display:inline-flex;align-items:center;gap:7px}
+.data-reavaliacao svg{width:18px;height:18px;color:#5B6B84;flex:none}
+.nav-inferior{background:#fff;border-top:1px solid #E6EBF2;
+  border-top-left-radius:24px;border-top-right-radius:24px}
+.nav-inferior button{color:#41526E;border-radius:16px}
+.nav-inferior button.on{background:#EAF2FD;color:#1D5FBF}
+.btn{background:#1D6FE0;border-radius:14px}
+.btn.soft{background:#EAF2FD;color:#1D5FBF}
+.chips button{border-radius:999px}
+.input,select.input,textarea.input{border-radius:14px}
+.login-wrap{background:#F3F5F9}
+.login-card{background:#fff;border:1px solid #E8EDF4;border-radius:24px;box-shadow:none}
+.login-logo img{object-fit:contain}
+@media print{.caixa-azul-fixa{display:none!important}.conteudo{padding-top:28px!important}}
 </style>
 </head>
 <body>
@@ -2560,14 +2654,14 @@ function ajustaRespiroTopo(){const caixa=$(".caixa-azul-fixa"),conteudo=$(".cont
   conteudo.style.paddingTop=(caixa.offsetHeight+14)+"px";}
 if(typeof window!=="undefined")window.addEventListener("resize",ajustaRespiroTopo);
 function htmlCaixaAzulEquipe(){
-  return'<header class="caixa-azul-fixa"><div class="perfil-linha">'
-    +'<span class="avatar-wrap"><span data-avatar-usuario="'+esc(eu().uid)+'">'+avatarHtml(eu().nome)+"</span>"+htmlSeloOffline()+"</span>"
-    +'<div class="quem"><b>'+esc(eu().nome)+"</b></div>"
+  return'<header class="caixa-azul-fixa"><div class="perfil-linha topo-logo-linha">'
+    +'<div class="logo-topo"><img data-logo-atual alt="persoNível — Treino & Evolução" src="'+logoAtual()+'"><svg class="faixa-curva" viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><path d="M8 60 C50 58 84 34 120 0 L120 60 Z" fill="#DCEBFD"/><path d="M26 60 C64 56 94 34 120 10 L120 26 C96 46 66 58 34 60 Z" fill="#F47A20"/></svg></div>'
+    +htmlSeloOffline()
     +botaoSairUsuario()+"</div>"+htmlAtalhosEquipe()+"</header>";}
 function htmlCaixaAzulAluno(aluno){
-  return'<header class="caixa-azul-fixa aluno"><div class="perfil-linha">'
-    +'<span class="avatar-wrap">'+avatarHtml(aluno.nome)+htmlSeloOffline()+"</span>"
-    +'<div class="quem"><b>'+esc(aluno.nome)+"</b></div>"
+  return'<header class="caixa-azul-fixa aluno"><div class="perfil-linha topo-logo-linha">'
+    +'<div class="logo-topo"><img data-logo-atual alt="persoNível — Treino & Evolução" src="'+logoAtual()+'"><svg class="faixa-curva" viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><path d="M8 60 C50 58 84 34 120 0 L120 60 Z" fill="#DCEBFD"/><path d="M26 60 C64 56 94 34 120 10 L120 26 C96 46 66 58 34 60 Z" fill="#F47A20"/></svg></div>'
+    +htmlSeloOffline()
     +botaoSairUsuario()+"</div>"+htmlAtalhosAluno(aluno)+"</header>";}
 function ligaAvataresUsuario(){
   $$("[data-avatar-usuario]").forEach(async el=>{const u=S.usuarios.find(x=>x.uid===el.dataset.avatarUsuario);
@@ -2613,17 +2707,19 @@ function htmlPainel(){const mes=hojeStr().slice(0,7);
   const qPainel=normTxt(S.busca);
   const ativosLista=ativos.slice().sort((a,b)=>a.nome.localeCompare(b.nome))
     .filter(a=>!qPainel||normTxt(a.nome+" "+(a.objetivo||"")+" "+(a.responsavelNome||"")).includes(qPainel));
-  const linhaAluno=a=>'<div class="linha-aluno">'+avatarHtml(a.nome)
-    +'<div class="quem"><b>'+esc(a.nome)+'</b><p>'+esc(a.objetivo||"Sem objetivo")+" · "+esc(a.responsavelNome||"Sem responsável")+"</p></div>"
+  const linhaAluno=a=>{const avsA=avaliacoesDoAluno(a.id);const ultA=avsA[avsA.length-1];
+    const emDia=!(ultA&&ultA.proximaData&&diasAte(ultA.proximaData)<0);
+    return'<div class="linha-aluno">'+avatarHtml(a.nome)
+    +'<div class="quem"><b>'+esc(a.nome)+'</b><span class="selos-linha">'+selo("Ativo","ok")+(emDia?selo("Em dia","ok"):selo("Reavaliação vencida","erro"))+'</span><p>'+esc(a.objetivo||"Sem objetivo")+" · "+esc(a.responsavelNome||"Sem responsável")+"</p></div>"
     +'<div class="acoes-linha">'
     +(podeEditar(a)&&a.telefone?'<a class="btn-whats" target="_blank" rel="noopener" aria-label="WhatsApp de '+esc(a.nome)+'" href="'+esc(linkWhats(a.telefone,"Olá, "+a.nome.split(" ")[0]+"!"))+'">'+icone("telefone")+"<span>WhatsApp</span></a>":"")
-    +'<button type="button" class="btn-ficha" data-ver-aluno="'+a.id+'" aria-label="Ver ficha de '+esc(a.nome)+'">Ver ficha '+icone("seta")+'</button></div></div>';
+    +'<button type="button" class="btn-ficha" data-ver-aluno="'+a.id+'" aria-label="Ver ficha de '+esc(a.nome)+'">Ver ficha '+icone("seta")+'</button></div></div>';};
   return'<div class="bento">'
     +'<section class="card cel-12"><h3>Resumo do dia</h3><div class="resumo-dia mt">'
-    +'<div class="num"><b>'+ativos.length+'</b><span>Alunos ativos</span></div>'
-    +'<div class="num"><b>'+aulasHoje+'</b><span>Aulas hoje</span></div>'
-    +'<div class="num"><b>'+naoLidasChat+'</b><span>Mensagens não lidas</span></div>'
-    +'<div class="num"><b>'+(reavAtrasadas+reavProximas)+'</b><span>Reavaliações vencendo</span></div>'
+    +'<div class="num c-azul"><span class="num-topo"><span class="num-ic">'+icone("alunos")+'</span><b>'+ativos.length+'</b></span><span>Alunos ativos</span></div>'
+    +'<div class="num c-laranja"><span class="num-topo"><span class="num-ic">'+icone("calendario")+'</span><b>'+aulasHoje+'</b></span><span>Aulas hoje</span></div>'
+    +'<div class="num c-verde"><span class="num-topo"><span class="num-ic">'+icone("chat")+'</span><b>'+naoLidasChat+'</b></span><span>Mensagens não lidas</span></div>'
+    +'<div class="num c-rosa"><span class="num-topo"><span class="num-ic">'+icone("relogio")+'</span><b>'+(reavAtrasadas+reavProximas)+'</b></span><span>Reavaliações vencendo</span></div>'
     +"</div></section>"
     +'<section class="card-principal cel-12"><div class="cab-lista"><h2>Alunos Ativos</h2>'
     +'<button type="button" class="btn-adicionar" id="btn-novo-aluno">'+icone("mais")+" Aluno</button></div>"
@@ -2640,7 +2736,7 @@ function htmlPainel(){const mes=hojeStr().slice(0,7);
     +'<section class="card cel-7"><div class="spread"><h3>Próximas reavaliações</h3>'
     +'<button type="button" class="linkbtn" data-aba="alunos">Ver alunos</button></div>'
     +((reavAtrasadas||reavProximas)?'<p class="small mt"><b>'+[reavAtrasadas?reavAtrasadas+" vencida(s)":"",reavProximas?reavProximas+" vencendo em até 7 dias":""].filter(Boolean).join(" · ")+"</b></p>":"")
-    +(reavaliacoes.length?'<div class="lista-reavaliacoes">'+reavaliacoes.slice(0,3).map(r=>'<div class="linha-reavaliacao"><span class="nome-reavaliacao">'+esc(r.aluno.nome)+'</span><span class="data-reavaliacao">'+fmtData(r.data)+'</span>'+(r.dias<0?selo("Atrasada há "+Math.abs(r.dias)+"d","erro"):r.dias===0?selo("Hoje","warn"):selo("Em "+r.dias+"d",r.dias<=7?"warn":""))+"</div>").join("")+"</div>"
+    +(reavaliacoes.length?'<div class="lista-reavaliacoes">'+reavaliacoes.slice(0,3).map(r=>'<div class="linha-reavaliacao"><span class="nome-reavaliacao">'+esc(r.aluno.nome)+'</span><span class="data-reavaliacao">'+icone("calendario")+fmtData(r.data)+'</span>'+(r.dias<0?selo("Atrasada há "+Math.abs(r.dias)+"d","erro"):r.dias===0?selo("Hoje","warn"):selo("Em "+r.dias+"d",r.dias<=7?"warn":""))+"</div>").join("")+"</div>"
       :'<p class="dim small mt">Nenhuma reavaliação marcada. Ao salvar uma avaliação, informe a data da próxima.</p>')
     +"</section>"
     +'<button type="button" class="btn soft block cel-12" data-ver-mais="painel" aria-expanded="'+!!S.verMaisPainel+'">'+(S.verMaisPainel?"Ver menos":"Ver mais do painel")+"</button>"
