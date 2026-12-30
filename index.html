@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- persoNivel 2026-12-30-header-logo (LOCAL, nao publicado): Jackson mandou print do aparelho e pediu editar SOMENTE o header usando a logo do upload/salva — emblema+perso azul royal #1E56B8/Nivel laranja #FF6600+tagline dentro de faixa diagonal curva cinza bem claro, varredura curva laranja vibrante fina fluindo a direita, Sair quadrado arredondado azul claro alinhado, linha fina laranja na borda inferior do header. Resto intocado; unica excecao: rotulos do Resumo do dia nao quebram mais no meio da palavra (quebra so entre palavras). Funcoes/regras/dados/logo salva intactos -->
 <!-- persoNível 2026-12-30-personivel (LOCAL, nao publicado): Jackson "Mudar o nome do sistema para persoNivel" — nome exibido persoNível (Treino & Evolução) em titulo/login/abertura/manifest/relatorio/textos; logo padrao embutida trocada pela persoNivel; chaves internas personaldo-* mantidas para nao quebrar login/cache; link/banco/regras intactos. Base icone-logo commitada db98cd3 -->
 <!-- persoNivel 2026-12-30-design-descricao (LOCAL, nao publicado): Jackson mandou a descricao detalhada do design — faixa diagonal curva cinza bem claro atras da logo horizontal, onda laranja sutil embaixo do topo, atalhos pastel com respiro generoso, Resumo pastel borda fina/numero negrito, +Aluno azul royal, WhatsApp menta/Ver ficha azul suave, menu inferior com pilula suave, sombras nitidas leves. Funcoes/regras/logo salva intactas -->
 <!-- base anterior 2026-12-30-design-print (LOCAL, nao publicado): Jackson mandou print e pediu "Deixe o sistema com esse designer" — topo branco com logo persoNivel larga a esquerda + faixa curva azul-clara/laranja + Sair em quadrado azul bem claro; atalhos em circulos azul bem claro com nome embaixo; fundo cinza bem claro, cards brancos arredondados; Resumo do dia em 4 caixinhas coloridas suaves (azul/laranja/verde-agua/rosa) com icone+numero+rotulo; Alunos Ativos com +Aluno azul, busca arredondada com lupa, avatar circular azul, selos verdes Ativo/Em dia, WhatsApp verde claro e Ver ficha azul claro; Proximas reavaliacoes com Ver alunos laranja, data com calendario e selo laranja; menu inferior branco com item atual azul bem claro. Caixa azul-marinho sai. Funcoes/regras/logo salva intactas -->
@@ -1502,6 +1503,44 @@ body{background:#F3F5F9}
   box-shadow:inset 0 0 0 1px #D6E6FB}
 .login-card{box-shadow:0 1px 2px rgba(22,35,59,.06),0 16px 36px -20px rgba(22,35,59,.35)}
 @media print{.caixa-azul-fixa{display:none!important}.conteudo{padding-top:28px!important}}
+
+/* ---------- header logo do upload (2026-12-30) ----------
+   Jackson, com print do aparelho: editar SOMENTE o header, resto
+   intocado. Logo salva/upload inteira (emblema + perso azul royal
+   #1E56B8 / Nivel laranja #FF6600 + tagline, sem duplicar texto)
+   dentro de faixa diagonal curva cinza bem claro/off-white, com
+   varredura curva laranja vibrante fina fluindo para a direita;
+   Sair quadrado arredondado azul claro com seta azul royal,
+   alinhado; borda inferior do header com linha fina laranja.
+   Unica excecao fora do header: rotulos do Resumo do dia quebram
+   so entre palavras, nunca no meio ("Mensagen s"/"Reavaliaço es"
+   do print dele). */
+.topo-logo-linha{align-items:center;padding-bottom:14px}
+.topo-logo-linha::after{height:14px;opacity:1;
+  background:linear-gradient(90deg,rgba(255,102,0,0) 0%,#FF6600 18%,#FF6600 82%,rgba(255,102,0,0) 100%) left bottom/100% 1.5px no-repeat,
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 14' preserveAspectRatio='none'%3E%3Cpath d='M0 12 C110 2 250 2 400 10 L400 14 L0 14 Z' fill='%23FF6600' fill-opacity='.16'/%3E%3Cpath d='M0 12.5 C120 4 260 4 400 11' fill='none' stroke='%23FF6600' stroke-opacity='.55' stroke-width='1.6'/%3E%3C/svg%3E") left bottom/100% 100% no-repeat}
+.logo-topo{height:64px;padding:4px 6px 4px 4px;border-radius:18px 30px 30px 18px;
+  background:linear-gradient(105deg,#EEF1F6 0%,#F6F8FB 58%,rgba(246,248,251,0) 100%)}
+.logo-topo::before{inset:-16px auto -12px -38px;width:86%;
+  background:linear-gradient(112deg,#E9EDF3 0%,#F2F4F8 60%,rgba(242,244,248,0) 100%)}
+.logo-topo::after{content:"";position:absolute;left:10px;right:2px;bottom:1px;height:10px;
+  pointer-events:none;z-index:1;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 12' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='v' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23FF6600' stop-opacity='.25'/%3E%3Cstop offset='1' stop-color='%23FF6600'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 11 C130 10 280 6 400 0 L400 4 C285 9 135 12 0 12 Z' fill='url(%23v)'/%3E%3C/svg%3E") left bottom/100% 100% no-repeat}
+.logo-topo img{height:56px;max-width:min(64vw,380px);object-fit:contain;object-position:left center}
+.logo-topo .faixa-curva{width:96px;height:56px;margin-left:0;opacity:1}
+.btn-sair-usuario{align-self:center;background:#EAF2FD;color:#1E56B8;
+  box-shadow:0 4px 14px -8px rgba(30,86,184,.55)}
+.caixa-azul-fixa :focus-visible{outline-color:#1E56B8}
+@media(max-width:380px){
+  .logo-topo{height:56px}
+  .logo-topo img{height:48px;max-width:60vw}
+  .logo-topo .faixa-curva{width:64px;height:48px}}
+/* Resumo do dia: rotulo quebra so entre palavras, nunca no meio.
+   A fonte acompanha a largura da caixinha (4 lado a lado) para a
+   palavra mais longa ("Reavaliações") caber inteira no celular. */
+.resumo-dia .num>span{overflow-wrap:normal;word-break:normal;hyphens:none;
+  font-size:clamp(10px,2.95vw,12.5px);letter-spacing:-.015em}
+@media(max-width:640px){.resumo-dia .num{padding:11px 7px}}
 </style>
 </head>
 <body>
@@ -2705,12 +2744,12 @@ function ajustaRespiroTopo(){const caixa=$(".caixa-azul-fixa"),conteudo=$(".cont
 if(typeof window!=="undefined")window.addEventListener("resize",ajustaRespiroTopo);
 function htmlCaixaAzulEquipe(){
   return'<header class="caixa-azul-fixa"><div class="perfil-linha topo-logo-linha">'
-    +'<div class="logo-topo"><img data-logo-atual alt="persoNível — Treino & Evolução" src="'+logoAtual()+'"><svg class="faixa-curva" viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><path d="M8 60 C50 58 84 34 120 0 L120 60 Z" fill="#EEF1F6"/><path d="M26 60 C64 56 94 34 120 10 L120 26 C96 46 66 58 34 60 Z" fill="#F47A20"/></svg></div>'
+    +'<div class="logo-topo"><img data-logo-atual alt="persoNível — Treino & Evolução" src="'+logoAtual()+'"><svg class="faixa-curva" viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="varredura-laranja" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FF6600" stop-opacity=".55"/><stop offset="1" stop-color="#FF6600"/></linearGradient></defs><path d="M8 60 C50 58 84 34 120 0 L120 60 Z" fill="#EEF1F6"/><path d="M22 60 C62 57 94 33 120 8 L120 19 C96 42 64 56 30 60 Z" fill="url(#varredura-laranja)"/></svg></div>'
     +htmlSeloOffline()
     +botaoSairUsuario()+"</div>"+htmlAtalhosEquipe()+"</header>";}
 function htmlCaixaAzulAluno(aluno){
   return'<header class="caixa-azul-fixa aluno"><div class="perfil-linha topo-logo-linha">'
-    +'<div class="logo-topo"><img data-logo-atual alt="persoNível — Treino & Evolução" src="'+logoAtual()+'"><svg class="faixa-curva" viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><path d="M8 60 C50 58 84 34 120 0 L120 60 Z" fill="#EEF1F6"/><path d="M26 60 C64 56 94 34 120 10 L120 26 C96 46 66 58 34 60 Z" fill="#F47A20"/></svg></div>'
+    +'<div class="logo-topo"><img data-logo-atual alt="persoNível — Treino & Evolução" src="'+logoAtual()+'"><svg class="faixa-curva" viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="varredura-laranja" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FF6600" stop-opacity=".55"/><stop offset="1" stop-color="#FF6600"/></linearGradient></defs><path d="M8 60 C50 58 84 34 120 0 L120 60 Z" fill="#EEF1F6"/><path d="M22 60 C62 57 94 33 120 8 L120 19 C96 42 64 56 30 60 Z" fill="url(#varredura-laranja)"/></svg></div>'
     +htmlSeloOffline()
     +botaoSairUsuario()+"</div>"+htmlAtalhosAluno(aluno)+"</header>";}
 function ligaAvataresUsuario(){
