@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- persoNaldo 2026-12-30-mesma-cor (LOCAL, nao publicado): Jackson "Preciso que a caixa de usuario seja mesma cor da caixa azul" — barra fixa do usuario e caixa azul de atalhos (Home/Painel) com EXATAMENTE o mesmo fundo azul-marinho solido #122A47, sem degrade nem brilho, visual de uma peca so em todas as telas logadas. Base cantos-retos+respiro local, regras 2026-12-29.3 intactas -->
+<!-- persoNaldo 2026-12-30-caixa-azul-todas-paginas (LOCAL, nao publicado): Jackson "Usar a caixa azul em toda a pagina igual a caixa de usuario" — caixa azul de atalhos fixa logo abaixo da caixa do usuario em TODAS as telas logadas (aluno e equipe), mesma cor solida #122A47, cantos retos, 100% laterais, uma peca so; Home/Painel sem duplicar; respiro do conteudo medido pela altura do conjunto fixo +14px (Ver mais incluso); atalho da tela atual destacado. Base mesma-cor publicada d7688be, regras 2026-12-29.3 intactas -->
+<!-- base anterior 2026-12-30-mesma-cor (LOCAL, nao publicado): Jackson "Preciso que a caixa de usuario seja mesma cor da caixa azul" — barra fixa do usuario e caixa azul de atalhos (Home/Painel) com EXATAMENTE o mesmo fundo azul-marinho solido #122A47, sem degrade nem brilho, visual de uma peca so em todas as telas logadas. Base cantos-retos+respiro local, regras 2026-12-29.3 intactas -->
 <!-- base anterior 2026-12-30-cantos-retos (LOCAL, nao publicado): Jackson "Nao usar cantos arendodados na caixa azul preciso que ela fique a uma pequena distancia da caixa de treino" — caixa azul (barra fixa + atalhos Home/Painel) com TODOS os cantos retos (raio 0 em cima e embaixo), 100% das laterais, zerada com o topo e fixa; pequena distancia de 14px entre a caixa azul e a caixa de treino/primeiro card, sem sobreposicao. Base caixa-fixa+upload-tema local, regras 2026-12-29.3 intactas -->
 <!-- base anterior 2026-12-30-upload-tema (LOCAL, nao publicado): Jackson "Botao de upload no tema do site" — todos os uploads (fotos de evolucao da avaliacao, foto do personal, arquivo do aluno PDF/foto) com botao pilula no tema azul/laranja, icone SVG, toque 52px, nome do arquivo escolhido, input nativo invisivel mas funcional/acessivel; tipos, limites, compressao e destinos intactos. Base caixa-azul-fixa local, regras 2026-12-29.3 intactas -->
 <!-- base anterior 2026-12-30-barra-azul-cheia (LOCAL, nao publicado): Jackson mandou print e pediu "A barra azul pode pegar 100% das laterais e ficar zerada com o topo, remover essa linha laranja na caixa de treino" — barra azul do usuario (Home aluno/Painel equipe) sem margem lateral nem respiro superior, cantos superiores retos e inferiores arredondados, no computador 100% da largura do conteudo centralizado; filete laranja vertical removido do card Treino de hoje (botao laranja mantido). Base sem-topo-menu-fixo publicada fa31a2f, regras 2026-12-29.3 intactas -->
@@ -1228,6 +1229,30 @@ input[type="checkbox"].check{flex:none}
 .caixa-azul-fixa,.topo-mfit{background:#122A47}
 @media print{.caixa-azul-fixa{display:none!important}
   .topo-mfit{background:#fff;color:#000}}
+
+/* ---------- caixa azul em toda a pagina (2026-12-30) ----------
+   Jackson: "Usar a caixa azul em toda a pagina igual a caixa de
+   usuario". Os atalhos saem da Home/Painel e moram dentro da barra
+   fixa do usuario: mesmo azul-marinho solido #122A47, cantos retos,
+   100% das laterais, uma peca so no topo de qualquer tela logada.
+   Linha compacta (circulo 48px, rotulo curto, toque >=48px) para
+   nao roubar tela; "Ver mais" abre a segunda linha dentro do
+   conjunto fixo e o respiro do conteudo e medido em JS pela altura
+   real do conjunto + 14px, entao nada fica escondido atras dele. */
+.caixa-azul-fixa{padding-bottom:8px}
+.caixa-azul-fixa .atalhos-fixos{max-width:1240px;margin:0 auto}
+.caixa-azul-fixa.aluno .atalhos-fixos{max-width:980px}
+.caixa-azul-fixa .atalhos-simples{margin-top:6px}
+.caixa-azul-fixa .atalhos-extras{margin-top:4px}
+.caixa-azul-fixa .atalho-circular{min-height:78px;gap:4px;padding:3px 2px;
+  border-radius:14px;font-size:12.5px;line-height:1.2}
+.caixa-azul-fixa .atalho-circular .circulo{width:48px;height:48px;min-width:48px}
+.caixa-azul-fixa .atalho-circular .circulo svg{width:24px;height:24px}
+.caixa-azul-fixa .atalho-circular.on{background:rgba(255,255,255,.16)}
+.caixa-azul-fixa .atalho-circular.on .circulo{background:#fff;color:var(--logo-azul-escuro)}
+.conteudo{padding-top:calc(166px + env(safe-area-inset-top))}
+@media print{.caixa-azul-fixa{display:none!important}
+  .conteudo{padding-top:28px!important}}
 </style>
 </head>
 <body>
@@ -2164,16 +2189,55 @@ function botaoSairUsuario(){
   return'<button type="button" class="btn-sair-usuario" data-sair aria-label="Sair" title="Sair">'+icone("sair")+"</button>";}
 /* caixa azul FIXA no topo em toda tela logada (Jackson 2026-12-30):
    linha do usuario compacta, cantos superiores retos, 100% laterais */
+/* caixa azul de atalhos em TODA tela logada (Jackson 2026-12-30):
+   fixa logo abaixo da linha do usuario, mesma cor/cantos retos;
+   mesmos atalhos e "Ver mais" da Home/Painel de cada papel */
+function htmlAtalhosEquipe(){
+  const agHoje=S.agenda.filter(a=>a.data===hojeStr()&&a.status==="agendada").length;
+  const nl=ehAdmin()?naoLidas("equipe"):S.chat.filter(m=>m.naoLidaPara==="equipe"&&m.responsavelUid===eu().uid).length;
+  const at=(aba,rotulo,ic,badge)=>'<button type="button" class="atalho-circular'+(S.aba===aba?" on":"")+'" data-aba="'+aba+'"'
+    +(S.aba===aba?' aria-current="page"':"")+' aria-label="'+rotulo+(badge?", "+badge+" pendência(s)":"")+'"><span class="circulo">'+icone(ic)
+    +(badge?'<span class="ponto" aria-hidden="true">'+badge+"</span>":"")+"</span>"+rotulo+"</button>";
+  return'<div class="atalhos-fixos"><nav class="atalhos-simples" aria-label="Atalhos principais">'
+    +at("alunos","Alunos","alunos",0)+at("agenda","Agenda","calendario",agHoje)+at("chat","Chat","chat",nl)
+    +'<button type="button" class="atalho-circular" data-ver-mais="equipe" aria-expanded="'+!!S.verMaisEquipe+'"><span class="circulo">'+icone("pontos")+'</span>'+(S.verMaisEquipe?"Ver menos":"Ver mais")+"</button></nav>"
+    +(S.verMaisEquipe?'<nav class="atalhos-extras" aria-label="Mais atalhos">'
+      +at("dicas","Dicas","dica",0)+at("treino","Treino","halter",0)+at("frequencia","Frequência","check",0)
+      +at("exercicios","Exercícios","livro",0)+at("personais","Personais","pessoa",0)
+      +(ehAdmin()?at("configuracoes","Configurações","engrenagem",0):"")+"</nav>":"")
+    +"</div>";}
+function htmlAtalhosAluno(aluno){
+  const nl=naoLidas("aluno",aluno.id);
+  const proximos=agendaDoAluno(aluno.id).filter(a=>a.data>=hojeStr()&&a.status==="agendada").length;
+  const at=(destino,rotulo,ic,badge)=>{const sub=destino.indexOf("sub:")===0;
+    const ativo=sub?S.subAluno===destino.slice(4):(!S.subAluno&&S.abaAluno===destino);
+    return'<button type="button" class="atalho-circular'+(ativo?" on":"")+'" '+(sub?'data-sub-aluno="'+destino.slice(4)+'"':'data-aba-aluno="'+destino+'"')
+      +(ativo?' aria-current="page"':"")+' aria-label="'+rotulo+(badge?", "+badge+" pendência(s)":"")+'"><span class="circulo">'+icone(ic)
+      +(badge?'<span class="ponto" aria-hidden="true">'+badge+"</span>":"")+"</span>"+rotulo+"</button>";};
+  return'<div class="atalhos-fixos"><nav class="atalhos-simples" aria-label="Atalhos principais">'
+    +at("treinos","Treinos","halter",0)+at("chat","Chat","chat",nl)+at("dicas","Dicas","dica",0)
+    +'<button type="button" class="atalho-circular" data-ver-mais="aluno" aria-expanded="'+!!S.verMaisAluno+'"><span class="circulo">'+icone("pontos")+'</span>'+(S.verMaisAluno?"Ver menos":"Ver mais")+"</button></nav>"
+    +(S.verMaisAluno?'<nav class="atalhos-extras" aria-label="Mais atalhos">'
+      +at("agenda","Agenda","calendario",proximos)+at("sub:progresso","Progresso","grafico",0)
+      +at("sub:avaliacao","Avaliação","prancheta",0)+at("nutricao","Nutrição","maca",0)
+      +at("sub:anamnese","Anamnese","prancheta",0)+at("sub:biblioteca","Biblioteca","livro",0)+"</nav>":"")
+    +"</div>";}
+/* respiro do conteudo = altura real do conjunto fixo (usuario +
+   atalhos, com ou sem "Ver mais") + 14px: nada escondido atras */
+function ajustaRespiroTopo(){const caixa=$(".caixa-azul-fixa"),conteudo=$(".conteudo");
+  if(!caixa||!conteudo)return;
+  conteudo.style.paddingTop=(caixa.offsetHeight+14)+"px";}
+if(typeof window!=="undefined")window.addEventListener("resize",ajustaRespiroTopo);
 function htmlCaixaAzulEquipe(){
   return'<header class="caixa-azul-fixa"><div class="perfil-linha">'
     +'<span class="avatar-wrap"><span data-avatar-usuario="'+esc(eu().uid)+'">'+avatarHtml(eu().nome)+"</span>"+htmlSeloOffline()+"</span>"
     +'<div class="quem"><b>'+esc(eu().nome)+"</b>"+(ehAdmin()?'<button type="button" class="btn-editar-perfil" data-editar-perfil>Editar Perfil</button>':"<small>Personal</small>")+"</div>"
-    +botaoSairUsuario()+"</div></header>";}
+    +botaoSairUsuario()+"</div>"+htmlAtalhosEquipe()+"</header>";}
 function htmlCaixaAzulAluno(aluno){
   return'<header class="caixa-azul-fixa aluno"><div class="perfil-linha">'
     +'<span class="avatar-wrap">'+avatarHtml(aluno.nome)+htmlSeloOffline()+"</span>"
     +'<div class="quem"><b>'+esc(aluno.nome)+'</b><button type="button" class="btn-editar-perfil" data-aba-aluno="perfil">Editar Perfil</button></div>'
-    +botaoSairUsuario()+"</div></header>";}
+    +botaoSairUsuario()+"</div>"+htmlAtalhosAluno(aluno)+"</header>";}
 function ligaAvataresUsuario(){
   $$("[data-avatar-usuario]").forEach(async el=>{const u=S.usuarios.find(x=>x.uid===el.dataset.avatarUsuario);
     if(u&&u.fotoImagemId){const url=await carregaImagem(u.fotoImagemId);if(url)el.innerHTML=avatarHtml(u.nome,url);}});}
@@ -2216,8 +2280,6 @@ function htmlPainel(){const mes=hojeStr().slice(0,7);
     .concat(reavProximas?[reavProximas+" reavaliação(ões) vencendo em até 7 dias"]:[]).join(" · ");
   const agHoje=S.agenda.filter(a=>a.data===hojeStr()&&a.status==="agendada")
     .sort((a,b)=>(a.horaInicio||"")<(b.horaInicio||"")?-1:1);
-  const atalhoCirc=(aba,rotulo,ic,badge,sub)=>'<button type="button" class="atalho-circular" data-aba="'+aba+'" aria-label="'+rotulo+(badge?", "+badge+" pendência(s)":"")+'"><span class="circulo">'+icone(ic)
-    +(badge?'<span class="ponto" aria-hidden="true">'+badge+"</span>":"")+"</span>"+rotulo+(sub?"<small>"+sub+"</small>":"")+"</button>";
   const qPainel=normTxt(S.busca);
   const ativosLista=ativos.slice().sort((a,b)=>a.nome.localeCompare(b.nome))
     .filter(a=>!qPainel||normTxt(a.nome+" "+(a.objetivo||"")+" "+(a.responsavelNome||"")).includes(qPainel));
@@ -2227,22 +2289,6 @@ function htmlPainel(){const mes=hojeStr().slice(0,7);
     +(podeEditar(a)&&a.telefone?'<a class="btn-whats" target="_blank" rel="noopener" aria-label="WhatsApp de '+esc(a.nome)+'" href="'+esc(linkWhats(a.telefone,"Olá, "+a.nome.split(" ")[0]+"!"))+'">'+icone("telefone")+"<span>WhatsApp</span></a>":"")
     +'<button type="button" class="btn-ficha" data-ver-aluno="'+a.id+'" aria-label="Ver ficha de '+esc(a.nome)+'">Ver ficha '+icone("seta")+'</button></div></div>';
   return'<div class="bento">'
-    +'<section class="card topo-mfit cel-12">'
-    +'<nav class="atalhos-simples" aria-label="Atalhos principais">'
-    +atalhoCirc("alunos","Alunos","alunos",0,"")
-    +atalhoCirc("agenda","Agenda","calendario",agHoje.length,"")
-    +atalhoCirc("chat","Chat","chat",naoLidasChat,"")
-    +'<button type="button" class="atalho-circular" data-ver-mais="equipe" aria-expanded="'+!!S.verMaisEquipe+'"><span class="circulo">'+icone("pontos")+'</span>'+(S.verMaisEquipe?"Ver menos":"Ver mais")+"</button>"
-    +"</nav>"
-    +(S.verMaisEquipe?'<nav class="atalhos-extras" aria-label="Mais atalhos">'
-      +atalhoCirc("dicas","Dicas","dica",0,"")
-      +atalhoCirc("treino","Treino","halter",0,"")
-      +atalhoCirc("frequencia","Frequência","check",0,"")
-      +atalhoCirc("exercicios","Exercícios","livro",0,"")
-      +atalhoCirc("personais","Personais","pessoa",0,"")
-      +(ehAdmin()?atalhoCirc("configuracoes","Configurações","engrenagem",0,""):"")
-      +"</nav>":"")
-    +"</section>"
     +'<section class="card cel-12"><h3>Resumo do dia</h3><div class="resumo-dia mt">'
     +'<div class="num"><b>'+ativos.length+'</b><span>Alunos ativos</span></div>'
     +'<div class="num"><b>'+aulasHoje+'</b><span>Aulas hoje</span></div>'
@@ -3496,26 +3542,7 @@ function htmlAlunoHome(aluno){const tw=treinoDoDia(aluno);
   const nutri=nutricaoDoDia(aluno,hoje);const nl=naoLidas("aluno",aluno.id);
   const prox=agendaDoAluno(aluno.id).filter(a=>a.data>=hoje&&a.status==="agendada")[0];
   const dica=feedDoAluno(aluno.id)[0];
-  const atalhoCircAluno=(aba,rotulo,ic,badge,sub)=>'<button type="button" class="atalho-circular" '+(aba.indexOf("sub:")===0?'data-sub-aluno="'+aba.slice(4)+'"':'data-aba-aluno="'+aba+'"')+' aria-label="'+rotulo+(badge?", "+badge+" pendência(s)":"")+'"><span class="circulo">'+icone(ic)
-    +(badge?'<span class="ponto" aria-hidden="true">'+badge+"</span>":"")+"</span>"+rotulo+(sub?"<small>"+sub+"</small>":"")+"</button>";
-  const proximos=agendaDoAluno(aluno.id).filter(a=>a.data>=hoje&&a.status==="agendada").length;
   return'<div class="bento">'
-    +'<section class="card topo-mfit cel-12">'
-    +'<nav class="atalhos-simples" aria-label="Atalhos principais">'
-    +atalhoCircAluno("treinos","Treinos","halter",0,"")
-    +atalhoCircAluno("chat","Chat","chat",nl,"")
-    +atalhoCircAluno("dicas","Dicas","dica",0,"")
-    +'<button type="button" class="atalho-circular" data-ver-mais="aluno" aria-expanded="'+!!S.verMaisAluno+'"><span class="circulo">'+icone("pontos")+'</span>'+(S.verMaisAluno?"Ver menos":"Ver mais")+"</button>"
-    +"</nav>"
-    +(S.verMaisAluno?'<nav class="atalhos-extras" aria-label="Mais atalhos">'
-      +atalhoCircAluno("agenda","Agenda","calendario",proximos,"")
-      +atalhoCircAluno("sub:progresso","Progresso","grafico",0,"")
-      +atalhoCircAluno("sub:avaliacao","Avaliação","prancheta",0,"")
-      +atalhoCircAluno("nutricao","Nutrição","maca",0,"")
-      +atalhoCircAluno("sub:anamnese","Anamnese","prancheta",0,"")
-      +atalhoCircAluno("sub:biblioteca","Biblioteca","livro",0,"")
-      +"</nav>":"")
-    +"</section>"
     +'<section class="card-principal treino-hoje cel-12"><div class="cab-lista"><span class="kicker-treino">Treino de hoje</span>'+selo(SEMANA[new Date().getDay()])+"</div>"
     +(tw?'<p class="nome-treino">'+esc(tw.treino.name||"Treino")+(tw.treino.focus?' <span class="foco">· '+esc(tw.treino.focus)+"</span>":"")+"</p>"
         +'<p class="small dim detalhe-treino">'+(tw.treino.exercises||[]).length+" exercícios"+(feitoHoje?" · feito hoje: "+feitoHoje.feitos+"/"+feitoHoje.total:"")+"</p>"
@@ -3925,6 +3952,7 @@ function renderiza(){const app=$("#app");
     else if(S.aba==="chat")corpo=htmlChatEquipe();
     else if(S.aba==="configuracoes")corpo=htmlConfiguracoes();
     app.innerHTML=htmlEquipe(htmlFaixaOffline()+corpo);
+    ajustaRespiroTopo();requestAnimationFrame(ajustaRespiroTopo);
     ligaShell();ligaMostrarMais();ajustaNavSuperior();ajustaRolaveis();
     if(S.aba==="alunos"&&!alunoFicha)ligaSelecaoAlunos();
     $$("[data-ver-aluno]").forEach(b=>b.onclick=()=>{S.aba="alunos";S.alunoId=Number(b.dataset.verAluno);S.sub="resumo";renderiza();window.scrollTo(0,0);});
@@ -3966,6 +3994,7 @@ function renderiza(){const app=$("#app");
     else if(S.abaAluno==="perfil")corpo=htmlAlunoPerfil(aluno);
     else corpo=htmlAlunoHome(aluno);
     app.innerHTML=htmlAluno(aluno,htmlFaixaOffline()+corpo);
+    ajustaRespiroTopo();requestAnimationFrame(ajustaRespiroTopo);
     $$("[data-aba-aluno]").forEach(b=>b.onclick=()=>{S.abaAluno=b.dataset.abaAluno;S.subAluno="";renderiza();window.scrollTo(0,0);});
     $$("[data-sub-aluno]").forEach(b=>b.onclick=()=>{S.subAluno=b.dataset.subAluno;renderiza();window.scrollTo(0,0);});
     $$("[data-sair]").forEach(b=>b.onclick=()=>comBotaoCarregando(b,"Saindo…",async()=>{await auth.signOut();S.entrada="splash";S.abaAluno="home";S.subAluno="";}));
