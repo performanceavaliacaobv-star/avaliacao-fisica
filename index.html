@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- persoNivel 2026-12-30-botao-descanso (LOCAL, nao publicado): correcao do relato do Jackson "Nao funcionou, nao apareceu nenhum botao de descanso com o tempo estabelecido do treino" — causa: o botao so nascia se o exercicio tivesse o campo rest preenchido (plano antigo/em branco/0 ficava sem botao e marcar serie tambem nao abria) e na visao da equipe (Ver treino) nao havia botao nenhum. Agora todo exercicio mostra botao visivel "Descanso M:SS" com o tempo estabelecido (aceita 90, 90s, 1:30, 1min30s) ou o padrao 1:00 quando nao ha tempo salvo, na execucao do aluno e no Ver treino da equipe; tocar abre a caixa de dialogo e marcar serie/exercicio feito abre com o mesmo tempo. Editor mostra o padrao em plano antigo e salva o tempo normalizado. Base descanso-dialogo local. Regras/dados/logo salva intactos -->
 <!-- persoNivel 2026-12-30-descanso-dialogo (LOCAL, nao publicado): Jackson "Colocar tempo de descanso em caixa de dialogo" — ao iniciar o descanso (botao Descanso do exercicio ou ao marcar serie/exercicio feito, usando o tempo ja configurado no exercicio), abre caixa de dialogo por cima da tela com contagem regressiva grande, anel de progresso, nome do exercicio/proxima serie, botoes grandes -15s/Pausar/+15s, Pular descanso e Minimizar. Minimizar/tocar fora nao cancela: o timer continua no indicador fixo da tela e reabre tocando nele. Ao terminar: vibracao + bip curto + aviso, caixa mostra "Descanso concluido" com Continuar (fecha sozinha em 6s se ninguem tocar). Contagem por relogio (nao atrasa com a tela ocupada). Base menu-esconde local. Funcoes/regras/dados/logo salva intactos -->
 <!-- persoNivel 2026-12-30-menu-esconde (LOCAL, nao publicado): Jackson "Ao rolar a pagina para cima quero que o menu superior se esconda atras do topo" — rolando para cima (conteudo subindo) alem de limiar pequeno, a linha de atalhos desliza e some atras do header fixo (logo + Sair sempre visiveis); rolando para baixo ou no inicio da pagina, os atalhos voltam deslizando. Respiro do conteudo fica na altura cheia do topo (sem pulo, nada escondido atras), menu inferior fixo sempre, atalho escondido sem toque/foco (inert), movimento reduzido respeitado. Equipe e aluno, todas as telas logadas. Base ver-treino-dialogo local. Funcoes/regras/dados/logo salva intactos -->
 <!-- persoNivel 2026-12-30-ver-treino-dialogo (LOCAL, nao publicado): Jackson "Ao clicar em ver treino aparecer em uma caixa de dialogo, e campo de busca em treino para buscar alunos" — na tela Treino da equipe, Ver treino abre o plano em caixa de dialogo por cima da lista (fechar no X, tocando fora, Esc ou botao Fechar; acoes Editar/Periodo/Clonar/extra/historico dentro dela, subdialogos voltam para ela ao fechar); busca de alunos em Treino por nome/objetivo/personal filtrando o ja carregado/escopado (personal so os proprios, administrador todos), espera curta, limpar busca e mensagem sem resultado. Base tamanhos-reduzidos local. Funcoes/regras/dados/logo salva intactos -->
@@ -1751,6 +1752,8 @@ details{padding:5px 14px;border-radius:14px}
 .descanso-estado{font-size:13px;font-weight:700;color:var(--text-secondary)}
 .descanso-ajustes{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:8px;margin-top:14px}
 .descanso-ajustes .btn,.descanso-acoes .btn{min-height:52px;white-space:nowrap}
+.btn-descanso-ex{min-height:52px;white-space:nowrap}
+td .btn-descanso-ex{margin-top:6px}
 .descanso-acoes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .descanso-acoes .btn:only-child{grid-column:1/-1}
 #timer-box .timer-abrir{width:100%;min-height:52px;display:flex;align-items:center;
@@ -1936,6 +1939,18 @@ const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const digitos=v=>String(v||"").replace(/\D/g,"");
 const numero=v=>{const n=parseFloat(String(v==null?"":v).replace(",","."));return isFinite(n)?n:0;};
 const numeroOuNulo=v=>{const n=parseFloat(String(v==null?"":v).replace(",","."));return isFinite(n)&&n!==0?n:null;};
+/* tempo de descanso estabelecido do exercicio: aceita 90, "90", "90s",
+   "1:30", "1min30s"; sem tempo salvo (vazio/0/ausente) vale o padrao
+   de 60s — o botao de descanso nunca some (relato do Jackson 2026-12-30) */
+const DESCANSO_PADRAO_SEG=60;
+function descansoDoExercicio(e){const bruto=e&&e.rest!=null?String(e.rest).trim():"";let seg=0;
+  if(/^\d+:\d{1,2}$/.test(bruto)){const partes=bruto.split(":");seg=Number(partes[0])*60+Number(partes[1]);}
+  else{const m=bruto.match(/(\d+(?:[.,]\d+)?)\s*(min|m)?/i);
+    if(m){seg=numero(m[1]);if(m[2]){seg*=60;const resto=bruto.match(/(\d+)\s*s/i);if(resto)seg+=Number(resto[1]);}}}
+  seg=Math.round(seg);return seg>0?Math.min(seg,3600):DESCANSO_PADRAO_SEG;}
+const fmtDescanso=seg=>Math.floor(seg/60)+":"+String(seg%60).padStart(2,"0");
+function botaoDescansoHtml(e){const seg=descansoDoExercicio(e);
+  return '<button type="button" class="btn ghost small btn-descanso-ex" data-descanso="'+seg+'" data-descanso-nome="'+esc(e&&e.name||"")+'" aria-label="Iniciar descanso de '+fmtDescanso(seg)+' de '+esc(e&&e.name||"exercício")+'">'+icone("relogio")+" Descanso "+fmtDescanso(seg)+"</button>";}
 const hojeStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
 const fmtData=s=>{if(!s)return"—";const p=String(s).slice(0,10).split("-");return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:String(s);};
 const fmtNum=(v,dec)=>v==null||!isFinite(v)?"—":Number(v).toLocaleString("pt-BR",{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0});
@@ -3531,7 +3546,7 @@ function htmlTreinoEquipeAluno(aluno,meu){const pd=dadosPlano(aluno.id);const ws
     +(ws.length?'<div class="grid g2desk mt">'+ws.map((w,i)=>'<div class="card"><div class="spread"><b>'+esc(w.name||("Treino "+(i+1)))+"</b>"
         +(w.extra?selo("Extra "+fmtData(w.dataExtra),"laranja"):(w.weekday!=null&&w.weekday!==""?selo(SEMANA[w.weekday]):selo("Sem dia fixo")))+"</div>"
         +(w.focus?'<p class="small dim">'+esc(w.focus)+"</p>":"")
-        +'<table class="mt">'+(w.exercises||[]).map(e=>"<tr><td>"+esc(e.name)+'</td><td class="dim">'+esc(e.sets||"")+"x"+esc(e.reps||"")+(e.loadKg?" · "+esc(e.loadKg)+" kg":"")+(e.rest?" · descanso "+esc(e.rest)+"s":"")+"</td></tr>").join("")+"</table>"
+        +'<table class="mt">'+(w.exercises||[]).map(e=>"<tr><td>"+esc(e.name)+'<br>'+botaoDescansoHtml(e)+'</td><td class="dim">'+esc(e.sets||"")+"x"+esc(e.reps||"")+(e.loadKg?" · "+esc(e.loadKg)+" kg":"")+" · descanso "+fmtDescanso(descansoDoExercicio(e))+"</td></tr>").join("")+"</table>"
         +(meu?'<button type="button" class="btn soft small mt" data-clonar-treino="'+i+'">'+icone("copiar")+' Clonar este treino</button>':"")
         +"</div>").join("")+"</div>"
       :'<div class="mt">'+vazio("Nenhum treino montado","Use o botão Editar treino para montar o plano do aluno.")+"</div>")
@@ -3544,6 +3559,8 @@ function htmlTreinoEquipeAluno(aluno,meu){const pd=dadosPlano(aluno.id);const ws
       :'<p class="dim small mt">Nenhum treino concluído pelo aluno ainda.</p>')
     +htmlMostrarMais("historicoEquipe",historico.length,historicoTodos.length,"treinos do histórico")+"</div>";}
 function ligaTreinoEquipeAluno(aluno,raiz,voltarDialogo){const r=raiz||document;
+  $$("[data-descanso]",r).forEach(b=>b.onclick=()=>iniciaDescanso(numero(b.dataset.descanso),
+    b.dataset.descansoNome?"Descanso de "+b.dataset.descansoNome:""));
   const abreSub=fn=>()=>{if(voltarDialogo)modalAoFechar=()=>modalVerTreino(aluno);fn();};
   const btn=$("#btn-editar-treino",r);if(btn)btn.onclick=abreSub(()=>modalEditorTreino(aluno));
   const per=$("#btn-periodizacao",r);if(per)per.onclick=abreSub(()=>modalPeriodizacao(aluno));
@@ -3599,7 +3616,7 @@ function modalEditorTreino(aluno,inicial){const pd=dadosPlano(aluno.id);
           +campo("Séries",'<input class="input" data-w="'+wi+'" data-e="'+ei+'" data-k="sets" aria-label="Séries" value="'+esc(e.sets||"")+'">')
           +campo("Reps",'<input class="input" data-w="'+wi+'" data-e="'+ei+'" data-k="reps" aria-label="Repetições" value="'+esc(e.reps||"")+'">')
           +campo("Carga kg",'<input class="input" data-w="'+wi+'" data-e="'+ei+'" data-k="loadKg" aria-label="Carga" inputmode="decimal" value="'+esc(e.loadKg||"")+'">')
-          +campo("Descanso s",'<input class="input" data-w="'+wi+'" data-e="'+ei+'" data-k="rest" aria-label="Descanso" inputmode="numeric" value="'+esc(e.rest||"")+'">')
+          +campo("Descanso s",'<input class="input" data-w="'+wi+'" data-e="'+ei+'" data-k="rest" aria-label="Descanso em segundos" inputmode="numeric" value="'+descansoDoExercicio(e)+'">')
           +campo("Observação",'<input class="input" data-w="'+wi+'" data-e="'+ei+'" data-k="note" aria-label="Observação" value="'+esc(e.note||"")+'">')
           +'<div class="campo-remover"><button type="button" class="btn danger small block" data-del-ex="'+wi+":"+ei+'">'+icone("lixeira")+" Remover</button></div>"
           +"</div></div>").join("")+"</div>"
@@ -3627,7 +3644,7 @@ function modalEditorTreino(aluno,inicial){const pd=dadosPlano(aluno.id);
   desenha();
   $("#btn-add-treino").onclick=()=>{treinos.push({name:"Treino "+String.fromCharCode(65+treinos.length),focus:"",weekday:null,exercises:[]});desenha();};
   $("#btn-salvar-plano").onclick=async()=>{const btn=$("#btn-salvar-plano");if(btn.disabled)return;btn.disabled=true;btn.setAttribute("aria-busy","true");btn.textContent="Salvando…";
-    try{const limpos=treinos.map(w=>Object.assign({},w,{exercises:(w.exercises||[]).filter(e=>String(e.name||"").trim())}));
+    try{const limpos=treinos.map(w=>Object.assign({},w,{exercises:(w.exercises||[]).filter(e=>String(e.name||"").trim()).map(e=>Object.assign({},e,{rest:String(descansoDoExercicio(e))}))}));
       const dados=Object.assign({},pd.dados,{goal:aluno.objetivo||pd.dados.goal||"",level:aluno.nivel||pd.dados.level||"",
         daysPerWeek:limpos.length,split:pd.dados.split||"",weeks:pd.dados.weeks||"",deload:!!pd.dados.deload,workouts:limpos,
         aerobic:pd.dados.aerobic||{type:"",minutes:"",timesPerWeek:"",intensity:""},warmup:pd.dados.warmup||"",notes:pd.dados.notes||""});
@@ -4432,11 +4449,9 @@ function htmlRotinaAluno(aluno,sel){if(!sel)return vazio("Nenhum treino montado 
     +(itens.length?itens.map(x=>'<div class="ex-linha'+(x.feito?" feito":"")+'">'
         +'<div class="ex-cab"><div class="thumb">'+(miniaturaDrive(x.video)?'<img alt="" loading="lazy" src="'+esc(miniaturaDrive(x.video))+'">':icone("halter"))+"</div>"
         +'<div class="ex-titulo"><b>'+esc(x.e.name)+'</b><p class="small dim">'+esc(x.e.sets||"")+" x "+esc(x.e.reps||"")+" rep"
-        +(x.e.rest?" · descanso "+esc(x.e.rest)+"s":"")+(x.e.note?" · "+esc(x.e.note):"")+"</p></div>"
+        +" · descanso "+fmtDescanso(descansoDoExercicio(x.e))+(x.e.note?" · "+esc(x.e.note):"")+"</p></div>"
         +'<button type="button" class="checkbtn'+(x.feito?" on":"")+'" data-check-ex="'+x.i+'" aria-pressed="'+x.feito+'" aria-label="Marcar '+esc(x.e.name)+' como feito">'+icone("check")+"</button></div>"
-        +((botaoVideo(x.e.name,x.video)||x.e.rest)?'<div class="ex-acoes">'+botaoVideo(x.e.name,x.video)
-          +(x.e.rest?'<button type="button" class="btn ghost small" data-descanso="'+esc(x.e.rest)+'" data-descanso-nome="'+esc(x.e.name)+'">'+icone("relogio")+" Descanso "+esc(x.e.rest)+"s</button>":"")
-          +"</div>":"")
+        +'<div class="ex-acoes">'+botaoVideo(x.e.name,x.video)+botaoDescansoHtml(x.e)+"</div>"
         +'<div class="carga-linha"><label for="carga-ex-'+x.i+'">Carga usada<small>Digite com vírgula se precisar</small></label>'
         +'<span class="campo-unidade"><input class="input" id="carga-ex-'+x.i+'" data-carga-ex="'+x.i+'" inputmode="decimal" placeholder="Ex.: 20" value="'+esc(x.carga)+'" aria-label="Carga usada em '+esc(x.e.name)+'"><span class="unidade">kg</span></span></div>'
         +'<div class="series-box"><p class="small bold">Séries e repetições feitas</p>'
@@ -4652,8 +4667,8 @@ function ligaAlunoTreinos(aluno){const pd=dadosPlano(aluno.id);const ws=pd.dados
       const feito=b.classList.contains("on");b.disabled=true;
       try{await gravaItemChecklist(aluno,sel,idx,{done:!feito});renderiza();
         const ex=(sel.treino.exercises||[])[idx];
-        if(!feito&&ex&&numero(ex.rest)>0){const prox=(sel.treino.exercises||[])[idx+1];
-          iniciaDescanso(numero(ex.rest),prox?"Próximo exercício: "+prox.name:"Descanso de "+ex.name);}}
+        if(!feito&&ex){const prox=(sel.treino.exercises||[])[idx+1];
+          iniciaDescanso(descansoDoExercicio(ex),prox?"Próximo exercício: "+prox.name:"Descanso de "+ex.name);}}
       catch(e){avisoErro(erroAmigavel(e));b.disabled=false;}});
     $$("[data-carga-ex]").forEach(inp=>inp.onchange=async()=>{const idx=Number(inp.dataset.cargaEx);
       try{await gravaItemChecklist(aluno,sel,idx,{load:inp.value.trim()});aviso("Carga registrada.");}
@@ -4662,9 +4677,9 @@ function ligaAlunoTreinos(aluno){const pd=dadosPlano(aluno.id);const ws=pd.dados
       const feita=b.classList.contains("on");b.disabled=true;
       try{await gravaItemChecklist(aluno,sel,idx,{serie:Number(b.dataset.serieIdx),serieFeita:!feita});renderiza();
         const ex=(sel.treino.exercises||[])[idx];
-        if(!feita&&ex&&numero(ex.rest)>0){const qtd=Math.max(1,Math.min(10,parseInt(ex.sets,10)||1));
+        if(!feita&&ex){const qtd=Math.max(1,Math.min(10,parseInt(ex.sets,10)||1));
           const prox=(sel.treino.exercises||[])[idx+1];
-          iniciaDescanso(numero(ex.rest),Number(b.dataset.serieIdx)+1<qtd
+          iniciaDescanso(descansoDoExercicio(ex),Number(b.dataset.serieIdx)+1<qtd
             ?"Próxima série de "+ex.name
             :(prox?"Próximo exercício: "+prox.name:"Descanso de "+ex.name));}}
       catch(e){avisoErro(erroAmigavel(e));b.disabled=false;}});
@@ -4970,7 +4985,7 @@ aplicaLogoNaTela();
 carregaLogoRemota();
 if(auth)auth.onAuthStateChanged(aoMudarLogin);
 else renderiza();
-if(DEMO)window.__personaldoDemo={S,db:()=>db,dados:()=>demoDados,renderiza,logoAtual,carregaLogoRemota,comprimeLogo,atualizaIconesDaLogo,defineLogoPersonalizada,iniciaDescanso,estadoDescanso:()=>({total:timerTotal,resta:timerResta,pausado:timerPausado,concluido:timerConcluido,contexto:timerContexto})};
+if(DEMO)window.__personaldoDemo={S,db:()=>db,dados:()=>demoDados,renderiza,logoAtual,carregaLogoRemota,comprimeLogo,atualizaIconesDaLogo,defineLogoPersonalizada,iniciaDescanso,descansoDoExercicio,estadoDescanso:()=>({total:timerTotal,resta:timerResta,pausado:timerPausado,concluido:timerConcluido,contexto:timerContexto})};
 </script>
 </body>
 </html>
