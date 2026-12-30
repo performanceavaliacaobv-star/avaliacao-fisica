@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- persoNaldo 2026-12-29-layout-gemini (LOCAL, nao publicado): visual aprovado pelo Jackson — treino de hoje em destaque com filete laranja e botao iniciar grande, selo offline junto ao avatar (faixa explicativa mantida), atalhos circulares deslizantes com indicacao, metricas do aluno em carrossel no celular/grade no desktop, selecao em lote na lista de alunos com barra de contagem e Enviar dica (feed existente; sem financeiro, sem excluir em lote), hierarquia do card do aluno (nome inteiro, WhatsApp/Ver ficha visiveis, tres pontos so secundario), carregando/sem clique duplo completado e toque minimo 48px/respiro 8px. Sem sombras, sem menu lateral, degrade so mesma cor, viewport sem zoom intacto, regras 2026-12-29.3 intactas -->
 <!-- persoNaldo 2026-12-29-melhorias: paginacao visual (alunos/historico/chat) com busca e contadores sobre a lista completa, faixa offline/sincronizado, atalho treino esquecido na Home, lembrete de reavaliacao (<=7d/vencida) e regras 2026-12-29.3 (fila offline ate 7 dias, so o proprio aluno). Base sem-zoom intacta -->
 <!-- persoNaldo 2026-12-29-sem-zoom: Jackson "No app nao quero a funcao de zoom, quero tela presa" — viewport com escala travada (maximum-scale=1, user-scalable=no) e APK 2.0 sem zoom de pinca/duplo toque no WebView; rolagem vertical, teclado, camera e player intactos. Base personal-so-proprios intacta -->
 <!-- base anterior 2026-12-29-personal-so-proprios: Jackson "Um personal nao pode ver os alunos do outro, apenas o proprio aluno" — personal le somente os proprios alunos em tudo (consultas filtradas por responsavelUid; avaliacoes/planos/fotos ganham responsavelUid/Id com regularizacao do legado); administrador ve todos; aluno so a si. Regras Firestore 2026-12-29.2 fecham alunos/avaliacoes/planos/fotos/imagens/transferencias por responsavel. Base video-controles-compactos intacta -->
@@ -955,6 +956,122 @@ input[type="checkbox"].check{flex:none}
   .linha-aluno .avatar{width:48px;height:48px;min-width:48px}
   .linha-aluno .acoes-linha .btn{padding:8px 8px;font-size:13.5px}
 }
+
+/* ---------- layout aprovado (2026-12-29, local) ----------
+   Treino de hoje em destaque, selo offline no avatar, atalhos e
+   metricas deslizantes, selecao em lote (so Enviar dica), hierarquia
+   do card do aluno, toque 48px e respiro 8px. Sem sombras. */
+/* 8) toque minimo 48px + respiro minimo 8px nas telas principais */
+.btn.small,.chips button,.linkbtn,.nav-superior button,.btn-adicionar,
+.btn-editar-perfil,.topo-mfit .btn-editar-perfil,.cabecalho-app .btn-sair-topo,
+.video-seg button,.ex-acoes .btn,.item-lista .acoes .btn,
+.modal.modal-video .iconbtn,.linha-aluno .acoes-linha .btn,
+.linha-aluno .acoes-linha .btn-ficha{min-height:48px}
+.cabecalho-app .btn-sair-topo{min-width:48px}
+.nav-superior{gap:8px}
+.atalhos-circulares{gap:8px}
+.linha-aluno .acoes-linha{gap:8px}
+.faixa-offline .btn{min-height:48px}
+/* 2) selo offline junto ao avatar (faixa explicativa continua) */
+.avatar-wrap{position:relative;display:inline-flex;flex:none}
+.avatar-wrap:has(.selo-offline){margin-bottom:16px}
+.selo-offline{position:absolute;left:-4px;bottom:-15px;
+  display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
+  background:#fff;border:1px solid var(--azul-border);color:var(--logo-azul-escuro);
+  border-radius:var(--pilula);padding:3px 10px;font-size:11.5px;font-weight:800;line-height:1.3}
+.selo-offline svg{width:14px;height:14px;flex:none}
+/* 3) atalhos circulares em linha deslizante com indicacao de deslize */
+.atalhos-wrap{position:relative;min-width:0}
+.atalhos-circulares{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
+  max-width:none;scroll-snap-type:x proximity;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;padding:2px 30px 6px 2px;scroll-padding-inline:8px}
+.atalhos-circulares::-webkit-scrollbar{display:none}
+.atalho-circular{flex:0 0 76px;scroll-snap-align:start}
+.atalhos-wrap .dica-deslize,.metricas-wrap .dica-deslize{position:absolute;right:0;top:50%;
+  transform:translateY(-50%);width:26px;height:26px;border-radius:50%;pointer-events:none;
+  display:none;align-items:center;justify-content:center;font-size:17px;font-weight:800;
+  background:#fff;color:var(--logo-azul-escuro);border:1px solid var(--azul-border);z-index:3}
+.atalhos-wrap.tem-mais .dica-deslize,.metricas-wrap.tem-mais .dica-deslize{display:flex}
+/* 1) treino de hoje: destaque absoluto abaixo do topo */
+.treino-hoje{border-left:6px solid var(--accent);padding-bottom:20px}
+.treino-hoje .kicker-treino{color:var(--accent-texto);font-size:12.5px;font-weight:800;
+  letter-spacing:.14em;text-transform:uppercase}
+.treino-hoje .nome-treino{font-size:clamp(26px,6.4vw,34px);font-weight:800;line-height:1.12;
+  letter-spacing:-.02em;color:var(--marinho-clone);overflow-wrap:break-word;margin-top:6px}
+.treino-hoje .nome-treino .foco{color:var(--text-secondary);font-size:.62em;font-weight:700}
+.treino-hoje .detalhe-treino{margin-top:8px;font-size:14.5px}
+.btn-iniciar-treino{min-height:60px;font-size:17px;border-radius:14px;margin-top:16px}
+.btn-iniciar-treino svg{width:24px;height:24px}
+/* 4) metricas do aluno: carrossel no celular, grade no desktop */
+.metricas-aluno{min-width:0}
+.metricas-wrap{position:relative;min-width:0;margin-top:12px}
+.metricas-rolavel{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  padding:2px 30px 6px 2px;scroll-padding-inline:8px}
+.metricas-rolavel::-webkit-scrollbar{display:none}
+.metricas-rolavel>.stat{flex:0 0 min(62%,240px);scroll-snap-align:start}
+.metricas-rolavel .stat{padding:18px}
+.metricas-rolavel .stat .n{font-size:clamp(34px,9vw,42px);overflow-wrap:normal}
+.metricas-rolavel .stat-data .n{font-size:clamp(26px,7vw,32px)}
+@media(min-width:900px){
+  .metricas-rolavel{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+    overflow:visible;padding:2px}
+  .metricas-rolavel>.stat{flex:none}
+  .metricas-rolavel .stat .n{font-size:32px}
+  .metricas-wrap .dica-deslize{display:none!important}
+}
+/* 5+6) lista de alunos: selecao em lote + hierarquia do card */
+.linha-aluno .quem b{font-size:17px;font-weight:800}
+.linha-aluno .quem p{font-size:12.5px;line-height:1.45}
+.linha-aluno.com-selecao{grid-template-columns:48px 56px minmax(0,1fr);
+  grid-template-areas:"sel avatar quem" "acoes acoes acoes";column-gap:10px}
+.linha-aluno.com-selecao>.sel-aluno{grid-area:sel}
+.linha-aluno.com-selecao>.avatar{grid-area:avatar}
+.sel-aluno{display:flex;align-items:center;justify-content:center;
+  width:48px;height:48px;min-width:48px;cursor:pointer;border-radius:12px}
+.sel-aluno input{width:24px;height:24px;min-width:24px;accent-color:var(--logo-azul);cursor:pointer}
+.linha-aluno.selecionado{background:var(--azul-soft);border-radius:14px}
+.linha-aluno .acoes-linha{position:relative}
+.linha-aluno .acoes-linha .btn-whats{flex:1 1 0;width:auto;min-width:0;height:auto;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:1px solid var(--border-subtle);border-radius:12px;color:var(--success);
+  font-weight:800;font-size:14px;padding:8px 10px;text-decoration:none}
+.linha-aluno .acoes-linha .btn-whats svg{width:19px;height:19px;flex:none}
+.btn-mais-aluno{flex:0 0 48px;width:48px;min-width:48px;min-height:48px;
+  display:inline-flex;align-items:center;justify-content:center;border-radius:12px;
+  border:1px solid #E6EBF2;background:#fff;color:var(--text-secondary)}
+.btn-mais-aluno svg{width:22px;height:22px}
+.menu-aluno{position:absolute;right:0;bottom:calc(100% + 8px);z-index:40;min-width:190px;
+  background:#fff;border:1px solid var(--border-subtle);border-radius:14px;padding:8px;
+  display:flex;flex-direction:column;gap:8px}
+.menu-aluno[hidden]{display:none}
+.menu-aluno button{min-height:48px;border:none;background:transparent;border-radius:10px;
+  display:flex;align-items:center;gap:8px;padding:8px 12px;font-weight:700;text-align:left}
+.menu-aluno button:active{background:var(--azul-soft)}
+.menu-aluno button svg{width:19px;height:19px;flex:none}
+.barra-lote{position:sticky;bottom:calc(84px + env(safe-area-inset-bottom));z-index:30;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-top:14px;padding:12px 14px;border-radius:16px;color:#fff;
+  background:linear-gradient(135deg,var(--logo-azul-vivo),var(--logo-azul-escuro))}
+.barra-lote .contagem{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
+.barra-lote .contagem svg{width:22px;height:22px;flex:none}
+.barra-lote .acoes-lote{display:flex;gap:8px;flex-wrap:wrap}
+.barra-lote .btn{min-height:48px}
+.barra-lote .btn-enviar-dica{background:#fff;color:var(--logo-azul-escuro);border-color:#fff}
+.barra-lote .btn-limpar{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+@media(min-width:641px){.barra-lote{bottom:16px}}
+@media(max-width:640px){
+  .linha-aluno.com-selecao{grid-template-columns:48px 52px minmax(0,1fr);column-gap:8px}
+  .barra-lote{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:12px}
+  .barra-lote .acoes-lote{display:contents}
+  .barra-lote .btn-limpar{justify-self:end}
+  .barra-lote .btn-enviar-dica{grid-column:1/-1;width:100%}
+}
+@media(max-width:360px){
+  .linha-aluno.com-selecao{grid-template-columns:48px 48px minmax(0,1fr);column-gap:8px}
+  .atalho-circular{flex-basis:72px}
+}
+@media print{.barra-lote,.sel-aluno,.btn-mais-aluno,.dica-deslize{display:none!important}}
 </style>
 </head>
 <body>
@@ -1076,11 +1193,35 @@ const ICONES={
   pasta:'<path d="M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
   dica:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3z"/>',
   copiar:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
-  telefone:'<path d="M5 4h4l1.5 4.5L8 10a12 12 0 0 0 6 6l1.5-2.5L20 15v4a1.5 1.5 0 0 1-1.6 1.5C10 20 4 14 3.5 5.6A1.5 1.5 0 0 1 5 4z"/>'
+  telefone:'<path d="M5 4h4l1.5 4.5L8 10a12 12 0 0 0 6 6l1.5-2.5L20 15v4a1.5 1.5 0 0 1-1.6 1.5C10 20 4 14 3.5 5.6A1.5 1.5 0 0 1 5 4z"/>',
+  nuvemOff:'<path d="M6.5 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 5.6 8.6"/><path d="M3 3l18 18"/>',
+  pontos:'<circle cx="12" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none"/>'
 };
 const icone=n=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONES[n]||ICONES.painel)+"</svg>";
 const selo=(txt,cls)=>'<span class="badge '+(cls||"")+'">'+esc(txt)+"</span>";
 const avatarHtml=(nome,foto,lg)=>'<div class="avatar'+(lg?" lg":"")+'">'+(foto?'<img alt="" src="'+esc(foto)+'">':esc(iniciais(nome)))+"</div>";
+/* selo offline junto ao avatar: aparece sem internet ou com fila pendente;
+   a faixa explicativa (htmlFaixaOffline) continua acessivel abaixo do topo */
+function htmlSeloOffline(){
+  const fila=(typeof leFilaChecklist==="function")?leFilaChecklist():[];
+  const semRede=typeof navigator!=="undefined"&&navigator.onLine===false;
+  if(!semRede&&!fila.length)return"";
+  return'<span class="selo-offline" role="status" aria-label="'+(semRede?"Sem internet":"Aguardando sincronizar")+'">'+icone("nuvemOff")+(semRede?"offline":"sincronizar")+"</span>";}
+/* botao carregando sem clique duplo: desabilita, troca o rotulo e restaura */
+async function comBotaoCarregando(btn,rotulo,fn){
+  if(!btn||btn.disabled)return;
+  const original=btn.innerHTML;btn.disabled=true;btn.setAttribute("aria-busy","true");
+  if(rotulo)btn.textContent=rotulo;
+  try{return await fn();}
+  finally{if(document.body.contains(btn)){btn.disabled=false;btn.removeAttribute("aria-busy");btn.innerHTML=original;}}}
+/* indicacao de deslize (seta) nas linhas rolaveis: atalhos e metricas */
+function ajustaRolaveis(){
+  if(!window.__rolaveisResize){window.__rolaveisResize=true;let t=null;
+    window.addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(ajustaRolaveis,120);});}
+  $$(".atalhos-wrap,.metricas-wrap").forEach(wrap=>{
+    const faixa=wrap.querySelector(".atalhos-circulares,.metricas-rolavel");if(!faixa)return;
+    const marca=()=>wrap.classList.toggle("tem-mais",faixa.scrollLeft+faixa.clientWidth<faixa.scrollWidth-4);
+    marca();faixa.onscroll=marca;});}
 
 /* ---------- catálogo embutido (biblioteca) ---------- */
 const CATEGORIAS=["Musculação","Cardio","Funcional","Alongamento"];
@@ -1227,7 +1368,7 @@ const S={usuario:null,perfil:null,papel:null,instalado:null,entrada:"splash",aba
   exerciciosCustom:[],videosExercicios:[],chat:[],nutricao:[],agenda:[],arquivos:[],feed:[],comentariosFotos:[],anamneseRespostas:[],mapaCpf:{},
   aba:"painel",alunoId:null,sub:"resumo",abaAluno:"home",subAluno:"",busca:"",filtroAlunos:"todos",
   bibCat:"",bibQ:"",treinoAlunoId:null,treinoSel:null,chatAlunoId:null,nutriData:null,player:null,
-  ouvintes:[],pronto:false,limiteAlunos:20,limiteTreinoAlunos:20,limiteChatAlunos:20,limiteHistoricoAluno:8,limiteHistoricoEquipe:8,limiteChatMsgs:30};
+  ouvintes:[],pronto:false,selecionadosAlunos:new Set(),limiteAlunos:20,limiteTreinoAlunos:20,limiteChatAlunos:20,limiteHistoricoAluno:8,limiteHistoricoEquipe:8,limiteChatMsgs:30};
 const ehAdmin=()=>!!(S.perfil&&S.perfil.papel==="administrador");
 const eu=()=>S.perfil;
 const alunoPorId=id=>S.alunos.find(a=>a.id===id)||null;
@@ -1621,10 +1762,11 @@ function abreModal(titulo,html,aoEnviar){const raiz=$("#modal-root");modalFocoAn
   if(primeiro&&window.innerWidth>720)primeiro.focus();
   if(aoEnviar){const form=fundo.querySelector("form");
     if(form)form.onsubmit=async e=>{e.preventDefault();const btn=form.querySelector('button[type="submit"]');
-      if(btn){btn.disabled=true;btn.dataset.texto=btn.textContent;btn.textContent="Salvando…";}
+      if(btn&&btn.disabled)return;
+      if(btn){btn.disabled=true;btn.setAttribute("aria-busy","true");btn.dataset.texto=btn.textContent;btn.textContent="Salvando…";}
       try{await aoEnviar(new FormData(form),form);}
       catch(err){const caixa=form.querySelector(".form-err");if(caixa){caixa.textContent=erroAmigavel(err);caixa.scrollIntoView({block:"center",behavior:"smooth"});}else aviso(erroAmigavel(err));
-        if(btn){btn.disabled=false;btn.textContent=btn.dataset.texto||"Salvar";}}};}
+        if(btn){btn.disabled=false;btn.removeAttribute("aria-busy");btn.textContent=btn.dataset.texto||"Salvar";}}};}
   return fundo;}
 function escFechaModal(e){if(e.key==="Escape"){fechaModal();return;}
   if(e.key!=="Tab")return;const fundo=$(".modal-fundo");if(!fundo)return;
@@ -1638,8 +1780,8 @@ function confirma(titulo,texto,rotuloBotao,aoConfirmar){
     +'<button type="button" class="btn ghost" data-fechar-modal2>Voltar</button>'
     +'<button type="button" class="btn danger" id="btn-confirma">'+esc(rotuloBotao)+"</button></div>");
   $("[data-fechar-modal2]").onclick=fechaModal;
-  $("#btn-confirma").onclick=async()=>{const btn=$("#btn-confirma");btn.disabled=true;btn.textContent="Aguarde…";
-    try{await aoConfirmar();fechaModal();}catch(e){const c=$(".form-err");if(c)c.textContent=erroAmigavel(e);btn.disabled=false;btn.textContent=rotuloBotao;}};}
+  $("#btn-confirma").onclick=async()=>{const btn=$("#btn-confirma");if(btn.disabled)return;btn.disabled=true;btn.setAttribute("aria-busy","true");btn.textContent="Aguarde…";
+    try{await aoConfirmar();fechaModal();}catch(e){const c=$(".form-err");if(c)c.textContent=erroAmigavel(e);btn.disabled=false;btn.removeAttribute("aria-busy");btn.textContent=rotuloBotao;}};}
 /* Player adaptável: detecta a proporção real e ajusta a caixa.
    Arquivo: metadados do <video>. Drive: miniatura (mesma proporção do vídeo).
    YouTube/Vimeo: oEmbed (largura/altura). Shorts já nasce vertical.
@@ -1790,10 +1932,11 @@ function ligaEntrada(){
   const inpEmailLogin=$('#form-equipe input[name="email"]');if(inpEmailLogin)inpEmailLogin.oninput=()=>{S.loginEmail=inpEmailLogin.value;};
   $$("[data-privacidade]").forEach(b=>b.onclick=modalPrivacidade);
   const olho=$("#btn-olho");if(olho)olho.onclick=()=>{const i=$('input[name="senha"]');if(i)i.type=i.type==="password"?"text":"password";};
-  const reset=$("#btn-reset");if(reset)reset.onclick=async()=>{const email=($('input[name="email"]')||{}).value||"";
+  const reset=$("#btn-reset");if(reset)reset.onclick=()=>{const email=($('input[name="email"]')||{}).value||"";
     if(!email.trim()){aviso("Digite seu e-mail no campo acima e toque em “Esqueci minha senha”.");return;}
-    try{await auth.sendPasswordResetEmail(email.trim());aviso("Enviamos o link de redefinição para "+email.trim()+". Confira sua caixa de entrada.");}
-    catch(e){aviso(erroAmigavel(e));}};
+    comBotaoCarregando(reset,"Enviando…",async()=>{
+      try{await auth.sendPasswordResetEmail(email.trim());aviso("Enviamos o link de redefinição para "+email.trim()+". Confira sua caixa de entrada.");}
+      catch(e){aviso(erroAmigavel(e));}});};
   const fe=$("#form-equipe");if(fe)fe.onsubmit=async e=>{e.preventDefault();const fd=new FormData(fe);
     const email=String(fd.get("email")||"").trim(),senha=String(fd.get("senha")||"");
     S.loginEmail=email;gravaLoginLembrado("personaldo-login-equipe-email",email);gravaLoginLembrado("personaldo-login-aba","equipe");
@@ -1858,7 +2001,7 @@ function ligaShell(){
   ligaAvataresUsuario();
   const ep=$("[data-editar-perfil]");if(ep)ep.onclick=()=>modalPersonal(eu());
   $$("[data-aba]").forEach(b=>b.onclick=()=>{S.aba=b.dataset.aba;if(S.aba!=="alunos")S.alunoId=null;S.player=null;renderiza();window.scrollTo(0,0);});
-  $$("[data-sair]").forEach(b=>b.onclick=async()=>{await auth.signOut();S.entrada="splash";});
+  $$("[data-sair]").forEach(b=>b.onclick=()=>comBotaoCarregando(b,"Saindo…",async()=>{await auth.signOut();S.entrada="splash";}));
   ligaBotoesVideo(document);}
 function meusAlunos(){return ehAdmin()?S.alunos:S.alunos.filter(a=>a.responsavelUid===eu().uid);}
 
@@ -1892,18 +2035,23 @@ function htmlPainel(){const mes=hojeStr().slice(0,7);
   const linhaAluno=a=>'<div class="linha-aluno">'+avatarHtml(a.nome)
     +'<div class="quem"><b>'+esc(a.nome)+'</b><p>'+esc(a.objetivo||"Sem objetivo")+" · "+esc(a.responsavelNome||"Sem responsável")+"</p></div>"
     +'<div class="acoes-linha">'
-    +(podeEditar(a)&&a.telefone?'<a class="btn-whats" target="_blank" rel="noopener" aria-label="WhatsApp de '+esc(a.nome)+'" href="'+esc(linkWhats(a.telefone,"Olá, "+a.nome.split(" ")[0]+"!"))+'">'+icone("telefone")+"</a>":"")
+    +(podeEditar(a)&&a.telefone?'<a class="btn-whats" target="_blank" rel="noopener" aria-label="WhatsApp de '+esc(a.nome)+'" href="'+esc(linkWhats(a.telefone,"Olá, "+a.nome.split(" ")[0]+"!"))+'">'+icone("telefone")+"<span>WhatsApp</span></a>":"")
     +'<button type="button" class="btn-ficha" data-ver-aluno="'+a.id+'" aria-label="Ver ficha de '+esc(a.nome)+'">Ver ficha '+icone("seta")+'</button></div></div>';
   return'<div class="bento">'
     +'<section class="card topo-mfit cel-12">'
-    +'<div class="perfil-linha"><span data-avatar-usuario="'+esc(eu().uid)+'">'+avatarHtml(eu().nome)+"</span>"
+    +'<div class="perfil-linha"><span class="avatar-wrap"><span data-avatar-usuario="'+esc(eu().uid)+'">'+avatarHtml(eu().nome)+"</span>"+htmlSeloOffline()+"</span>"
     +'<div class="quem"><b>'+esc(eu().nome)+"</b>"+(ehAdmin()?'<button type="button" class="btn-editar-perfil" data-editar-perfil>Editar Perfil</button>':"<small>Personal · "+resumoDia+"</small>")+"</div></div>"
-    +'<nav class="atalhos-circulares" aria-label="Atalhos">'
+    +'<div class="atalhos-wrap"><nav class="atalhos-circulares" aria-label="Atalhos">'
     +atalhoCirc("chat","Chat","chat",naoLidasChat,"")
     +atalhoCirc("agenda","Agenda","calendario",agHoje.length,"")
     +atalhoCirc("alunos","Alunos","alunos",0,"")
     +atalhoCirc("dicas","Dicas","dica",0,"")
-    +"</nav></section>"
+    +atalhoCirc("treino","Treino","halter",0,"")
+    +atalhoCirc("frequencia","Frequência","check",0,"")
+    +atalhoCirc("exercicios","Exercícios","livro",0,"")
+    +atalhoCirc("personais","Personais","pessoa",0,"")
+    +(ehAdmin()?atalhoCirc("configuracoes","Configurações","engrenagem",0,""):"")
+    +'</nav><span class="dica-deslize" aria-hidden="true">›</span></div></section>'
     +'<section class="card-principal cel-12"><div class="cab-lista"><h2>Alunos Ativos</h2>'
     +'<button type="button" class="btn-adicionar" id="btn-novo-aluno">'+icone("mais")+" Aluno</button></div>"
     +'<div class="busca-limpa"><input class="input" id="busca-painel" type="search" placeholder="Procurar" aria-label="Procurar aluno" value="'+esc(S.busca)+'"></div>'
@@ -1947,25 +2095,75 @@ function htmlAlunos(){const q=normTxt(S.busca);
   if(S.filtroAlunos==="ativos")lista=lista.filter(a=>a.ativo!==false);
   if(S.filtroAlunos==="inativos")lista=lista.filter(a=>a.ativo===false);
   if(q)lista=lista.filter(a=>normTxt(a.nome+" "+(a.objetivo||"")+" "+(a.responsavelNome||"")).includes(q));
+  // Seleção em lote: só aluno ativo dos meus (contagem sempre certa);
+  // quem saiu da base/foi desativado sai da seleção. Nada é gravado aqui.
+  const validosLote=new Set(meusAlunos().filter(a=>a.ativo!==false).map(a=>a.id));
+  S.selecionadosAlunos.forEach(id=>{if(!validosLote.has(id))S.selecionadosAlunos.delete(id);});
+  const qtdSelecionados=S.selecionadosAlunos.size;
   const filtro=(id,rotulo)=>'<button type="button" data-filtro-alunos="'+id+'" class="'+(S.filtroAlunos===id?"on":"")+'" aria-pressed="'+(S.filtroAlunos===id)+'">'+rotulo+"</button>";
   return'<section class="card-principal" style="margin-top:0"><div class="cab-lista"><div><h1 style="font-size:24px">Alunos</h1><p class="dim small">'+lista.length+" aluno(s)"+(ehAdmin()?"":" · só os seus alunos")+"</p></div>"
     +'<button type="button" class="btn-adicionar" id="btn-novo-aluno">'+icone("mais")+" Aluno</button></div>"
     +'<div class="busca-limpa"><input class="input" id="busca-alunos" type="search" placeholder="Procurar aluno por nome ou objetivo" aria-label="Buscar aluno" value="'+esc(S.busca)+'"></div>'
     +'<div class="chips rolavel mt">'+filtro("todos","Todos")+(ehAdmin()?filtro("meus","Meus alunos"):"")+filtro("ativos","Ativos")+filtro("inativos","Inativos")+"</div>"
+    +'<p class="small dim mt">Marque alunos ativos para enviar uma dica para vários de uma vez.</p>'
     +'<div class="lista-limpa">'
     +(lista.length?lista.slice(0,S.limiteAlunos).map(a=>{const meu=podeEditar(a);const avs=avaliacoesDoAluno(a.id);const ultima=avs[avs.length-1];
-        return'<div class="linha-aluno">'+avatarHtml(a.nome)
+        const selecionado=S.selecionadosAlunos.has(a.id);
+        return'<div class="linha-aluno com-selecao'+(selecionado?" selecionado":"")+'">'
+          +(a.ativo!==false
+            ?'<label class="sel-aluno"><input type="checkbox" data-selecionar-aluno="'+a.id+'" aria-label="Selecionar '+esc(a.nome)+' para enviar dica"'+(selecionado?" checked":"")+'></label>'
+            :'<span class="sel-aluno" aria-hidden="true"></span>')
+          +avatarHtml(a.nome)
           +'<div class="quem"><b>'+esc(a.nome)+"</b>"
           +'<p>'+esc(a.objetivo||"Sem objetivo")+" · "+esc(a.responsavelNome||"Sem responsável")
           +(ultima?" · última avaliação "+fmtData(ultima.data):" · sem avaliação")+"</p>"
           +'<p style="margin-top:5px">'+(a.ativo===false?selo("Inativo","erro"):selo("Ativo","ok"))+(ultima&&ultima.proximaData&&diasAte(ultima.proximaData)<=7?" "+selo(diasAte(ultima.proximaData)<0?"Reavaliação vencida há "+Math.abs(diasAte(ultima.proximaData))+"d":diasAte(ultima.proximaData)===0?"Reavaliação hoje":"Reavaliação em "+diasAte(ultima.proximaData)+"d",diasAte(ultima.proximaData)<0?"erro":"warn"):"")+" "+(ehAdmin()?(a.responsavelUid===eu().uid?selo("Seu aluno"):selo(a.responsavelNome||"Sem responsável")):"")+"</p></div>"
           +'<div class="acoes-linha">'
-          +(meu&&a.telefone?'<a class="btn-whats" target="_blank" rel="noopener" aria-label="WhatsApp de '+esc(a.nome)+'" href="'+esc(linkWhats(a.telefone,"Olá, "+a.nome.split(" ")[0]+"!"))+'">'+icone("telefone")+"</a>":"")
-          +'<button type="button" class="btn soft small" data-ver-aluno="'+a.id+'">Ver ficha</button>'
-          +(meu?'<button type="button" class="btn ghost small" data-editar-aluno="'+a.id+'">'+icone("lapis")+" Editar</button>":"")
+          +(meu&&a.telefone?'<a class="btn-whats" target="_blank" rel="noopener" aria-label="WhatsApp de '+esc(a.nome)+'" href="'+esc(linkWhats(a.telefone,"Olá, "+a.nome.split(" ")[0]+"!"))+'">'+icone("telefone")+"<span>WhatsApp</span></a>":"")
+          +'<button type="button" class="btn-ficha" data-ver-aluno="'+a.id+'" aria-label="Ver ficha de '+esc(a.nome)+'">Ver ficha '+icone("seta")+'</button>'
+          +(meu?'<button type="button" class="btn-mais-aluno" data-mais-aluno="'+a.id+'" aria-label="Mais ações de '+esc(a.nome)+'" aria-haspopup="true" aria-expanded="false">'+icone("pontos")+"</button>"
+            +'<div class="menu-aluno" hidden data-menu-aluno="'+a.id+'"><button type="button" data-editar-aluno="'+a.id+'">'+icone("lapis")+" Editar aluno</button></div>":"")
           +"</div></div>";}).join("")
       :'<p class="dim small" style="padding:16px 2px">Nenhum aluno encontrado. Ajuste a busca ou cadastre o primeiro aluno no botão Aluno acima.</p>')
-    +"</div>"+htmlMostrarMais("alunos",Math.min(S.limiteAlunos,lista.length),lista.length,"alunos")+"</section>";}
+    +"</div>"+htmlMostrarMais("alunos",Math.min(S.limiteAlunos,lista.length),lista.length,"alunos")
+    +'<div class="barra-lote" id="barra-lote"'+(qtdSelecionados?"":" hidden")+' role="region" aria-label="Ações para alunos selecionados">'
+    +'<span class="contagem">'+icone("alunos")+'<span id="contagem-lote">'+qtdSelecionados+" selecionado(s)</span></span>"
+    +'<span class="acoes-lote"><button type="button" class="btn btn-limpar" id="btn-limpar-lote">Limpar</button>'
+    +'<button type="button" class="btn btn-enviar-dica" id="btn-dica-lote">'+icone("enviar")+" Enviar dica</button></span></div>"
+    +"</section>";}
+/* Liga a seleção em lote sem re-renderizar (mantém rolagem e foco):
+   contagem da barra sempre igual ao tamanho real da seleção. */
+function ligaSelecaoAlunos(){
+  const atualizaBarra=()=>{const barra=$("#barra-lote"),cont=$("#contagem-lote");
+    if(cont)cont.textContent=S.selecionadosAlunos.size+" selecionado(s)";
+    if(barra)barra.hidden=!S.selecionadosAlunos.size;};
+  $$("[data-selecionar-aluno]").forEach(cx=>cx.onchange=()=>{
+    const id=Number(cx.dataset.selecionarAluno);
+    if(cx.checked)S.selecionadosAlunos.add(id);else S.selecionadosAlunos.delete(id);
+    const linha=cx.closest(".linha-aluno");if(linha)linha.classList.toggle("selecionado",cx.checked);
+    atualizaBarra();});
+  const limpar=$("#btn-limpar-lote");
+  if(limpar)limpar.onclick=()=>{S.selecionadosAlunos.clear();
+    $$("[data-selecionar-aluno]").forEach(cx=>{cx.checked=false;
+      const linha=cx.closest(".linha-aluno");if(linha)linha.classList.remove("selecionado");});
+    atualizaBarra();};
+  const dica=$("#btn-dica-lote");
+  if(dica)dica.onclick=()=>{const alunos=meusAlunos().filter(a=>a.ativo!==false&&S.selecionadosAlunos.has(a.id));
+    if(alunos.length)modalNovaDica(alunos);};
+  const fechaMenus=()=>{$$("[data-menu-aluno]").forEach(m=>m.hidden=true);
+    $$("[data-mais-aluno]").forEach(b=>b.setAttribute("aria-expanded","false"));};
+  $$("[data-mais-aluno]").forEach(b=>b.onclick=e=>{e.stopPropagation();
+    const menu=$('[data-menu-aluno="'+b.dataset.maisAluno+'"]');
+    const abrir=menu&&menu.hidden;fechaMenus();
+    if(abrir){menu.hidden=false;b.setAttribute("aria-expanded","true");}});
+  $$("[data-menu-aluno]").forEach(m=>m.onclick=e=>e.stopPropagation());
+  if(!window.__menuAlunoLigado){window.__menuAlunoLigado=true;
+    document.addEventListener("click",()=>{$$("[data-menu-aluno]").forEach(m=>m.hidden=true);
+      $$("[data-mais-aluno]").forEach(b=>b.setAttribute("aria-expanded","false"));});
+    document.addEventListener("keydown",e=>{if(e.key==="Escape"){
+      $$("[data-menu-aluno]").forEach(m=>m.hidden=true);
+      $$("[data-mais-aluno]").forEach(b=>b.setAttribute("aria-expanded","false"));}});}}
+
 function modalAluno(existente){const a=existente||{};
   const personais=S.usuarios.filter(u=>u.ativo&&u.papel==="personal");
   abreModal(existente?"Editar aluno":"Novo aluno",'<form class="grid">'
@@ -2106,7 +2304,8 @@ function ligaFichaAluno(aluno){
   const excluir=$("#btn-excluir-aluno");if(excluir)excluir.onclick=()=>confirma("Excluir aluno",
     "Excluir "+aluno.nome+" apaga cadastro, avaliações, fotos, treinos, chat e nutrição. Não tem volta.","Excluir tudo",
     async()=>{await excluiAluno(aluno);S.alunoId=null;aviso("Aluno excluído.");renderiza();});
-  const ativar=$("#btn-ativar");if(ativar)ativar.onclick=async()=>{try{await defineAlunoAtivo(aluno,aluno.ativo===false);aviso(aluno.ativo===false?"Aluno reativado.":"Aluno desativado (não entra mais).");}catch(e){aviso(erroAmigavel(e));}};
+  const ativar=$("#btn-ativar");if(ativar)ativar.onclick=()=>comBotaoCarregando(ativar,"Salvando…",async()=>{
+    try{await defineAlunoAtivo(aluno,aluno.ativo===false);aviso(aluno.ativo===false?"Aluno reativado.":"Aluno desativado (não entra mais).");renderiza();}catch(e){aviso(erroAmigavel(e));}});
   const transferir=$("#btn-transferir");if(transferir)transferir.onclick=()=>{
     const personais=S.usuarios.filter(u=>u.ativo&&u.papel==="personal");
     abreModal("Transferir personal",'<form class="grid"><p class="small dim">Aluno: <b>'+esc(aluno.nome)+"</b> · atual: "+esc(aluno.responsavelNome||"sem responsável")+"</p>"
@@ -2120,7 +2319,8 @@ function ligaFichaAluno(aluno){
   $$("[data-editar-avaliacao]").forEach(b=>b.onclick=()=>modalAvaliacao(aluno,S.avaliacoes.find(a=>a.id===Number(b.dataset.editarAvaliacao))));
   $$("[data-excluir-avaliacao]").forEach(b=>b.onclick=()=>confirma("Excluir avaliação","Excluir esta avaliação e as fotos dela? Não tem volta.","Excluir",
     async()=>{await excluiAvaliacao(S.avaliacoes.find(a=>a.id===Number(b.dataset.excluirAvaliacao)));aviso("Avaliação excluída.");renderiza();}));
-  const presenca=$("#btn-presenca");if(presenca)presenca.onclick=async()=>{try{await marcaPresenca(aluno);aviso("Presença marcada hoje.");}catch(e){aviso(erroAmigavel(e));}};
+  const presenca=$("#btn-presenca");if(presenca)presenca.onclick=()=>comBotaoCarregando(presenca,"Marcando…",async()=>{
+    try{await marcaPresenca(aluno);aviso("Presença marcada hoje.");renderiza();}catch(e){aviso(erroAmigavel(e));}});
   const relatorio=$("#btn-relatorio");if(relatorio)relatorio.onclick=()=>geraRelatorio(aluno);
   ligaTreinoEquipeAluno(aluno);
   if(S.sub==="agenda")ligaAgenda(aluno,true);
@@ -2266,9 +2466,10 @@ function modalPersonal(existente){const u=existente||{};
 function ligaPersonais(){
   const novo=$("#btn-novo-personal");if(novo)novo.onclick=()=>modalPersonal(null);
   $$("[data-editar-personal]").forEach(b=>b.onclick=()=>modalPersonal(S.usuarios.find(u=>u.uid===b.dataset.editarPersonal)));
-  $$("[data-alternar-personal]").forEach(b=>b.onclick=async()=>{const u=S.usuarios.find(x=>x.uid===b.dataset.alternarPersonal);
-    try{await db.collection("usuarios").doc(u.uid).update({ativo:u.ativo===false,atualizadoEm:agora()});
-      aviso(u.ativo===false?"Personal ativado.":"Personal desativado (não entra mais).");}catch(e){aviso(erroAmigavel(e));}});
+  $$("[data-alternar-personal]").forEach(b=>b.onclick=()=>{const u=S.usuarios.find(x=>x.uid===b.dataset.alternarPersonal);
+    comBotaoCarregando(b,"Salvando…",async()=>{
+      try{await db.collection("usuarios").doc(u.uid).update({ativo:u.ativo===false,atualizadoEm:agora()});
+        aviso(u.ativo===false?"Personal ativado.":"Personal desativado (não entra mais).");renderiza();}catch(e){aviso(erroAmigavel(e));}});});
   $$("[data-foto-personal]").forEach(b=>b.onclick=()=>{const u=S.usuarios.find(x=>x.uid===b.dataset.fotoPersonal);
     abreModal("Foto — "+u.nome,'<form class="grid">'+campo("Foto (JPG, PNG ou WebP)",'<input class="input" type="file" name="foto" accept="image/jpeg,image/png,image/webp" required aria-label="Foto">')
       +'<p class="err form-err"></p><button class="btn block" type="submit">Salvar foto</button></form>',
@@ -2368,9 +2569,10 @@ function modalEditorTreino(aluno,inicial){const pd=dadosPlano(aluno.id);
     $$("[data-add-ex]",caixa).forEach(b=>b.onclick=()=>{treinos[Number(b.dataset.addEx)].exercises.push({name:"",muscle:"",sets:"3",reps:"12",loadKg:"",rest:"60",note:""});desenha();});
     $$("[data-del-ex]",caixa).forEach(b=>b.onclick=()=>{const p=b.dataset.delEx.split(":");treinos[Number(p[0])].exercises.splice(Number(p[1]),1);desenha();});
     $$("[data-del-treino]",caixa).forEach(b=>b.onclick=()=>{treinos.splice(Number(b.dataset.delTreino),1);desenha();});
-    $$("[data-salvar-padrao]",caixa).forEach(b=>b.onclick=async()=>{const w=treinos[Number(b.dataset.salvarPadrao)];const id=novoId();
-      try{await db.collection("padroesTreino").doc(String(id)).set({id,nome:w.name||"Padrão",titulo:w.focus||w.name||"",exerciciosJson:JSON.stringify(w.exercises||[]),donoUid:eu().uid,donoId:eu().id,criadoEm:agora(),atualizadoEm:agora()});
-        aviso("Padrão salvo.");}catch(e){aviso(erroAmigavel(e));}});
+    $$("[data-salvar-padrao]",caixa).forEach(b=>b.onclick=()=>{const w=treinos[Number(b.dataset.salvarPadrao)];const id=novoId();
+      comBotaoCarregando(b,"Salvando…",async()=>{
+        try{await db.collection("padroesTreino").doc(String(id)).set({id,nome:w.name||"Padrão",titulo:w.focus||w.name||"",exerciciosJson:JSON.stringify(w.exercises||[]),donoUid:eu().uid,donoId:eu().id,criadoEm:agora(),atualizadoEm:agora()});
+          aviso("Padrão salvo.");}catch(e){aviso(erroAmigavel(e));}});});
     $$("[data-padroes]",caixa).forEach(slot=>{const wi=Number(slot.dataset.padroes);
       const todos=S.padroes.map(p=>({id:p.id,nome:p.nome,titulo:p.titulo,exerciciosJson:p.exerciciosJson}))
         .concat(PADROES_SUGERIDOS.map((t,i)=>({id:"sug"+i,nome:t.nome,titulo:t.titulo,exerciciosJson:JSON.stringify(t.exercicios)})));
@@ -2380,13 +2582,13 @@ function modalEditorTreino(aluno,inicial){const pd=dadosPlano(aluno.id);
         const t=todos.find(x=>String(x.id)===tid);if(t){treinos[wi].exercises=parseJson(t.exerciciosJson,[]);if(t.titulo)treinos[wi].focus=t.titulo;desenha();}});});};
   desenha();
   $("#btn-add-treino").onclick=()=>{treinos.push({name:"Treino "+String.fromCharCode(65+treinos.length),focus:"",weekday:null,exercises:[]});desenha();};
-  $("#btn-salvar-plano").onclick=async()=>{const btn=$("#btn-salvar-plano");btn.disabled=true;
+  $("#btn-salvar-plano").onclick=async()=>{const btn=$("#btn-salvar-plano");if(btn.disabled)return;btn.disabled=true;btn.setAttribute("aria-busy","true");btn.textContent="Salvando…";
     try{const limpos=treinos.map(w=>Object.assign({},w,{exercises:(w.exercises||[]).filter(e=>String(e.name||"").trim())}));
       const dados=Object.assign({},pd.dados,{goal:aluno.objetivo||pd.dados.goal||"",level:aluno.nivel||pd.dados.level||"",
         daysPerWeek:limpos.length,split:pd.dados.split||"",weeks:pd.dados.weeks||"",deload:!!pd.dados.deload,workouts:limpos,
         aerobic:pd.dados.aerobic||{type:"",minutes:"",timesPerWeek:"",intensity:""},warmup:pd.dados.warmup||"",notes:pd.dados.notes||""});
       await salvaPlano(aluno,dados);fechaModal();aviso("Treino salvo.");renderiza();}
-    catch(e){const c=$(".form-err");if(c)c.textContent=erroAmigavel(e);btn.disabled=false;}};}
+    catch(e){const c=$(".form-err");if(c)c.textContent=erroAmigavel(e);btn.disabled=false;btn.removeAttribute("aria-busy");btn.innerHTML=icone("check")+" Salvar treino";}};}
 
 /* ---------- equipe: frequência geral ---------- */
 function htmlFrequencia(){const mes=hojeStr().slice(0,7);
@@ -2549,13 +2751,15 @@ function htmlConfiguracoes(){
     +'<button type="button" class="btn soft block" data-privacidade>'+icone("escudo")+" Privacidade (LGPD)</button>"
     +"</div></div></div>";}
 function ligaConfiguracoes(){
-  const form=$("#form-senha");if(form)form.onsubmit=async e=>{e.preventDefault();const fd=new FormData(form);
+  const form=$("#form-senha");if(form)form.onsubmit=e=>{e.preventDefault();const fd=new FormData(form);
+    const btn=form.querySelector('button[type="submit"]');
+    comBotaoCarregando(btn,"Salvando…",async()=>{
     try{if(DEMO)throw new Error("Na demonstração a senha não muda de verdade.");
       const cred=firebase.auth.EmailAuthProvider.credential(S.usuario.email,String(fd.get("senhaAtual")));
       await S.usuario.reauthenticateWithCredential(cred);
       await S.usuario.updatePassword(String(fd.get("senhaNova")));
       aviso("Senha trocada.");form.reset();}
-    catch(err){form.querySelector(".form-err").textContent=erroAmigavel(err);}};
+    catch(err){form.querySelector(".form-err").textContent=erroAmigavel(err);}});};
   $$("[data-privacidade]").forEach(b=>b.onclick=modalPrivacidade);}
 
 
@@ -2632,9 +2836,10 @@ function ligaAgenda(alunoFixo,equipe){
     if(item)modalAgenda(item.alunoId?alunoPorId(item.alunoId):null,item,equipe);});
   $$("[data-agenda-excluir]").forEach(b=>b.onclick=()=>confirma("Excluir compromisso","Excluir este compromisso da agenda?","Excluir",
     async()=>{await db.collection("agendaAulas").doc(String(b.dataset.agendaExcluir)).delete();aviso("Compromisso excluído.");renderiza();}));
-  $$("[data-agenda-status]").forEach(b=>b.onclick=async()=>{const p=b.dataset.agendaStatus.split(":");
-    try{await db.collection("agendaAulas").doc(String(p[0])).update({status:p[1],atualizadoEm:agora()});aviso("Agenda atualizada.");renderiza();}
-    catch(e){aviso(erroAmigavel(e));}});}
+  $$("[data-agenda-status]").forEach(b=>b.onclick=()=>{const p=b.dataset.agendaStatus.split(":");
+    comBotaoCarregando(b,"Salvando…",async()=>{
+      try{await db.collection("agendaAulas").doc(String(p[0])).update({status:p[1],atualizadoEm:agora()});aviso("Agenda atualizada.");renderiza();}
+      catch(e){aviso(erroAmigavel(e));}});});}
 function htmlAgendaEquipe(){
   const hoje=hojeStr();
   const lista=S.agenda.slice().sort((a,b)=>(a.data+a.horaInicio)<(b.data+b.horaInicio)?-1:1);
@@ -2751,21 +2956,29 @@ function htmlFeedEquipe(){
     +'<button type="button" class="btn" id="btn-nova-dica">'+icone("mais")+' Nova dica</button></div>'
     +'<div class="grid mt">'+(lista.length?lista.map(f=>htmlFeedItem(f,true)).join("")
       :vazio("Nenhuma dica publicada","Publique a primeira dica para todos os seus alunos ou para um aluno específico."))+'</div>';}
-function ligaFeedEquipe(){
-  const novo=$("#btn-nova-dica");
-  if(novo)novo.onclick=()=>{const base=meusAlunos().filter(a=>a.ativo!==false);
-    abreModal("Nova dica",'<form class="grid">'
-      +campo("Para quem",'<select class="input" name="destino" aria-label="Destino"><option value="todos">Todos os '+(ehAdmin()?"alunos":"meus alunos")+' ativos</option>'
-        +base.slice().sort((a,b)=>a.nome.localeCompare(b.nome)).map(a=>'<option value="'+a.id+'">Só '+esc(a.nome)+'</option>').join("")+'</select>')
+/* Nova dica: sem "fixos" escolhe destino (todos/um); com "fixos" são os
+   selecionados na lista de alunos. Publica pelo feed existente (publicaFeed). */
+function modalNovaDica(fixos){
+  const base=meusAlunos().filter(a=>a.ativo!==false);
+  const destinosFixos=fixos?fixos.filter(a=>a&&a.ativo!==false):null;
+  abreModal(destinosFixos?"Enviar dica":"Nova dica",'<form class="grid">'
+      +(destinosFixos
+        ?'<p class="small">Para <b>'+destinosFixos.length+" aluno(s) selecionado(s)</b>: "
+          +esc(destinosFixos.map(a=>a.nome).join(", "))+"</p>"
+        :campo("Para quem",'<select class="input" name="destino" aria-label="Destino"><option value="todos">Todos os '+(ehAdmin()?"alunos":"meus alunos")+' ativos</option>'
+          +base.slice().sort((a,b)=>a.nome.localeCompare(b.nome)).map(a=>'<option value="'+a.id+'">Só '+esc(a.nome)+'</option>').join("")+"</select>"))
       +campo("Categoria",'<select class="input" name="categoria" aria-label="Categoria">'
-        +["Treino","Alimentação","Descanso","Motivação","Aviso"].map(c=>'<option>'+c+'</option>').join("")+'</select>')
+        +["Treino","Alimentação","Descanso","Motivação","Aviso"].map(c=>"<option>"+c+"</option>").join("")+"</select>")
       +entrada("titulo","Título *",'required maxlength="120" placeholder="Ex.: hidratação no treino"')
       +campo("Texto *",'<textarea class="input" name="texto" rows="4" maxlength="1000" required aria-label="Texto da dica"></textarea>')
-      +'<p class="err form-err" role="alert"></p><button class="btn block" type="submit">'+icone("enviar")+' Publicar dica</button></form>',
-    async fd=>{const destino=String(fd.get("destino")||"todos");
-      const alunos=destino==="todos"?base:[alunoPorId(Number(destino))];
+      +'<p class="err form-err" role="alert"></p><button class="btn block" type="submit">'+icone("enviar")+" Publicar dica</button></form>",
+    async fd=>{const alunos=destinosFixos||(String(fd.get("destino")||"todos")==="todos"?base:[alunoPorId(Number(fd.get("destino")))]);
       const qtd=await publicaFeed(alunos,String(fd.get("categoria")),String(fd.get("titulo")||""),String(fd.get("texto")||""));
-      fechaModal();aviso("Dica publicada para "+qtd+" aluno(s).");renderiza();});};
+      if(destinosFixos)S.selecionadosAlunos.clear();
+      fechaModal();aviso("Dica publicada para "+qtd+" aluno(s).");renderiza();});}
+function ligaFeedEquipe(){
+  const novo=$("#btn-nova-dica");
+  if(novo)novo.onclick=()=>modalNovaDica(null);
   $$("[data-excluir-feed]").forEach(b=>b.onclick=()=>confirma("Excluir dica","Excluir esta dica de todos os alunos que receberam?","Excluir",
     async()=>{const docs=S.feed.filter(f=>String(f.grupoId||f.id)===b.dataset.excluirFeed);
       await gravaLotes(docs.map(f=>bb=>bb.delete(db.collection("feedDicas").doc(String(f.id)))));
@@ -2821,7 +3034,7 @@ function modalPerguntasAnamnese(aluno){
   desenha();
   $("#btn-add-pergunta").onclick=()=>{if(perguntas.length>=30){aviso("Máximo de 30 perguntas.");return;}
     perguntas.push({id:"p"+novoId(),pergunta:"",tipo:"texto"});desenha();};
-  $("#btn-salvar-perguntas").onclick=async()=>{
+  $("#btn-salvar-perguntas").onclick=()=>comBotaoCarregando($("#btn-salvar-perguntas"),"Salvando…",async()=>{
     const limpas=perguntas.map(q=>({id:String(q.id||("p"+novoId())).slice(0,40),
       pergunta:String(q.pergunta||"").trim().slice(0,200),
       tipo:["texto","simnao","escala"].includes(q.tipo)?q.tipo:"texto"})).filter(q=>q.pergunta);
@@ -2835,7 +3048,7 @@ function modalPerguntasAnamnese(aluno){
       if(an)await db.collection("anamneses").doc(String(aluno.id)).update(doc);
       else await db.collection("anamneses").doc(String(aluno.id)).set(Object.assign({},doc,{criadoEm:agora()}));
       fechaModal();aviso(limpas.length?"Perguntas salvas. O aluno responde na área dele.":"Perguntas removidas.");renderiza();
-    }catch(e){const c=$(".form-err");if(c)c.textContent=erroAmigavel(e);}};}
+    }catch(e){const c=$(".form-err");if(c)c.textContent=erroAmigavel(e);}});};
 function htmlAnamnesePersonalizadaEquipe(aluno,meu){
   const perguntas=perguntasAnamnese(aluno);const respostas=respostasAnamnese(aluno);
   return '<div class="card mt"><div class="spread"><h3>Perguntas personalizadas</h3>'
@@ -3075,30 +3288,40 @@ function htmlAlunoHome(aluno){const tw=treinoDoDia(aluno);
   const nutri=nutricaoDoDia(aluno,hoje);const nl=naoLidas("aluno",aluno.id);
   const prox=agendaDoAluno(aluno.id).filter(a=>a.data>=hoje&&a.status==="agendada")[0];
   const dica=feedDoAluno(aluno.id)[0];
-  const atalhoCircAluno=(aba,rotulo,ic,badge,sub)=>'<button type="button" class="atalho-circular" data-aba-aluno="'+aba+'" aria-label="'+rotulo+(badge?", "+badge+" pendência(s)":"")+'"><span class="circulo">'+icone(ic)
+  const atalhoCircAluno=(aba,rotulo,ic,badge,sub)=>'<button type="button" class="atalho-circular" '+(aba.indexOf("sub:")===0?'data-sub-aluno="'+aba.slice(4)+'"':'data-aba-aluno="'+aba+'"')+' aria-label="'+rotulo+(badge?", "+badge+" pendência(s)":"")+'"><span class="circulo">'+icone(ic)
     +(badge?'<span class="ponto" aria-hidden="true">'+badge+"</span>":"")+"</span>"+rotulo+(sub?"<small>"+sub+"</small>":"")+"</button>";
   const proximos=agendaDoAluno(aluno.id).filter(a=>a.data>=hoje&&a.status==="agendada").length;
   return'<div class="bento">'
     +'<section class="card topo-mfit cel-12">'
-    +'<div class="perfil-linha">'+avatarHtml(aluno.nome)
+    +'<div class="perfil-linha"><span class="avatar-wrap">'+avatarHtml(aluno.nome)+htmlSeloOffline()+"</span>"
     +'<div class="quem"><b>'+esc(aluno.nome)+'</b><button type="button" class="btn-editar-perfil" data-aba-aluno="perfil">Editar Perfil</button></div></div>'
-    +'<nav class="atalhos-circulares" aria-label="Atalhos">'
+    +'<div class="atalhos-wrap"><nav class="atalhos-circulares" aria-label="Atalhos">'
     +atalhoCircAluno("chat","Chat","chat",nl,"")
     +atalhoCircAluno("agenda","Agenda","calendario",proximos,"")
     +atalhoCircAluno("treinos","Treino","halter",0,"")
     +atalhoCircAluno("dicas","Dicas","dica",0,"")
-    +"</nav></section>"
-    +'<section class="card-principal cel-12"><div class="cab-lista"><h2>Treino de hoje</h2>'+selo(SEMANA[new Date().getDay()])+"</div>"
-    +(tw?'<p class="mt"><b>'+esc(tw.treino.name||"Treino")+"</b>"+(tw.treino.focus?' <span class="dim">· '+esc(tw.treino.focus)+"</span>":"")+"</p>"
-        +'<p class="small dim">'+(tw.treino.exercises||[]).length+" exercícios"+(feitoHoje?" · feito hoje: "+feitoHoje.feitos+"/"+feitoHoje.total:"")+"</p>"
-        +'<button type="button" class="btn block mt" data-aba-aluno="treinos">'+(feitoHoje?"Ver / corrigir treino":"Começar treino")+" "+icone("seta")+"</button>"
+    +atalhoCircAluno("sub:progresso","Progresso","grafico",0,"")
+    +atalhoCircAluno("sub:avaliacao","Avaliação","prancheta",0,"")
+    +atalhoCircAluno("nutricao","Nutrição","maca",0,"")
+    +'</nav><span class="dica-deslize" aria-hidden="true">›</span></div></section>'
+    +'<section class="card-principal treino-hoje cel-12"><div class="cab-lista"><span class="kicker-treino">Treino de hoje</span>'+selo(SEMANA[new Date().getDay()])+"</div>"
+    +(tw?'<p class="nome-treino">'+esc(tw.treino.name||"Treino")+(tw.treino.focus?' <span class="foco">· '+esc(tw.treino.focus)+"</span>":"")+"</p>"
+        +'<p class="small dim detalhe-treino">'+(tw.treino.exercises||[]).length+" exercícios"+(feitoHoje?" · feito hoje: "+feitoHoje.feitos+"/"+feitoHoje.total:"")+"</p>"
+        +'<button type="button" class="btn laranja block btn-iniciar-treino" data-aba-aluno="treinos">'+icone("halter")+(feitoHoje?" Ver / corrigir treino":" Iniciar treino")+"</button>"
         +'<button type="button" class="btn soft block mt" id="btn-esquecido-home">'+icone("calendario")+" Registrar treino esquecido</button>"
-      :'<p class="dim small mt">Nenhum treino montado ainda. Fale com seu personal para montar seu treino.</p>'
+      :'<p class="nome-treino">Sem treino montado</p>'
+        +'<p class="dim small detalhe-treino">Nenhum treino montado ainda. Fale com seu personal para montar seu treino.</p>'
         +'<button type="button" class="btn soft block mt" data-aba-aluno="chat">Falar com meu personal</button>')
     +"</section>"
-    +'<div class="card stat cel-4"><div class="ic">'+icone("halter")+'</div><div class="n">'+semana+'</div><div class="l">Treinos nos últimos 7 dias</div></div>'
-    +'<div class="card stat cel-4"><div class="ic">'+icone("gota")+'</div><div class="n">'+fmtNum(nutri?nutri.aguaMl||0:0)+'</div><div class="l">ml de água hoje</div></div>'
-    +'<div class="card stat cel-4"><div class="ic">'+icone("grafico")+'</div><div class="n">'+(calc&&calc.peso!=null?fmtNum(calc.peso,1)+" kg":"—")+'</div><div class="l">Peso na última avaliação</div></div>'
+    +'<section class="metricas-aluno cel-12"><div class="spread"><h3>Seu progresso</h3>'
+    +'<button type="button" class="linkbtn" data-sub-aluno="progresso">Ver tudo '+icone("seta")+"</button></div>"
+    +'<div class="metricas-wrap"><div class="metricas-rolavel" aria-label="Suas métricas, deslize para ver mais">'
+    +'<div class="card stat"><div class="ic">'+icone("halter")+'</div><div class="n">'+semana+'</div><div class="l">Treinos nos últimos 7 dias</div></div>'
+    +'<div class="card stat"><div class="ic">'+icone("grafico")+'</div><div class="n">'+(calc&&calc.peso!=null?fmtNum(calc.peso,1)+" kg":"—")+'</div><div class="l">Peso na última avaliação</div></div>'
+    +'<div class="card stat"><div class="ic">'+icone("gota")+'</div><div class="n">'+fmtNum(nutri?nutri.aguaMl||0:0)+'</div><div class="l">ml de água hoje</div></div>'
+    +'<div class="card stat"><div class="ic laranja">'+icone("cardio")+'</div><div class="n">'+(calc&&calc.gordura!=null?fmtNum(calc.gordura,1)+"%":"—")+'</div><div class="l">Gordura corporal</div></div>'
+    +'<div class="card stat stat-data"><div class="ic">'+icone("calendario")+'</div><div class="n">'+(ultima&&ultima.proximaData?fmtData(ultima.proximaData):"—")+'</div><div class="l">Próxima reavaliação</div></div>'
+    +'</div><span class="dica-deslize" aria-hidden="true">›</span></div></section>'
     +'<section class="card cel-12"><h3>Meus treinos nos últimos 7 dias</h3>'
     +graficoBarrasSemana(contagemSemana(checklistDoAluno(aluno.id).filter(c=>c.feitos>0)))+"</section>"
     +(nl?'<button type="button" class="btn laranja block cel-12" data-aba-aluno="chat">'+icone("chat")+" Você tem "+nl+" mensagem(ns) do seu personal</button>":"")
@@ -3350,9 +3573,10 @@ function modalRefeicao(aluno,data,indice){const dia=nutricaoDoDia(aluno,data);
     await salvaNutricao(aluno,data,{refeicoes:lista});fechaModal();aviso("Refeição salva.");renderiza();});}
 function ligaAlunoNutricao(aluno){const data=S.nutriData||hojeStr();
   $$("[data-nutri-dia]").forEach(b=>b.onclick=()=>{S.nutriData=somaDias(data,Number(b.dataset.nutriDia));renderiza();});
-  $$("[data-agua]").forEach(b=>b.onclick=async()=>{const dia=nutricaoDoDia(aluno,data);
+  $$("[data-agua]").forEach(b=>b.onclick=()=>{const dia=nutricaoDoDia(aluno,data);
     const novo=Math.max(0,Math.min(20000,(dia?dia.aguaMl||0:0)+Number(b.dataset.agua)));
-    try{await salvaNutricao(aluno,data,{aguaMl:novo});renderiza();}catch(e){aviso(erroAmigavel(e));}});
+    comBotaoCarregando(b,null,async()=>{
+      try{await salvaNutricao(aluno,data,{aguaMl:novo});renderiza();}catch(e){aviso(erroAmigavel(e));}});});
   const nova=$("#btn-nova-refeicao");if(nova)nova.onclick=()=>modalRefeicao(aluno,data,null);
   $$("[data-editar-refeicao]").forEach(b=>b.onclick=()=>modalRefeicao(aluno,data,Number(b.dataset.editarRefeicao)));
   $$("[data-excluir-refeicao]").forEach(b=>b.onclick=()=>confirma("Excluir refeição","Excluir esta refeição do dia?","Excluir",
@@ -3462,7 +3686,7 @@ function ligaMostrarMais(){
     else if(k==="chatMsgs")S.limiteChatMsgs+=30;
     renderiza();});
   const sinc=$("#btn-sincronizar-agora");
-  if(sinc)sinc.onclick=async()=>{sinc.disabled=true;sinc.textContent="Sincronizando…";await sincronizaFilaChecklist();renderiza();};}
+  if(sinc)sinc.onclick=()=>comBotaoCarregando(sinc,"Sincronizando…",async()=>{await sincronizaFilaChecklist();renderiza();});}
 function htmlFaixaOffline(){
   const fila=(typeof leFilaChecklist==="function")?leFilaChecklist():[];
   const semRede=typeof navigator!=="undefined"&&navigator.onLine===false;
@@ -3499,7 +3723,8 @@ function renderiza(){const app=$("#app");
     else if(S.aba==="chat")corpo=htmlChatEquipe();
     else if(S.aba==="configuracoes")corpo=htmlConfiguracoes();
     app.innerHTML=htmlEquipe(htmlFaixaOffline()+corpo);
-    ligaShell();ligaMostrarMais();ajustaNavSuperior();
+    ligaShell();ligaMostrarMais();ajustaNavSuperior();ajustaRolaveis();
+    if(S.aba==="alunos"&&!alunoFicha)ligaSelecaoAlunos();
     $$("[data-ver-aluno]").forEach(b=>b.onclick=()=>{S.aba="alunos";S.alunoId=Number(b.dataset.verAluno);S.sub="resumo";renderiza();window.scrollTo(0,0);});
     $$("[data-editar-aluno]").forEach(b=>b.onclick=()=>modalAluno(alunoPorId(Number(b.dataset.editarAluno))));
     const novoAluno=$("#btn-novo-aluno");if(novoAluno)novoAluno.onclick=()=>modalAluno(null);
@@ -3514,9 +3739,9 @@ function renderiza(){const app=$("#app");
     if(S.aba==="agenda")ligaAgenda(null,true);
     if(S.aba==="dicas")ligaFeedEquipe();
     if(S.aba==="painel")ligaAgenda(null,true);
-    if(S.aba==="frequencia")$$("[data-presenca]").forEach(b=>b.onclick=async()=>{b.disabled=true;b.textContent="Marcando…";
+    if(S.aba==="frequencia")$$("[data-presenca]").forEach(b=>b.onclick=()=>comBotaoCarregando(b,"Marcando…",async()=>{
       try{await marcaPresenca(alunoPorId(Number(b.dataset.presenca)));aviso("Presença marcada hoje.");renderiza();}
-      catch(e){aviso(erroAmigavel(e));b.disabled=false;b.innerHTML=icone("check")+" Marcar presença";}});
+      catch(e){aviso(erroAmigavel(e));}}));
     if(S.aba==="exercicios"){const novo=$("#btn-novo-exercicio");if(novo)novo.onclick=()=>modalExercicio(null);ligaBiblioteca(true);}
     if(S.aba==="chat"){$$("[data-chat-aluno]").forEach(b=>b.onclick=()=>{S.chatAlunoId=Number(b.dataset.chatAluno);S.limiteChatMsgs=30;renderiza();});
       const sel=S.chatAlunoId?alunoPorId(S.chatAlunoId):null;if(sel)ligaChat(sel,false);}
@@ -3541,7 +3766,7 @@ function renderiza(){const app=$("#app");
     app.innerHTML=htmlAluno(aluno,htmlFaixaOffline()+corpo);
     $$("[data-aba-aluno]").forEach(b=>b.onclick=()=>{S.abaAluno=b.dataset.abaAluno;S.subAluno="";renderiza();window.scrollTo(0,0);});
     $$("[data-sub-aluno]").forEach(b=>b.onclick=()=>{S.subAluno=b.dataset.subAluno;renderiza();window.scrollTo(0,0);});
-    $$("[data-sair]").forEach(b=>b.onclick=async()=>{await auth.signOut();S.entrada="splash";S.abaAluno="home";S.subAluno="";});
+    $$("[data-sair]").forEach(b=>b.onclick=()=>comBotaoCarregando(b,"Saindo…",async()=>{await auth.signOut();S.entrada="splash";S.abaAluno="home";S.subAluno="";}));
     $$("[data-privacidade]").forEach(b=>b.onclick=modalPrivacidade);
     if(S.subAluno==="anamnese")ligaAnamneseAluno(aluno);
     if(S.abaAluno==="treinos"&&!S.subAluno)ligaAlunoTreinos(aluno);
@@ -3555,7 +3780,7 @@ function renderiza(){const app=$("#app");
     if(S.subAluno==="biblioteca")ligaBiblioteca(false);
     const rel=$("#btn-relatorio-aluno");if(rel)rel.onclick=()=>geraRelatorio(aluno);
     $$("img[data-img]").forEach(async img=>{const url=await carregaImagem(img.dataset.img);if(url)img.src=url;});
-    ligaBotoesVideo(document);ligaMostrarMais();ajustaNavSuperior();
+    ligaBotoesVideo(document);ligaMostrarMais();ajustaNavSuperior();ajustaRolaveis();
     return;}
   app.innerHTML='<main class="splash" role="status" aria-live="polite"><div class="logo-card"><img alt="persoNaldo — Personal Trainer" src="'+LOGO+'"></div><p class="tag" style="margin-top:22px">Carregando…</p><div class="skeleton" aria-hidden="true"><i></i><i></i><i></i></div></main>';}
 
