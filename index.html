@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- persoNivel 2026-12-30-ver-treino-dialogo (LOCAL, nao publicado): Jackson "Ao clicar em ver treino aparecer em uma caixa de dialogo, e campo de busca em treino para buscar alunos" — na tela Treino da equipe, Ver treino abre o plano em caixa de dialogo por cima da lista (fechar no X, tocando fora, Esc ou botao Fechar; acoes Editar/Periodo/Clonar/extra/historico dentro dela, subdialogos voltam para ela ao fechar); busca de alunos em Treino por nome/objetivo/personal filtrando o ja carregado/escopado (personal so os proprios, administrador todos), espera curta, limpar busca e mensagem sem resultado. Base tamanhos-reduzidos local. Funcoes/regras/dados/logo salva intactos -->
 <!-- persoNivel 2026-12-30-logo-150 (LOCAL, nao publicado): Jackson "Ampliar a logo em 150%" — logo do header 56px->84px (48px->72px em tela <=380px), faixa diagonal/varredura/linha laranja acompanhando, Sair alinhado e visivel, respiro do conteudo medido pela altura real do topo fixo. So o header; login/abertura/Configuracoes/relatorio e resto intocados. Funcoes/regras/dados/logo salva intactos -->
 <!-- persoNivel 2026-12-30-header-logo (LOCAL, nao publicado): Jackson mandou print do aparelho e pediu editar SOMENTE o header usando a logo do upload/salva — emblema+perso azul royal #1E56B8/Nivel laranja #FF6600+tagline dentro de faixa diagonal curva cinza bem claro, varredura curva laranja vibrante fina fluindo a direita, Sair quadrado arredondado azul claro alinhado, linha fina laranja na borda inferior do header. Resto intocado; unica excecao: rotulos do Resumo do dia nao quebram mais no meio da palavra (quebra so entre palavras). Funcoes/regras/dados/logo salva intactos -->
 <!-- persoNível 2026-12-30-personivel (LOCAL, nao publicado): Jackson "Mudar o nome do sistema para persoNivel" — nome exibido persoNível (Treino & Evolução) em titulo/login/abertura/manifest/relatorio/textos; logo padrao embutida trocada pela persoNivel; chaves internas personaldo-* mantidas para nao quebrar login/cache; link/banco/regras intactos. Base icone-logo commitada db98cd3 -->
@@ -1677,6 +1678,20 @@ details{padding:5px 14px;border-radius:14px}
 .nav-inferior{padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
 .nav-inferior button{min-height:50px;font-size:11.5px;gap:2px;padding:5px 2px;border-radius:17px}
 .nav-inferior button svg{width:21px;height:21px}
+/* Ver treino em caixa de dialogo + busca em Treino (2026-12-30) */
+.modal.modal-treino{width:min(100%,760px);max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;
+  box-shadow:0 18px 44px rgba(11,42,107,.22)}
+.modal.modal-treino .modal-cab{position:sticky;top:-19px;z-index:2;margin:-19px -17px 14px;
+  padding:16px 17px 12px;background:var(--bg-surface-elevated);border-bottom:1px solid var(--border-subtle)}
+.modal.modal-treino .modal-cab h2{overflow-wrap:break-word}
+.modal.modal-treino .modal-cab .iconbtn{width:52px;height:52px;min-width:52px}
+.modal-treino-fechar{margin-top:16px;min-height:52px}
+.busca-treino .input{padding-right:58px}
+.busca-treino .limpar-busca{position:absolute;right:5px;top:50%;transform:translateY(-50%);
+  width:48px;height:48px;min-width:48px;border:0;border-radius:13px;background:transparent;
+  color:#5B6B84;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.busca-treino .limpar-busca svg{width:20px;height:20px}
+.busca-treino .limpar-busca:active{background:#EAF2FD;color:#1D5FBF}
 </style>
 </head>
 <body>
@@ -2112,7 +2127,7 @@ const S={usuario:null,perfil:null,papel:null,instalado:null,entrada:"splash",aba
   usuarios:[],alunos:[],avaliacoes:[],planos:[],fotos:[],checklist:[],padroes:[],frequencia:[],feedbacks:[],anamneses:[],
   exerciciosCustom:[],videosExercicios:[],chat:[],nutricao:[],agenda:[],arquivos:[],feed:[],comentariosFotos:[],anamneseRespostas:[],mapaCpf:{},
   aba:"painel",alunoId:null,sub:"resumo",abaAluno:"home",subAluno:"",busca:"",filtroAlunos:"todos",
-  bibCat:"",bibQ:"",treinoAlunoId:null,treinoSel:null,chatAlunoId:null,nutriData:null,player:null,
+  bibCat:"",bibQ:"",buscaTreino:"",treinoAlunoId:null,treinoSel:null,chatAlunoId:null,nutriData:null,player:null,
   ouvintes:[],pronto:false,selecionadosAlunos:new Set(),modoSelecaoAlunos:false,verMaisAluno:false,verMaisEquipe:false,verMaisPainel:false,limiteAlunos:20,limiteTreinoAlunos:20,limiteChatAlunos:20,limiteHistoricoAluno:8,limiteHistoricoEquipe:8,limiteChatMsgs:30};
 const ehAdmin=()=>!!(S.perfil&&S.perfil.papel==="administrador");
 const eu=()=>S.perfil;
@@ -2601,8 +2616,8 @@ function validaFormInteiro(form){let primeiro=null;
   if(primeiro){primeiro.focus({preventScroll:true});
     primeiro.scrollIntoView({block:"center",behavior:"smooth"});return false;}
   return true;}
-function abreModal(titulo,html,aoEnviar){const raiz=$("#modal-root");modalFocoAnterior=document.activeElement;
-  raiz.innerHTML='<div class="modal-fundo" role="dialog" aria-modal="true" aria-label="'+esc(titulo)+'"><div class="modal">'
+function abreModal(titulo,html,aoEnviar,classe){const raiz=$("#modal-root");modalFocoAnterior=document.activeElement;
+  raiz.innerHTML='<div class="modal-fundo" role="dialog" aria-modal="true" aria-label="'+esc(titulo)+'"><div class="modal'+(classe?" "+classe:"")+'">'
     +'<div class="modal-cab"><h2>'+esc(titulo)+'</h2><button type="button" class="iconbtn" data-fechar-modal aria-label="Fechar">'+icone("fechar")+"</button></div>"
     +html+"</div></div>";
   const fundo=raiz.firstElementChild;
@@ -3423,25 +3438,42 @@ function htmlTreinoEquipeAluno(aluno,meu){const pd=dadosPlano(aluno.id);const ws
         +(c.observacao?'<p class="small dim">Obs.: '+esc(c.observacao)+"</p>":"")+"</details>").join("")
       :'<p class="dim small mt">Nenhum treino concluído pelo aluno ainda.</p>')
     +htmlMostrarMais("historicoEquipe",historico.length,historicoTodos.length,"treinos do histórico")+"</div>";}
-function ligaTreinoEquipeAluno(aluno){const btn=$("#btn-editar-treino");if(btn)btn.onclick=()=>modalEditorTreino(aluno);
-  const per=$("#btn-periodizacao");if(per)per.onclick=()=>modalPeriodizacao(aluno);
-  const cp=$("#btn-clonar-plano");if(cp)cp.onclick=()=>modalClonarPlano(aluno);
-  const te=$("#btn-treino-extra");if(te)te.onclick=()=>modalTreinoExtra(aluno);
-  $$("[data-clonar-treino]").forEach(b=>b.onclick=()=>modalClonarTreino(aluno,Number(b.dataset.clonarTreino)));}
+function ligaTreinoEquipeAluno(aluno,raiz,voltarDialogo){const r=raiz||document;
+  const abreSub=fn=>()=>{if(voltarDialogo)modalAoFechar=()=>modalVerTreino(aluno);fn();};
+  const btn=$("#btn-editar-treino",r);if(btn)btn.onclick=abreSub(()=>modalEditorTreino(aluno));
+  const per=$("#btn-periodizacao",r);if(per)per.onclick=abreSub(()=>modalPeriodizacao(aluno));
+  const cp=$("#btn-clonar-plano",r);if(cp)cp.onclick=abreSub(()=>modalClonarPlano(aluno));
+  const te=$("#btn-treino-extra",r);if(te)te.onclick=abreSub(()=>modalTreinoExtra(aluno));
+  $$("[data-clonar-treino]",r).forEach(b=>b.onclick=abreSub(()=>modalClonarTreino(aluno,Number(b.dataset.clonarTreino))));}
 function htmlTreinoEquipe(){const base=meusAlunos().filter(a=>a.ativo!==false);
-  const selecionado=S.treinoAlunoId?alunoPorId(S.treinoAlunoId):null;
+  const q=normTxt(S.buscaTreino);
+  const lista=base.slice().sort((a,b)=>a.nome.localeCompare(b.nome))
+    .filter(a=>!q||normTxt(a.nome+" "+(a.objetivo||"")+" "+(a.responsavelNome||"")).includes(q));
   return"<h1>Treino</h1><p class=\"dim small\">Escolha o aluno para ver e editar o plano"+(ehAdmin()?"": " (só os seus alunos)")+"</p>"
+    +'<div class="busca-limpa busca-treino"><input class="input" id="busca-treino" type="search" enterkeyhint="search" autocomplete="off" placeholder="Buscar aluno por nome ou objetivo" aria-label="Buscar aluno em Treino" value="'+esc(S.buscaTreino)+'">'
+    +(S.buscaTreino?'<button type="button" class="limpar-busca" id="limpar-busca-treino" aria-label="Limpar busca">'+icone("fechar")+"</button>":"")+"</div>"
+    +(q?'<p class="small dim mt" role="status">'+lista.length+" aluno(s) encontrado(s) para \u201C"+esc(S.buscaTreino)+"\u201D</p>":"")
     +'<div class="grid mt">'
-    +(base.length?base.slice().sort((a,b)=>a.nome.localeCompare(b.nome)).slice(0,S.limiteTreinoAlunos).map(a=>{
+    +(lista.length?lista.slice(0,S.limiteTreinoAlunos).map(a=>{
         const pd=dadosPlano(a.id);const feitoHoje=checklistDoAluno(a.id).some(c=>c.data===hojeStr());
         return'<div class="card item-lista">'+avatarHtml(a.nome)
           +'<div class="grow"><b>'+esc(a.nome)+"</b> "+(feitoHoje?selo("Treinou hoje","ok"):selo("Não treinou hoje","warn"))
-          +'<p class="small dim">'+(pd.dados.workouts.length?pd.dados.workouts.length+" treino(s) no plano":"Sem plano montado")+" · "+esc(a.objetivo||"Sem objetivo")+"</p></div>"
-          +'<div class="acoes"><button type="button" class="btn small" data-treino-aluno="'+a.id+'">Ver treino</button></div></div>';}).join("")
-      :vazio("Nenhum aluno ativo","Cadastre um aluno na aba Alunos para montar o treino."))
-    +"</div>"+htmlMostrarMais("treinoAlunos",Math.min(S.limiteTreinoAlunos,base.length),base.length,"alunos")
-    +(selecionado?'<div class="mt2"><div class="spread"><h2>Treino de '+esc(selecionado.nome)+'</h2><button type="button" class="btn ghost small" data-ver-aluno="'+selecionado.id+'">Abrir ficha</button></div><div class="mt">'
-      +htmlTreinoEquipeAluno(selecionado,podeEditar(selecionado))+"</div></div>":"");}
+          +'<p class="small dim">'+(pd.dados.workouts.length?pd.dados.workouts.length+" treino(s) no plano":"Sem plano montado")+" · "+esc(a.objetivo||"Sem objetivo")+(ehAdmin()&&a.responsavelNome?" · "+esc(a.responsavelNome):"")+"</p></div>"
+          +'<div class="acoes"><button type="button" class="btn small" data-treino-aluno="'+a.id+'" aria-label="Ver treino de '+esc(a.nome)+'">Ver treino</button></div></div>';}).join("")
+      :(base.length?vazio("Nenhum aluno encontrado","Nenhum aluno com esse nome ou objetivo. Confira a escrita ou limpe a busca.")
+        :vazio("Nenhum aluno ativo","Cadastre um aluno na aba Alunos para montar o treino.")))
+    +"</div>"+htmlMostrarMais("treinoAlunos",Math.min(S.limiteTreinoAlunos,lista.length),lista.length,"alunos");}
+function modalVerTreino(aluno){if(!aluno)return;modalAoFechar=null;S.treinoAlunoId=aluno.id;
+  const fundo=abreModal("Treino de "+aluno.nome,
+    htmlTreinoEquipeAluno(aluno,podeEditar(aluno))
+    +'<div class="grid g2 mt2"><button type="button" class="btn soft block" id="btn-abrir-ficha-treino">Abrir ficha</button>'
+    +'<button type="button" class="btn block modal-treino-fechar" data-fechar-treino>Fechar</button></div>',
+    null,"modal-treino");
+  ligaTreinoEquipeAluno(aluno,fundo,true);
+  const fechar=$("[data-fechar-treino]",fundo);if(fechar)fechar.onclick=fechaModal;
+  const ficha=$("#btn-abrir-ficha-treino",fundo);
+  if(ficha)ficha.onclick=()=>{modalAoFechar=null;fechaModal();S.aba="alunos";S.alunoId=aluno.id;S.sub="treino";renderiza();window.scrollTo(0,0);};
+  $$("[data-mostrar-mais]",fundo).forEach(b=>b.onclick=()=>{S.limiteHistoricoEquipe+=8;modalVerTreino(aluno);});}
 function modalEditorTreino(aluno,inicial){const pd=dadosPlano(aluno.id);
   let treinos=inicial||JSON.parse(JSON.stringify(pd.dados.workouts||[]));
   if(!treinos.length)treinos=[{name:"Treino A",focus:"",weekday:1,exercises:[]}];
@@ -4678,8 +4710,14 @@ function renderiza(){const app=$("#app");
     $$("[data-filtro-alunos]").forEach(b=>b.onclick=()=>{S.filtroAlunos=b.dataset.filtroAlunos;S.limiteAlunos=20;renderiza();});
     if(S.aba==="alunos"&&alunoFicha)ligaFichaAluno(alunoFicha);
     if(S.aba==="personais")ligaPersonais();
-    if(S.aba==="treino"){$$("[data-treino-aluno]").forEach(b=>b.onclick=()=>{S.treinoAlunoId=Number(b.dataset.treinoAluno);renderiza();});
-      const sel=S.treinoAlunoId?alunoPorId(S.treinoAlunoId):null;if(sel)ligaTreinoEquipeAluno(sel);}
+    if(S.aba==="treino"){$$("[data-treino-aluno]").forEach(b=>b.onclick=()=>modalVerTreino(alunoPorId(Number(b.dataset.treinoAluno))));
+      const buscaT=$("#busca-treino");
+      if(buscaT)buscaT.oninput=()=>{clearTimeout(buscaT._t);const valor=buscaT.value,pos=buscaT.selectionStart;
+        buscaT._t=setTimeout(()=>{S.buscaTreino=valor;S.limiteTreinoAlunos=20;renderiza();
+          const novo=$("#busca-treino");if(novo){novo.focus();try{novo.setSelectionRange(pos,pos);}catch(e){}}},220);};
+      const limparT=$("#limpar-busca-treino");
+      if(limparT)limparT.onclick=()=>{S.buscaTreino="";S.limiteTreinoAlunos=20;renderiza();
+        const novo=$("#busca-treino");if(novo)novo.focus();};}
     if(S.aba==="agenda")ligaAgenda(null,true);
     if(S.aba==="dicas")ligaFeedEquipe();
     if(S.aba==="painel")ligaAgenda(null,true);
