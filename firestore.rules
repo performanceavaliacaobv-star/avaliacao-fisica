@@ -1,9 +1,11 @@
 rules_version = '2';
 
 // Avaliação Física — Academia Performance
-// Regras versão 2026-12-29.3
+// Regras versão 2026-12-30.1
 // Sem login: só a leitura do documento de instalação (para a tela de
-// entrada saber se o sistema já foi instalado).
+// entrada saber se o sistema já foi instalado) e do documento
+// imagens/logo (logo editável em Configurações, para valer também na
+// abertura e no login). Nenhuma outra leitura pública foi aberta.
 // Equipe (administrador/personal com perfil ativo em usuarios/{uid}):
 // administrador vê todos; personal só vê os próprios alunos (regra de
 // Jackson em 2026-12-29: "Um personal não pode ver os alunos do outro,
@@ -77,6 +79,17 @@ rules_version = '2';
 // então a janela maior não abre backdating novo — só não perde a
 // marcação guardada no aparelho. Publicar a tela ANTES destas regras;
 // com a regra antiga a fila continua guardada e tenta de novo.
+// Versão 2026-12-30.1 (logo editável em Configurações, pedido de
+// Jackson): imagens/logo passa a ter leitura pública só desse
+// documento exato (sem listar imagens), para a logo personalizada
+// aparecer na abertura e no login antes de entrar. Criar, trocar ou
+// excluir a logo continua só do administrador ativo, com schema
+// próprio (tipo logo, JPG/PNG/WebP, base64 até 700000 caracteres e
+// nenhum vínculo com aluno/personal). Personal/aluno não escrevem na
+// logo nem conseguem ocupar o documento imagens/logo com outro tipo.
+// Nada mais muda: sem cadastro público, sem financeiro/premium e sem
+// afrouxar nenhuma coleção existente. Publicar estas regras junto da
+// tela nova; com a regra antiga, a logo só é lida depois do login.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -250,6 +263,25 @@ service cloud.firestore {
         && (!('responsavelUid' in d) || d.responsavelUid == null || d.responsavelUid is string)
         && (!('responsavelId' in d) || d.responsavelId == null || d.responsavelId is number);
     }
+    // Logo editável: documento único imagens/logo, sem dono nem aluno.
+    // O limite de base64 deixa folga para o documento do Firestore.
+    function validLogo(d) {
+      return d.keys().hasOnly(['id', 'tipo', 'donoUid', 'alunoId', 'avaliacaoId', 'slot', 'mime', 'base64', 'acessoUid', 'alunoAtivo', 'responsavelUid', 'responsavelId', 'criadoEm', 'atualizadoEm'])
+        && d.id == 'logo'
+        && d.tipo == 'logo'
+        && d.mime in ['image/jpeg', 'image/png', 'image/webp']
+        && d.base64 is string && d.base64.size() > 100 && d.base64.size() <= 700000
+        && d.get('donoUid', null) == null
+        && d.get('alunoId', null) == null
+        && d.get('avaliacaoId', null) == null
+        && d.get('slot', null) == null
+        && d.get('acessoUid', null) == null
+        && d.get('alunoAtivo', false) == false
+        && d.get('responsavelUid', null) == null
+        && d.get('responsavelId', null) == null
+        && d.criadoEm is number
+        && d.atualizadoEm is number;
+    }
     function validChecklist(d) {
       return d.keys().hasOnly(['id', 'alunoId', 'acessoUid', 'alunoAtivo', 'responsavelUid', 'responsavelId', 'planoId', 'treinoIndice', 'treinoNome', 'data', 'concluidoEm', 'exerciciosJson', 'feitos', 'total', 'observacao', 'criadoEm', 'atualizadoEm'])
         && d.id is number
@@ -326,9 +358,9 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
-    // Demais configurações (logo, migração): leitura de quem tem perfil
-    // ativo da equipe, escrita só do administrador. Aluno não lê aqui
-    // (a logo ele lê direto em imagens/logo).
+    // Demais configurações (migração): leitura de quem tem perfil
+    // ativo da equipe, escrita só do administrador. Aluno não lê aqui;
+    // a logo fica em imagens/logo, com leitura pública só dela.
     match /configuracoes/{docId} {
       allow get, list: if activeProfile();
       allow create, update, delete: if isAdmin() && docId != 'instalacao';
@@ -507,24 +539,43 @@ service cloud.firestore {
       allow delete: if isAdmin() || personalOwnsActiveStudent(resource.data.alunoId);
     }
 
-    // Imagens em documentos próprios (base64 comprimido): logo e avatar
-    // só o administrador escreve; foto de evolução, o personal dono do
+    // Logo editável: documento único imagens/logo. Leitura pública só
+    // dele (abertura/login antes de entrar), sem listar imagens.
+    // Criar, trocar ou excluir só o administrador ativo, com schema
+    // próprio e limite de tamanho.
+    match /imagens/logo {
+      allow get: if true;
+      allow list: if false;
+      allow create: if isAdmin() && validLogo(request.resource.data);
+      allow update: if isAdmin()
+        && resource.data.tipo == 'logo'
+        && validLogo(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // Imagens em documentos próprios (base64 comprimido): avatar só o
+    // administrador escreve; foto de evolução, o personal dono do
     // aluno. Foto de evolução só lê administrador, personal responsável
-    // pelo aluno e o próprio aluno — outro personal não. Avatar da
-    // equipe e logo seguem legíveis pela equipe/aluno logado. Listar
-    // imagens é só do administrador (a tela busca imagem por id).
+    // pelo aluno e o próprio aluno — outro personal não. Avatar segue
+    // legível pela equipe logada. Listar imagens é só do administrador
+    // (a tela busca imagem por id). Nenhum outro documento pode virar
+    // logo, e personal/aluno não ocupam imagens/logo (match acima).
     match /imagens/{imageId} {
-      allow get: if isAdmin()
-        || (signedIn() && imageId == 'logo')
-        || ownStudentDoc(resource.data)
-        || (activeProfile() && resource.data.tipo in ['logo', 'avatar'])
-        || (resource.data.tipo == 'evolucao'
-          && isPersonal()
-          && (resource.data.get('responsavelUid', null) == request.auth.uid
-            || personalOwnsStudent(resource.data.alunoId)));
+      allow get: if imageId != 'logo'
+        && (
+          isAdmin()
+          || ownStudentDoc(resource.data)
+          || (activeProfile() && resource.data.tipo == 'avatar')
+          || (resource.data.tipo == 'evolucao'
+            && isPersonal()
+            && (resource.data.get('responsavelUid', null) == request.auth.uid
+              || personalOwnsStudent(resource.data.alunoId)))
+        );
       allow list: if isAdmin();
-      allow create: if validImage(request.resource.data)
+      allow create: if imageId != 'logo'
+        && validImage(request.resource.data)
         && request.resource.data.id == imageId
+        && request.resource.data.tipo != 'logo'
         && (
           isAdmin()
           || (
@@ -533,9 +584,11 @@ service cloud.firestore {
             && responsibleMatchesStudent(request.resource.data)
           )
         );
-      allow update: if validImage(request.resource.data)
+      allow update: if imageId != 'logo'
+        && validImage(request.resource.data)
         && request.resource.data.id == resource.data.id
         && request.resource.data.tipo == resource.data.tipo
+        && request.resource.data.tipo != 'logo'
         && (
           isAdmin()
           || (
@@ -555,11 +608,13 @@ service cloud.firestore {
             && onlyResponsibleBackfill(resource.data.alunoId)
           )
         );
-      allow delete: if isAdmin()
-        || (resource.data.tipo == 'evolucao'
-          && personalOwnsActiveStudent(resource.data.alunoId));
+      allow delete: if imageId != 'logo'
+        && (
+          isAdmin()
+          || (resource.data.tipo == 'evolucao'
+            && personalOwnsActiveStudent(resource.data.alunoId))
+        );
     }
-
     // Checklist de treino: o aluno conclui o treino dele e pode
     // corrigir o registro por até 7 dias da criação (inclui a fila
     // offline guardada no aparelho); excluir, só nas primeiras 24h.
