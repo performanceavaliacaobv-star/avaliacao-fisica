@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- persoNivel 2026-12-30-logo-150 (LOCAL, nao publicado): Jackson "Ampliar a logo em 150%" — logo do header 56px->84px (48px->72px em tela <=380px), faixa diagonal/varredura/linha laranja acompanhando, Sair alinhado e visivel, respiro do conteudo medido pela altura real do topo fixo. So o header; login/abertura/Configuracoes/relatorio e resto intocados. Funcoes/regras/dados/logo salva intactos -->
 <!-- persoNivel 2026-12-30-header-logo (LOCAL, nao publicado): Jackson mandou print do aparelho e pediu editar SOMENTE o header usando a logo do upload/salva — emblema+perso azul royal #1E56B8/Nivel laranja #FF6600+tagline dentro de faixa diagonal curva cinza bem claro, varredura curva laranja vibrante fina fluindo a direita, Sair quadrado arredondado azul claro alinhado, linha fina laranja na borda inferior do header. Resto intocado; unica excecao: rotulos do Resumo do dia nao quebram mais no meio da palavra (quebra so entre palavras). Funcoes/regras/dados/logo salva intactos -->
 <!-- persoNível 2026-12-30-personivel (LOCAL, nao publicado): Jackson "Mudar o nome do sistema para persoNivel" — nome exibido persoNível (Treino & Evolução) em titulo/login/abertura/manifest/relatorio/textos; logo padrao embutida trocada pela persoNivel; chaves internas personaldo-* mantidas para nao quebrar login/cache; link/banco/regras intactos. Base icone-logo commitada db98cd3 -->
 <!-- persoNivel 2026-12-30-design-descricao (LOCAL, nao publicado): Jackson mandou a descricao detalhada do design — faixa diagonal curva cinza bem claro atras da logo horizontal, onda laranja sutil embaixo do topo, atalhos pastel com respiro generoso, Resumo pastel borda fina/numero negrito, +Aluno azul royal, WhatsApp menta/Ver ficha azul suave, menu inferior com pilula suave, sombras nitidas leves. Funcoes/regras/logo salva intactas -->
@@ -1541,6 +1542,24 @@ body{background:#F3F5F9}
 .resumo-dia .num>span{overflow-wrap:normal;word-break:normal;hyphens:none;
   font-size:clamp(10px,2.95vw,12.5px);letter-spacing:-.015em}
 @media(max-width:640px){.resumo-dia .num{padding:11px 7px}}
+
+/* ---------- logo do header 150% (2026-12-30) ----------
+   Jackson: "Ampliar a logo em 150%". Logo do topo 56px -> 84px
+   (48px -> 72px em tela <=380px), desenho inteiro, proporcao
+   original, sem duplicar texto. Faixa diagonal cinza, varredura
+   laranja e linha fina acompanham; Sair continua visivel e
+   alinhado ao centro: a largura da logo e limitada ao espaco que
+   sobra (tela - respiros - Sair) e a faixa curva encolhe antes de
+   empurrar o Sair. Respiro do conteudo segue medido em JS pela
+   altura real do topo fixo (ajustaRespiroTopo). So o header:
+   login/abertura/Configuracoes/relatorio inalterados. */
+.logo-topo{height:96px}
+.logo-topo img{height:84px;max-width:min(96vw,570px,calc(100vw - 106px))}
+.logo-topo .faixa-curva{flex:0 1 144px;width:144px;min-width:0;height:84px}
+@media(max-width:380px){
+  .logo-topo{height:80px}
+  .logo-topo img{height:72px;max-width:min(90vw,calc(100vw - 106px))}
+  .logo-topo .faixa-curva{flex-basis:96px;width:96px;height:72px}}
 </style>
 </head>
 <body>
