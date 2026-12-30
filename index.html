@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- persoNaldo 2026-12-30-caixa-azul-todas-paginas (LOCAL, nao publicado): Jackson "Usar a caixa azul em toda a pagina igual a caixa de usuario" — caixa azul de atalhos fixa logo abaixo da caixa do usuario em TODAS as telas logadas (aluno e equipe), mesma cor solida #122A47, cantos retos, 100% laterais, uma peca so; Home/Painel sem duplicar; respiro do conteudo medido pela altura do conjunto fixo +14px (Ver mais incluso); atalho da tela atual destacado. Base mesma-cor publicada d7688be, regras 2026-12-29.3 intactas -->
+<!-- persoNaldo 2026-12-30-ux-ui (LOCAL, nao publicado): Jackson "Aplique UX e UX" (UX+UI, skills ux_design/ui_design/ui_ux_pro_max) — aviso de sucesso com icone some sozinho e aviso de erro fica ate fechar (botao 48px); validacao em portugues junto do campo ao sair e ao enviar nos modais (foco no primeiro erro, sem apagar o digitado); teclado certo com enterkeyhint e sem autocorrecao em e-mail/CPF/senha/link; toque minimo 48px nos botoes de 44px; fonte minima 12px; foco visivel branco sobre a caixa azul; scroll-margin sob as barras fixas. Decisoes literais intactas (caixa azul fixa toda pagina mesma cor, cantos retos, respiro, menu inferior fixo, Sair a direita, simplificacao, upload no tema, sem sombras, tela presa sem zoom). Base caixa-azul-todas publicada fc19b8e, regras 2026-12-29.3 intactas -->
+<!-- base anterior 2026-12-30-caixa-azul-todas-paginas (LOCAL, nao publicado): Jackson "Usar a caixa azul em toda a pagina igual a caixa de usuario" — caixa azul de atalhos fixa logo abaixo da caixa do usuario em TODAS as telas logadas (aluno e equipe), mesma cor solida #122A47, cantos retos, 100% laterais, uma peca so; Home/Painel sem duplicar; respiro do conteudo medido pela altura do conjunto fixo +14px (Ver mais incluso); atalho da tela atual destacado. Base mesma-cor publicada d7688be, regras 2026-12-29.3 intactas -->
 <!-- base anterior 2026-12-30-mesma-cor (LOCAL, nao publicado): Jackson "Preciso que a caixa de usuario seja mesma cor da caixa azul" — barra fixa do usuario e caixa azul de atalhos (Home/Painel) com EXATAMENTE o mesmo fundo azul-marinho solido #122A47, sem degrade nem brilho, visual de uma peca so em todas as telas logadas. Base cantos-retos+respiro local, regras 2026-12-29.3 intactas -->
 <!-- base anterior 2026-12-30-cantos-retos (LOCAL, nao publicado): Jackson "Nao usar cantos arendodados na caixa azul preciso que ela fique a uma pequena distancia da caixa de treino" — caixa azul (barra fixa + atalhos Home/Painel) com TODOS os cantos retos (raio 0 em cima e embaixo), 100% das laterais, zerada com o topo e fixa; pequena distancia de 14px entre a caixa azul e a caixa de treino/primeiro card, sem sobreposicao. Base caixa-fixa+upload-tema local, regras 2026-12-29.3 intactas -->
 <!-- base anterior 2026-12-30-upload-tema (LOCAL, nao publicado): Jackson "Botao de upload no tema do site" — todos os uploads (fotos de evolucao da avaliacao, foto do personal, arquivo do aluno PDF/foto) com botao pilula no tema azul/laranja, icone SVG, toque 52px, nome do arquivo escolhido, input nativo invisivel mas funcional/acessivel; tipos, limites, compressao e destinos intactos. Base caixa-azul-fixa local, regras 2026-12-29.3 intactas -->
@@ -1253,6 +1254,44 @@ input[type="checkbox"].check{flex:none}
 .conteudo{padding-top:calc(166px + env(safe-area-inset-top))}
 @media print{.caixa-azul-fixa{display:none!important}
   .conteudo{padding-top:28px!important}}
+
+/* ---------- UX + UI (2026-12-30, skills ux_design/ui_design/ui_ux_pro_max) ----------
+   Toque minimo 48px, fonte minima 12px, foco visivel sobre a caixa
+   azul, aviso de sucesso/erro distinguiveis, erro junto do campo. */
+.btn.small,.linkbtn,.chips button,.ex-acoes .btn,.item-lista .acoes .btn,
+.linha-aluno .acoes-linha .btn,.linha-aluno .acoes-linha .btn-ficha,
+.btn-adicionar,.balao .apagar{min-height:48px}
+.btn.small{font-size:14.5px}
+.btn-whats,.btn-ficha{width:48px;height:48px;min-width:48px}
+.checkbtn,.serie-check{width:48px;height:48px;min-width:48px}
+.switch input{height:48px}
+.btn:disabled{opacity:.65}
+.tiny{font-size:13px}
+.stat .l{font-size:13px}
+.resumo-dia .num span{font-size:12px}
+.data-selo span,.barras .col span{font-size:12px}
+.caixa-azul-fixa .atalho-circular{font-size:13px}
+.caixa-azul-fixa .perfil-linha .quem small{font-size:13px}
+.caixa-azul-fixa .btn-editar-perfil{min-height:36px;padding:6px 0;margin:-3px 0 -5px;
+  font-size:13px;font-weight:700;color:#DCE7FA}
+.caixa-azul-fixa :focus-visible{outline:3px solid #fff;outline-offset:2px}
+input,select,textarea,button{scroll-margin-top:190px;scroll-margin-bottom:112px}
+.input[aria-invalid="true"]{background:var(--erro-fundo)}
+.field-err.show{margin-top:6px}
+#notice{pointer-events:none}
+.notice{display:flex;align-items:center;gap:11px;text-align:left}
+.notice .notice-ic{flex:none;display:flex;width:26px;height:26px;border-radius:50%;
+  align-items:center;justify-content:center;color:#fff}
+.notice .notice-ic svg{width:16px;height:16px}
+.notice.ok{border-left-color:var(--success)}
+.notice.ok .notice-ic{background:var(--success)}
+.notice.erro-aviso{border-left-color:var(--danger);pointer-events:auto}
+.notice.erro-aviso .notice-ic{background:var(--danger)}
+.notice .notice-txt{flex:1;min-width:0}
+.notice .notice-fechar{flex:none;min-width:48px;min-height:48px;border:none;background:none;
+  color:var(--erro);font-weight:800;font-size:14px;border-radius:12px;padding:8px 10px}
+.notice .notice-fechar:active{transform:scale(.96)}
+@media print{#notice{display:none!important}}
 </style>
 </head>
 <body>
@@ -1310,7 +1349,10 @@ function cpfValido(raw){const d=digitos(raw);if(d.length!==11||/^(\d)\1{10}$/.te
 const mascaraCpf=v=>{const d=digitos(v).slice(0,11);return d.replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d{1,2})$/,"$1-$2");};
 const mascaraNasc=v=>{const d=digitos(v).slice(0,8);return d.length>4?d.slice(0,2)+"/"+d.slice(2,4)+"/"+d.slice(4):d.length>2?d.slice(0,2)+"/"+d.slice(2):d;};
 function nascParaIso(v){const d=digitos(v);if(d.length!==8)return null;const dd=Number(d.slice(0,2)),mm=Number(d.slice(2,4)),yy=Number(d.slice(4));const dt=new Date(Date.UTC(yy,mm-1,dd));if(yy<1900||dt.getUTCFullYear()!==yy||dt.getUTCMonth()!==mm-1||dt.getUTCDate()!==dd||dt.getTime()>Date.now())return null;return d.slice(4)+"-"+d.slice(2,4)+"-"+d.slice(0,2);}
-function aviso(msg){const el=$("#notice");el.innerHTML='<div class="notice" role="status">'+esc(msg)+"</div>";clearTimeout(aviso._t);aviso._t=setTimeout(()=>el.innerHTML="",4600);}
+function aviso(msg){const el=$("#notice");el.innerHTML='<div class="notice ok" role="status"><span class="notice-ic" aria-hidden="true">'+icone("check")+'</span><span class="notice-txt">'+esc(msg)+"</span></div>";clearTimeout(aviso._t);aviso._t=setTimeout(()=>el.innerHTML="",4600);}
+function avisoErro(msg){const el=$("#notice");clearTimeout(aviso._t);
+  el.innerHTML='<div class="notice erro-aviso" role="alert"><span class="notice-ic" aria-hidden="true">'+icone("fechar")+'</span><span class="notice-txt">'+esc(msg)+'</span><button type="button" class="notice-fechar" aria-label="Fechar aviso">Fechar</button></div>';
+  const b=el.querySelector(".notice-fechar");if(b)b.onclick=()=>{el.innerHTML="";};}
 function erroAmigavel(e){const c=e&&e.code?String(e.code):"";
   if(c==="auth/invalid-credential"||c==="auth/wrong-password"||c==="auth/user-not-found")return"E-mail/senha ou CPF/nascimento não conferem. Confira e tente de novo.";
   if(c==="auth/invalid-email")return"E-mail inválido. Confira o endereço digitado.";
@@ -1567,7 +1609,7 @@ function agendaRender(){if(renderAgendado)return;renderAgendado=true;requestAnim
 const errosLeituraAvisados=new Set();
 function ouve(ref,aplica,nome){S.ouvintes.push(ref.onSnapshot(snap=>{aplica(snap);agendaRender();},e=>{console.warn(nome||"",e);
   const chave=nome||"dados";if(errosLeituraAvisados.has(chave))return;errosLeituraAvisados.add(chave);
-  aviso("Não consegui carregar "+chave+". Se você tem aluno cadastrado e a lista veio vazia, confira a internet e peça ao administrador para confirmar as regras "+REGRAS_VERSAO+" publicadas.");}));}
+  avisoErro("Não consegui carregar "+chave+". Se você tem aluno cadastrado e a lista veio vazia, confira a internet e peça ao administrador para confirmar as regras "+REGRAS_VERSAO+" publicadas.");}));}
 const linhas=snap=>snap.docs.map(d=>Object.assign({_docId:d.id},d.data()));
 const cacheImagens={};
 async function carregaImagem(id){if(!id)return null;if(cacheImagens[id])return cacheImagens[id];
@@ -1655,12 +1697,12 @@ async function aoMudarLogin(usuario){S.usuario=usuario;
       try{localStorage.setItem("personaldo-perfil-"+usuario.uid,JSON.stringify(S.perfil));}catch(e){}
       if(S.papel!=="equipe"){S.papel="equipe";assinaEquipe();}renderiza();return;}
     if(prof.exists){try{localStorage.removeItem("personaldo-perfil-"+usuario.uid);}catch(e){}
-      aviso("Seu perfil está desativado. Fale com o administrador.");await auth.signOut();return;}
-  }catch(e){if(S.papel==="equipe"){aviso("Você entrou, mas a confirmação no banco demorou. Confira a internet.");return;}
-    if(e&&e.code&&String(e.code).indexOf("permission")>=0){aviso("O banco recusou a leitura do seu perfil. Fale com o administrador.");await auth.signOut();return;}
-    if(e&&/demorou/.test(e.message||"")){aviso(e.message);await auth.signOut();return;}}
+      avisoErro("Seu perfil está desativado. Fale com o administrador.");await auth.signOut();return;}
+  }catch(e){if(S.papel==="equipe"){avisoErro("Você entrou, mas a confirmação no banco demorou. Confira a internet.");return;}
+    if(e&&e.code&&String(e.code).indexOf("permission")>=0){avisoErro("O banco recusou a leitura do seu perfil. Fale com o administrador.");await auth.signOut();return;}
+    if(e&&/demorou/.test(e.message||"")){avisoErro(e.message);await auth.signOut();return;}}
   S.perfil=null;S.papel="aluno";assinaAluno(usuario.uid);renderiza();
-  setTimeout(()=>{if(S.papel==="aluno"&&S.alunos.length===0){aviso("Acesso não encontrado ou desativado. Confira CPF e nascimento, ou fale com seu personal.");auth.signOut();}},9000);}
+  setTimeout(()=>{if(S.papel==="aluno"&&S.alunos.length===0){avisoErro("Acesso não encontrado ou desativado. Confira CPF e nascimento, ou fale com seu personal.");auth.signOut();}},9000);}
 
 /* ---------- ações de dados (mesmas coleções/campos) ---------- */
 async function gravaLotes(escritas){for(let i=0;i<escritas.length;i+=400){const b=db.batch();escritas.slice(i,i+400).forEach(fn=>fn(b));await b.commit();}}
@@ -1951,6 +1993,40 @@ function graficoLinha(pontos,sufixo,cor){const pts=(pontos||[]).filter(p=>p&&isF
       +'<text x="'+x(i).toFixed(1)+'" y="'+(h-10)+'" text-anchor="middle" font-size="13" fill="currentColor" opacity="0.7">'+esc(p.label)+"</text>").join("")
     +"</svg>";}
 let modalAoFechar=null;let modalFocoAnterior=null;
+
+/* validacao em portugues junto do campo (UX: erro ensina a sair,
+   ao sair do campo e no envio, foco no primeiro erro, sem apagar) */
+function mensagemValidacao(input){const v=input.validity;if(!v||v.valid)return"";
+  if(v.valueMissing)return input.type==="file"?"Escolha um arquivo para continuar.":"Preencha este campo.";
+  if(v.typeMismatch){if(input.type==="email")return"Digite um e-mail válido, ex.: nome@email.com.";
+    if(input.type==="url")return"Cole o link completo, começando com https://.";}
+  if(v.tooShort)return"Use pelo menos "+(input.minLength||6)+" caracteres.";
+  if(v.rangeUnderflow||v.rangeOverflow)return"Confira o valor deste campo.";
+  if(v.patternMismatch)return"Confira o formato deste campo.";
+  return"Confira este campo.";}
+function validaCampoForm(input){if(!input||input.disabled||input.type==="hidden")return true;
+  const msg=mensagemValidacao(input);const form=input.closest("form");
+  let caixa=null;
+  if(form&&input.name)caixa=form.querySelector("#err-"+(window.CSS&&CSS.escape?CSS.escape(input.name):input.name));
+  if(!caixa&&input.parentElement)caixa=input.parentElement.querySelector(":scope > .field-err");
+  if(input.type==="file"){const rot=input.closest(".upload-tema");
+    const nome=rot?rot.querySelector(".upload-nome"):null;
+    if(nome&&msg){nome.textContent=msg;nome.style.display="block";nome.style.color="var(--erro)";}
+    else if(nome&&!input.files.length){nome.style.display="";nome.style.color="";}
+    input.setAttribute("aria-invalid",msg?"true":"false");return!msg;}
+  if(caixa){caixa.textContent=msg;caixa.classList.toggle("show",!!msg);}
+  input.setAttribute("aria-invalid",msg?"true":"false");return!msg;}
+function ligaValidacaoForm(form){if(!form||form.dataset.validacaoLigada)return;
+  form.dataset.validacaoLigada="1";form.setAttribute("novalidate","");
+  form.addEventListener("focusout",e=>{if(e.target.matches("input,select,textarea"))validaCampoForm(e.target);});
+  form.addEventListener("input",e=>{const t=e.target;
+    if(t.matches&&t.matches("input,select,textarea")&&t.getAttribute("aria-invalid")==="true")validaCampoForm(t);});
+  form.addEventListener("change",e=>{if(e.target.type==="file")validaCampoForm(e.target);});}
+function validaFormInteiro(form){let primeiro=null;
+  form.querySelectorAll("input,select,textarea").forEach(i=>{if(!validaCampoForm(i)&&!primeiro)primeiro=i;});
+  if(primeiro){primeiro.focus({preventScroll:true});
+    primeiro.scrollIntoView({block:"center",behavior:"smooth"});return false;}
+  return true;}
 function abreModal(titulo,html,aoEnviar){const raiz=$("#modal-root");modalFocoAnterior=document.activeElement;
   raiz.innerHTML='<div class="modal-fundo" role="dialog" aria-modal="true" aria-label="'+esc(titulo)+'"><div class="modal">'
     +'<div class="modal-cab"><h2>'+esc(titulo)+'</h2><button type="button" class="iconbtn" data-fechar-modal aria-label="Fechar">'+icone("fechar")+"</button></div>"
@@ -1963,16 +2039,16 @@ function abreModal(titulo,html,aoEnviar){const raiz=$("#modal-root");modalFocoAn
   const primeiro=fundo.querySelector("input,select,textarea,button:not([data-fechar-modal])");
   if(primeiro&&window.innerWidth>720)primeiro.focus();
   if(aoEnviar){const form=fundo.querySelector("form");
-    if(form)form.onsubmit=async e=>{e.preventDefault();const btn=form.querySelector('button[type="submit"]');
+    if(form){ligaValidacaoForm(form);form.onsubmit=async e=>{e.preventDefault();if(!validaFormInteiro(form))return;const btn=form.querySelector('button[type="submit"]');
       if(btn&&btn.disabled)return;
       if(btn){btn.disabled=true;btn.setAttribute("aria-busy","true");btn.dataset.texto=btn.textContent;btn.textContent="Salvando…";}
       form.querySelectorAll('.upload-tema input[type="file"]').forEach(i=>{i.disabled=true;
         const c=i.closest(".upload-tema");if(c)c.classList.add("desabilitado");});
       try{await aoEnviar(new FormData(form),form);}
-      catch(err){const caixa=form.querySelector(".form-err");if(caixa){caixa.textContent=erroAmigavel(err);caixa.scrollIntoView({block:"center",behavior:"smooth"});}else aviso(erroAmigavel(err));
+      catch(err){const caixa=form.querySelector(".form-err");if(caixa){caixa.textContent=erroAmigavel(err);caixa.scrollIntoView({block:"center",behavior:"smooth"});}else avisoErro(erroAmigavel(err));
         form.querySelectorAll('.upload-tema input[type="file"]').forEach(i=>{i.disabled=false;
           const c=i.closest(".upload-tema");if(c)c.classList.remove("desabilitado");});
-        if(btn){btn.disabled=false;btn.removeAttribute("aria-busy");btn.textContent=btn.dataset.texto||"Salvar";}}};}
+        if(btn){btn.disabled=false;btn.removeAttribute("aria-busy");btn.textContent=btn.dataset.texto||"Salvar";}}};}}
   return fundo;}
 function escFechaModal(e){if(e.key==="Escape"){fechaModal();return;}
   if(e.key!=="Tab")return;const fundo=$(".modal-fundo");if(!fundo)return;
@@ -2109,15 +2185,15 @@ function htmlEntrada(){
       +'<p class="err form-err" role="alert"></p><button class="btn block" type="submit">Criar administrador</button></form>';
   }else if(aba==="equipe"){
     corpo='<form id="form-equipe" class="grid" novalidate>'
-      +campo("E-mail",'<span class="campo-icone"><span class="ic">'+icone("email")+'</span><input class="input" name="email" type="email" required autocomplete="username" placeholder="seu@email.com" aria-label="E-mail" aria-describedby="err-email" value="'+esc(S.loginEmail||"")+'"></span><span class="field-err" id="err-email"></span>')
-      +campo("Senha",'<span class="campo-icone"><span class="ic">'+icone("cadeado")+'</span><input class="input" name="senha" type="password" required autocomplete="current-password" placeholder="Sua senha" aria-label="Senha" aria-describedby="err-senha" style="padding-right:56px"><button type="button" class="olho" id="btn-olho" aria-label="Mostrar ou ocultar a senha">'+icone("olho")+'</button></span><span class="field-err" id="err-senha"></span>')
+      +campo("E-mail",'<span class="campo-icone"><span class="ic">'+icone("email")+'</span><input class="input" name="email" type="email" required autocomplete="username" enterkeyhint="next" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="seu@email.com" aria-label="E-mail" aria-describedby="err-email" value="'+esc(S.loginEmail||"")+'"></span><span class="field-err" id="err-email"></span>')
+      +campo("Senha",'<span class="campo-icone"><span class="ic">'+icone("cadeado")+'</span><input class="input" name="senha" type="password" required autocomplete="current-password" enterkeyhint="go" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Sua senha" aria-label="Senha" aria-describedby="err-senha" style="padding-right:56px"><button type="button" class="olho" id="btn-olho" aria-label="Mostrar ou ocultar a senha">'+icone("olho")+'</button></span><span class="field-err" id="err-senha"></span>')
       +'<div class="login-esqueci"><button type="button" class="linkbtn" id="btn-reset">Esqueci minha senha</button></div>'
       +'<p class="err form-err" role="alert"></p>'
       +'<button class="btn block" type="submit">ENTRAR '+icone("seta")+"</button></form>";
   }else{
     corpo='<form id="form-aluno" class="grid" novalidate>'
-      +campo("CPF (só números)",'<span class="campo-icone"><span class="ic">'+icone("id")+'</span><input class="input" name="cpf" inputmode="numeric" autocomplete="off" required placeholder="000.000.000-00" aria-label="CPF" aria-describedby="err-cpf" value="'+esc(S.loginCpf?mascaraCpf(S.loginCpf):"")+'"></span><span class="field-err" id="err-cpf"></span>')
-      +campo("Data de nascimento (só números)",'<span class="campo-icone"><span class="ic">'+icone("calendario")+'</span><input class="input" name="nascimento" inputmode="numeric" autocomplete="off" required placeholder="DD/MM/AAAA" aria-label="Data de nascimento" aria-describedby="err-nasc"></span><span class="field-err" id="err-nasc"></span>')
+      +campo("CPF (só números)",'<span class="campo-icone"><span class="ic">'+icone("id")+'</span><input class="input" name="cpf" inputmode="numeric" autocomplete="off" enterkeyhint="next" autocorrect="off" spellcheck="false" required placeholder="000.000.000-00" aria-label="CPF" aria-describedby="err-cpf" value="'+esc(S.loginCpf?mascaraCpf(S.loginCpf):"")+'"></span><span class="field-err" id="err-cpf"></span>')
+      +campo("Data de nascimento (só números)",'<span class="campo-icone"><span class="ic">'+icone("calendario")+'</span><input class="input" name="nascimento" inputmode="numeric" autocomplete="off" enterkeyhint="go" autocorrect="off" spellcheck="false" required placeholder="DD/MM/AAAA" aria-label="Data de nascimento" aria-describedby="err-nasc"></span><span class="field-err" id="err-nasc"></span>')
       +'<p class="err form-err" role="alert"></p>'
       +'<button class="btn block" type="submit">ENTRAR '+icone("seta")+"</button></form>";
   }
@@ -2142,7 +2218,7 @@ function ligaEntrada(){
     if(!email.trim()){aviso("Digite seu e-mail no campo acima e toque em “Esqueci minha senha”.");return;}
     comBotaoCarregando(reset,"Enviando…",async()=>{
       try{await auth.sendPasswordResetEmail(email.trim());aviso("Enviamos o link de redefinição para "+email.trim()+". Confira sua caixa de entrada.");}
-      catch(e){aviso(erroAmigavel(e));}});};
+      catch(e){avisoErro(erroAmigavel(e));}});};
   const fe=$("#form-equipe");if(fe)fe.onsubmit=async e=>{e.preventDefault();const fd=new FormData(fe);
     const email=String(fd.get("email")||"").trim(),senha=String(fd.get("senha")||"");
     S.loginEmail=email;gravaLoginLembrado("personaldo-login-equipe-email",email);gravaLoginLembrado("personaldo-login-aba","equipe");
@@ -2297,7 +2373,7 @@ function htmlPainel(){const mes=hojeStr().slice(0,7);
     +"</div></section>"
     +'<section class="card-principal cel-12"><div class="cab-lista"><h2>Alunos Ativos</h2>'
     +'<button type="button" class="btn-adicionar" id="btn-novo-aluno">'+icone("mais")+" Aluno</button></div>"
-    +'<div class="busca-limpa"><input class="input" id="busca-painel" type="search" placeholder="Procurar" aria-label="Procurar aluno" value="'+esc(S.busca)+'"></div>'
+    +'<div class="busca-limpa"><input class="input" id="busca-painel" type="search" enterkeyhint="search" placeholder="Procurar" aria-label="Procurar aluno" value="'+esc(S.busca)+'"></div>'
     +'<div class="lista-limpa">'
     +(ativosLista.length?ativosLista.slice(0,5).map(linhaAluno).join("")
       :'<p class="dim small" style="padding:16px 2px">'+(qPainel?"Nenhum aluno ativo encontrado para essa busca.":"Nenhum aluno ativo ainda. Cadastre no botão Aluno acima.")+"</p>")
@@ -2350,7 +2426,7 @@ function htmlAlunos(){const q=normTxt(S.busca);
   return'<section class="card-principal" style="margin-top:0"><div class="cab-lista"><div><h1 style="font-size:24px">Alunos</h1><p class="dim small">'+lista.length+" aluno(s)"+(ehAdmin()?"":" · só os seus alunos")+"</p></div>"
     +'<span class="cab-acoes"><button type="button" class="btn soft small" id="btn-modo-selecao" aria-pressed="'+!!S.modoSelecaoAlunos+'">'+(S.modoSelecaoAlunos?"Cancelar seleção":"Selecionar")+'</button>'
     +'<button type="button" class="btn-adicionar" id="btn-novo-aluno">'+icone("mais")+" Aluno</button></span></div>"
-    +'<div class="busca-limpa"><input class="input" id="busca-alunos" type="search" placeholder="Procurar aluno por nome ou objetivo" aria-label="Buscar aluno" value="'+esc(S.busca)+'"></div>'
+    +'<div class="busca-limpa"><input class="input" id="busca-alunos" type="search" enterkeyhint="search" placeholder="Procurar aluno por nome ou objetivo" aria-label="Buscar aluno" value="'+esc(S.busca)+'"></div>'
     +'<div class="chips rolavel mt">'+filtro("todos","Todos")+(ehAdmin()?filtro("meus","Meus alunos"):"")+filtro("ativos","Ativos")+filtro("inativos","Inativos")+"</div>"
     +(S.modoSelecaoAlunos?'<p class="small dim mt">Marque alunos ativos para enviar uma dica para vários de uma vez.</p>':"")
     +'<div class="lista-limpa">'
@@ -2423,12 +2499,12 @@ function ligaSelecaoAlunos(){
 function modalAluno(existente){const a=existente||{};
   const personais=S.usuarios.filter(u=>u.ativo&&u.papel==="personal");
   abreModal(existente?"Editar aluno":"Novo aluno",'<form class="grid">'
-    +entrada("nome","Nome completo *",'required maxlength="120" value="'+esc(a.nome||"")+'" placeholder="Nome do aluno"')
+    +entrada("nome","Nome completo *",'required maxlength="120" autocomplete="off" value="'+esc(a.nome||"")+'" placeholder="Nome do aluno"')
     +'<div class="grid g2">'+campo("Sexo",'<select class="input" name="sexo" aria-label="Sexo"><option value="M"'+(a.sexo==="M"?" selected":"")+'>Masculino</option><option value="F"'+(a.sexo==="F"?" selected":"")+'>Feminino</option></select>')
     +entrada("nascimento","Nascimento (DD/MM/AAAA)",'inputmode="numeric" placeholder="10/05/1990" value="'+esc(a.nascimento?fmtData(a.nascimento):"")+'"')+"</div>"
     +'<div class="grid g2">'+entrada("cpf","CPF (só números)",'inputmode="numeric" placeholder="000.000.000-00" value="'+esc(existente&&cpfDoAluno(existente)?fmtCpf(cpfDoAluno(existente)):"")+'"')
-    +entrada("telefone","Telefone / WhatsApp",'inputmode="tel" maxlength="20" value="'+esc(a.telefone||"")+'" placeholder="(98) 90000-0000"')+"</div>"
-    +entrada("email","E-mail (opcional)",'type="email" maxlength="160" value="'+esc(a.email||"")+'"')
+    +entrada("telefone","Telefone / WhatsApp",'type="tel" inputmode="tel" autocomplete="off" maxlength="20" value="'+esc(a.telefone||"")+'" placeholder="(98) 90000-0000"')+"</div>"
+    +entrada("email","E-mail (opcional)",'type="email" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="160" value="'+esc(a.email||"")+'"')
     +'<div class="grid g2">'+entrada("objetivo","Objetivo",'maxlength="120" value="'+esc(a.objetivo||"")+'" placeholder="Ex.: perder peso"')
     +campo("Nível",'<select class="input" name="nivel" aria-label="Nível">'+["Iniciante","Intermediário","Avançado"].map(n=>'<option'+(a.nivel===n?" selected":"")+">"+n+"</option>").join("")+"</select>")+"</div>"
     +(!existente&&ehAdmin()?campo("Personal responsável",'<select class="input" name="personalUid" aria-label="Personal responsável"><option value="">Eu (administrador)</option>'
@@ -2561,7 +2637,7 @@ function ligaFichaAluno(aluno){
     "Excluir "+aluno.nome+" apaga cadastro, avaliações, fotos, treinos, chat e nutrição. Não tem volta.","Excluir tudo",
     async()=>{await excluiAluno(aluno);S.alunoId=null;aviso("Aluno excluído.");renderiza();});
   const ativar=$("#btn-ativar");if(ativar)ativar.onclick=()=>comBotaoCarregando(ativar,"Salvando…",async()=>{
-    try{await defineAlunoAtivo(aluno,aluno.ativo===false);aviso(aluno.ativo===false?"Aluno reativado.":"Aluno desativado (não entra mais).");renderiza();}catch(e){aviso(erroAmigavel(e));}});
+    try{await defineAlunoAtivo(aluno,aluno.ativo===false);aviso(aluno.ativo===false?"Aluno reativado.":"Aluno desativado (não entra mais).");renderiza();}catch(e){avisoErro(erroAmigavel(e));}});
   const transferir=$("#btn-transferir");if(transferir)transferir.onclick=()=>{
     const personais=S.usuarios.filter(u=>u.ativo&&u.papel==="personal");
     abreModal("Transferir personal",'<form class="grid"><p class="small dim">Aluno: <b>'+esc(aluno.nome)+"</b> · atual: "+esc(aluno.responsavelNome||"sem responsável")+"</p>"
@@ -2576,7 +2652,7 @@ function ligaFichaAluno(aluno){
   $$("[data-excluir-avaliacao]").forEach(b=>b.onclick=()=>confirma("Excluir avaliação","Excluir esta avaliação e as fotos dela? Não tem volta.","Excluir",
     async()=>{await excluiAvaliacao(S.avaliacoes.find(a=>a.id===Number(b.dataset.excluirAvaliacao)));aviso("Avaliação excluída.");renderiza();}));
   const presenca=$("#btn-presenca");if(presenca)presenca.onclick=()=>comBotaoCarregando(presenca,"Marcando…",async()=>{
-    try{await marcaPresenca(aluno);aviso("Presença marcada hoje.");renderiza();}catch(e){aviso(erroAmigavel(e));}});
+    try{await marcaPresenca(aluno);aviso("Presença marcada hoje.");renderiza();}catch(e){avisoErro(erroAmigavel(e));}});
   const relatorio=$("#btn-relatorio");if(relatorio)relatorio.onclick=()=>geraRelatorio(aluno);
   ligaTreinoEquipeAluno(aluno);
   if(S.sub==="agenda")ligaAgenda(aluno,true);
@@ -2674,7 +2750,7 @@ function geraRelatorio(aluno){const avs=avaliacoesDoAluno(aluno.id);const pd=dad
     return"<tr><td>"+fmtData(a.data)+"</td><td>"+(c.peso!=null?fmtNum(c.peso,1):"—")+"</td><td>"+(c.imc!=null?fmtNum(c.imc,1):"—")+"</td><td>"+(c.gordura!=null?fmtNum(c.gordura,1):"—")+"</td><td>"+(c.massaMagra!=null?fmtNum(c.massaMagra,1):"—")+"</td></tr>";}).join("");
   const treinos=(pd.dados.workouts||[]).map(t=>"<p><b>"+esc(t.name||"Treino")+(t.weekday!=null&&t.weekday!==""?" — "+SEMANA[t.weekday]:"")+"</b><br>"
     +(t.exercises||[]).map(e=>esc(e.name)+" "+esc(e.sets||"")+"x"+esc(e.reps||"")+(e.loadKg?" · "+esc(e.loadKg)+" kg":"")).join(" · ")+"</p>").join("");
-  const w=window.open("","_blank");if(!w){aviso("Permita pop-ups para gerar o relatório.");return;}
+  const w=window.open("","_blank");if(!w){avisoErro("Permita pop-ups para gerar o relatório.");return;}
   w.document.write('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Relatório — '+esc(aluno.nome)+"</title>"
     +"<style>body{font-family:Arial,sans-serif;color:#10224D;margin:36px}h1{color:#002070;font-size:22px}h2{color:#1850E8;font-size:17px;margin-top:26px}"
     +"table{width:100%;border-collapse:collapse}td,th{border:1px solid #D3DFF6;padding:8px;text-align:left}th{background:#EAF0FF}"
@@ -2706,11 +2782,11 @@ function htmlPersonais(){const lista=S.usuarios.slice().sort((a,b)=>(a.papel===b
     +"</div>";}
 function modalPersonal(existente){const u=existente||{};
   abreModal(existente?"Editar personal":"Novo personal",'<form class="grid">'
-    +entrada("nome","Nome completo *",'required maxlength="120" value="'+esc(u.nome||"")+'"')
-    +(!existente?entrada("email","E-mail de acesso *",'type="email" required maxlength="160" placeholder="personal@email.com"')
-      +entrada("senha","Senha inicial *",'type="password" required minlength="6" placeholder="Mínimo 6 caracteres"')
+    +entrada("nome","Nome completo *",'required maxlength="120" autocomplete="off" value="'+esc(u.nome||"")+'"')
+    +(!existente?entrada("email","E-mail de acesso *",'type="email" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required maxlength="160" placeholder="personal@email.com"')
+      +entrada("senha","Senha inicial *",'type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" required minlength="6" placeholder="Mínimo 6 caracteres"')
       :'<p class="small dim">E-mail de acesso: <b>'+esc(u.email||"")+"</b> (não muda por aqui; o personal troca a senha no perfil dele).</p>")
-    +'<div class="grid g2">'+entrada("telefone","Telefone / WhatsApp",'inputmode="tel" maxlength="20" value="'+esc(u.telefone||"")+'"')
+    +'<div class="grid g2">'+entrada("telefone","Telefone / WhatsApp",'type="tel" inputmode="tel" autocomplete="off" maxlength="20" value="'+esc(u.telefone||"")+'"')
     +entrada("cref","CREF",'maxlength="40" value="'+esc(u.cref||"")+'" placeholder="000000-G/MA"')+"</div>"
     +entrada("especialidade","Especialidade",'maxlength="80" value="'+esc(u.especialidade||"")+'" placeholder="Ex.: musculação, funcional"')
     +'<label class="checkrow"><input type="checkbox" class="check" name="ativo" '+(u.ativo===false?"":"checked")+"> Ativo (pode entrar no sistema)</label>"
@@ -2725,7 +2801,7 @@ function ligaPersonais(){
   $$("[data-alternar-personal]").forEach(b=>b.onclick=()=>{const u=S.usuarios.find(x=>x.uid===b.dataset.alternarPersonal);
     comBotaoCarregando(b,"Salvando…",async()=>{
       try{await db.collection("usuarios").doc(u.uid).update({ativo:u.ativo===false,atualizadoEm:agora()});
-        aviso(u.ativo===false?"Personal ativado.":"Personal desativado (não entra mais).");renderiza();}catch(e){aviso(erroAmigavel(e));}});});
+        aviso(u.ativo===false?"Personal ativado.":"Personal desativado (não entra mais).");renderiza();}catch(e){avisoErro(erroAmigavel(e));}});});
   $$("[data-foto-personal]").forEach(b=>b.onclick=()=>{const u=S.usuarios.find(x=>x.uid===b.dataset.fotoPersonal);
     abreModal("Foto — "+u.nome,'<form class="grid">'+campoUpload("Foto (JPG, PNG ou WebP)","foto","image/jpeg,image/png,image/webp","Enviar foto",{required:true,aria:"Foto",icone:"foto"})
       +'<p class="err form-err"></p><button class="btn block" type="submit">Salvar foto</button></form>',
@@ -2828,7 +2904,7 @@ function modalEditorTreino(aluno,inicial){const pd=dadosPlano(aluno.id);
     $$("[data-salvar-padrao]",caixa).forEach(b=>b.onclick=()=>{const w=treinos[Number(b.dataset.salvarPadrao)];const id=novoId();
       comBotaoCarregando(b,"Salvando…",async()=>{
         try{await db.collection("padroesTreino").doc(String(id)).set({id,nome:w.name||"Padrão",titulo:w.focus||w.name||"",exerciciosJson:JSON.stringify(w.exercises||[]),donoUid:eu().uid,donoId:eu().id,criadoEm:agora(),atualizadoEm:agora()});
-          aviso("Padrão salvo.");}catch(e){aviso(erroAmigavel(e));}});});
+          aviso("Padrão salvo.");}catch(e){avisoErro(erroAmigavel(e));}});});
     $$("[data-padroes]",caixa).forEach(slot=>{const wi=Number(slot.dataset.padroes);
       const todos=S.padroes.map(p=>({id:p.id,nome:p.nome,titulo:p.titulo,exerciciosJson:p.exerciciosJson}))
         .concat(PADROES_SUGERIDOS.map((t,i)=>({id:"sug"+i,nome:t.nome,titulo:t.titulo,exerciciosJson:JSON.stringify(t.exercicios)})));
@@ -2887,7 +2963,7 @@ function htmlBiblioteca(itens,equipe){const q=normTxt(S.bibQ);
   const iconeCat={"Musculação":"halter","Cardio":"cardio","Funcional":"funcional","Alongamento":"alongamento"};
   return'<div class="chips rolavel"><button type="button" data-bib-cat="" class="'+(!S.bibCat?"on":"")+'" aria-pressed="'+(!S.bibCat)+'">Todos</button>'
     +CATEGORIAS.map(c=>'<button type="button" data-bib-cat="'+c+'" class="'+(S.bibCat===c?"on":"")+'" aria-pressed="'+(S.bibCat===c)+'">'+c+"</button>").join("")+"</div>"
-    +'<div class="mt"><input class="input" id="bib-busca" type="search" placeholder="Buscar exercício por nome ou apelido (ex.: peck deck, stiff)" aria-label="Buscar exercício" value="'+esc(S.bibQ)+'"></div>'
+    +'<div class="mt"><input class="input" id="bib-busca" type="search" enterkeyhint="search" placeholder="Buscar exercício por nome ou apelido (ex.: peck deck, stiff)" aria-label="Buscar exercício" value="'+esc(S.bibQ)+'"></div>'
     +'<div class="grid mt">'
     +(lista.length?lista.map(c=>{const video=c.video||videoDoExercicio(c.nome);const thumb=miniaturaDrive(video);
         return'<div class="card item-lista"><div class="thumb">'+(thumb?'<img alt="" loading="lazy" src="'+esc(thumb)+'">':icone(iconeCat[c.categoria]||"halter"))+"</div>"
@@ -2924,7 +3000,7 @@ function modalExercicio(item){
     +'<div class="grid g2">'+entrada("equipamento","Equipamento",'maxlength="80" value="'+esc(item?item.equipamento||"":"")+'" placeholder="Ex.: halteres, polia"')
     +entrada("apelidos","Apelidos para busca",'maxlength="200" value="'+esc(item?item.apelidos||"":"")+'" placeholder="Ex.: peck deck voador"')+"</div>"
     +campo("Descrição / instruções",'<textarea class="input" name="descricao" aria-label="Descrição" rows="3" maxlength="1000">'+esc(item?item.descricao||"":"")+"</textarea>")
-    +entrada("video","Vídeo do exercício (link do Google Drive)",'type="url" maxlength="500" value="'+esc(item?item.video||"":"")+'" placeholder="https://drive.google.com/file/d/…"')
+    +entrada("video","Vídeo do exercício (link do Google Drive)",'type="url" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="500" value="'+esc(item?item.video||"":"")+'" placeholder="https://drive.google.com/file/d/…"')
     +'<p class="tiny dim">Suba o vídeo no Google Drive, compartilhe como “Qualquer pessoa com o link” e cole o link aqui. Também aceita YouTube, Vimeo ou arquivo .mp4/.webm/.mov.</p>'
     +'<div><button type="button" class="btn ghost small" id="btn-testar-video">'+icone("play")+" Testar vídeo</button></div>"
     +'<p class="err form-err" role="alert"></p><button class="btn block" type="submit">'+icone("check")+" "+(item?"Salvar alterações":"Criar exercício")+"</button></form>",
@@ -2956,7 +3032,7 @@ function htmlChat(aluno,ehAluno){const todas=chatDoAluno(aluno.id);
           +(minha?' <button type="button" class="apagar" data-apagar-msg="'+m.id+'">apagar</button>':"")+"</span></div>";}).join("")
       :'<p class="dim small" style="text-align:center">Nenhuma mensagem ainda. Escreva a primeira abaixo.</p>')
     +'</div><form id="form-chat" class="chat-enviar">'
-    +'<textarea class="input" name="texto" maxlength="1000" rows="1" placeholder="Escreva sua mensagem…" aria-label="Mensagem"></textarea>'
+    +'<textarea class="input" name="texto" maxlength="1000" rows="1" enterkeyhint="send" placeholder="Escreva sua mensagem…" aria-label="Mensagem"></textarea>'
     +'<button class="btn" type="submit" aria-label="Enviar mensagem">'+icone("enviar")+" Enviar</button></form>"
     +'<p class="err form-err mt" role="alert"></p></div>';}
 function ligaChat(aluno,ehAluno){const caixa=$("#chat-caixa");if(caixa)caixa.scrollTop=caixa.scrollHeight;
@@ -3007,7 +3083,7 @@ function htmlConfiguracoes(){
     +'<button type="button" class="btn soft block" data-privacidade>'+icone("escudo")+" Privacidade (LGPD)</button>"
     +"</div></div></div>";}
 function ligaConfiguracoes(){
-  const form=$("#form-senha");if(form)form.onsubmit=e=>{e.preventDefault();const fd=new FormData(form);
+  const form=$("#form-senha");if(form){ligaValidacaoForm(form);form.onsubmit=e=>{e.preventDefault();if(!validaFormInteiro(form))return;const fd=new FormData(form);
     const btn=form.querySelector('button[type="submit"]');
     comBotaoCarregando(btn,"Salvando…",async()=>{
     try{if(DEMO)throw new Error("Na demonstração a senha não muda de verdade.");
@@ -3015,7 +3091,7 @@ function ligaConfiguracoes(){
       await S.usuario.reauthenticateWithCredential(cred);
       await S.usuario.updatePassword(String(fd.get("senhaNova")));
       aviso("Senha trocada.");form.reset();}
-    catch(err){form.querySelector(".form-err").textContent=erroAmigavel(err);}});};
+    catch(err){form.querySelector(".form-err").textContent=erroAmigavel(err);}});};}
   $$("[data-privacidade]").forEach(b=>b.onclick=modalPrivacidade);}
 
 
@@ -3095,7 +3171,7 @@ function ligaAgenda(alunoFixo,equipe){
   $$("[data-agenda-status]").forEach(b=>b.onclick=()=>{const p=b.dataset.agendaStatus.split(":");
     comBotaoCarregando(b,"Salvando…",async()=>{
       try{await db.collection("agendaAulas").doc(String(p[0])).update({status:p[1],atualizadoEm:agora()});aviso("Agenda atualizada.");renderiza();}
-      catch(e){aviso(erroAmigavel(e));}});});}
+      catch(e){avisoErro(erroAmigavel(e));}});});}
 function htmlAgendaEquipe(){
   const hoje=hojeStr();
   const lista=S.agenda.slice().sort((a,b)=>(a.data+a.horaInicio)<(b.data+b.horaInicio)?-1:1);
@@ -3148,14 +3224,14 @@ async function salvaArquivoAluno(aluno,arquivo,descricao,ehAluno){
   await db.collection("arquivosAluno").doc(String(id)).set(doc);return id;}
 function baixaArquivoAluno(item){
   const tipos=["application/pdf","image/jpeg","image/png","image/webp"];
-  if(!item||!tipos.includes(item.mime)){aviso("Arquivo em formato não permitido.");return;}
+  if(!item||!tipos.includes(item.mime)){avisoErro("Arquivo em formato não permitido.");return;}
   try{
     const bin=atob(item.base64||"");const bytes=new Uint8Array(bin.length);
     for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
     const url=URL.createObjectURL(new Blob([bytes],{type:item.mime}));
     const a=document.createElement("a");a.href=url;a.download=item.nome||"arquivo";
     document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
-  }catch(e){aviso("Não consegui abrir este arquivo.");}}
+  }catch(e){avisoErro("Não consegui abrir este arquivo.");}}
 function htmlArquivos(aluno,podeEnviar,ehAluno){
   const lista=arquivosDoAluno(aluno.id);
   return '<div class="spread"><h3>Arquivos</h3>'
@@ -3288,7 +3364,7 @@ function modalPerguntasAnamnese(aluno){
     $$("[data-tipo-pergunta]",caixa).forEach(el=>el.onchange=()=>perguntas[Number(el.dataset.tipoPergunta)].tipo=el.value);
     $$("[data-del-pergunta]",caixa).forEach(b=>b.onclick=()=>{perguntas.splice(Number(b.dataset.delPergunta),1);desenha();});};
   desenha();
-  $("#btn-add-pergunta").onclick=()=>{if(perguntas.length>=30){aviso("Máximo de 30 perguntas.");return;}
+  $("#btn-add-pergunta").onclick=()=>{if(perguntas.length>=30){avisoErro("Máximo de 30 perguntas.");return;}
     perguntas.push({id:"p"+novoId(),pergunta:"",tipo:"texto"});desenha();};
   $("#btn-salvar-perguntas").onclick=()=>comBotaoCarregando($("#btn-salvar-perguntas"),"Salvando…",async()=>{
     const limpas=perguntas.map(q=>({id:String(q.id||("p"+novoId())).slice(0,40),
@@ -3401,7 +3477,7 @@ function modalClonarTreino(aluno,indice){
     fechaModal();aviso("Treino clonado para "+destino.nome+".");renderiza();});}
 function modalClonarPlano(aluno){
   const pd=dadosPlano(aluno.id);
-  if(!(pd.dados.workouts||[]).length){aviso("Este aluno ainda não tem plano para clonar.");return;}
+  if(!(pd.dados.workouts||[]).length){avisoErro("Este aluno ainda não tem plano para clonar.");return;}
   const destinos=meusAlunos().filter(a=>a.ativo!==false);
   abreModal("Clonar plano inteiro — "+aluno.nome,'<form class="grid">'
     +campo("Clonar para",'<select class="input" name="destino" aria-label="Destino">'
@@ -3657,7 +3733,7 @@ async function gravaItemChecklist(aluno,sel,idx,patch){const existente=checklist
       note:i===idx&&patch.note!==undefined?patch.note:(campoNota?campoNota.value.trim().slice(0,200):(s.note||"")),
       series};});
   const temConteudo=itens.some(i=>i.done||i.load||i.note||(i.series||[]).some(sr=>sr.feita||sr.reps));
-  if(!temConteudo&&!existente){aviso("Marque pelo menos um exercício ou uma série feita para registrar o treino.");return false;}
+  if(!temConteudo&&!existente){avisoErro("Marque pelo menos um exercício ou uma série feita para registrar o treino.");return false;}
   const doc=montaDocChecklist(aluno,sel.plano,sel.indice,sel.treino,itens,existente?existente.observacao||"":"",existente||null);
   try{
     if(existente)await db.collection("checklistTreinos").doc(String(doc.id)).update(doc);
@@ -3676,7 +3752,7 @@ async function gravaItemChecklist(aluno,sel,idx,patch){const existente=checklist
     return true;}}
 function modalTreinoEsquecido(aluno,sel){
   const ws=dadosPlano(aluno.id).dados.workouts||[];
-  if(!ws.length){aviso("Você ainda não tem treino montado. Fale com seu personal.");return;}
+  if(!ws.length){avisoErro("Você ainda não tem treino montado. Fale com seu personal.");return;}
   abreModal("Registrar treino esquecido",'<form class="grid">'
     +campo("Treino",'<select class="input" name="indice" aria-label="Treino">'
       +ws.map((w,i)=>'<option value="'+i+'"'+(sel&&sel.indice===i?" selected":"")+">"+esc(w.name||("Treino "+(i+1)))+"</option>").join("")+"</select>")
@@ -3716,27 +3792,27 @@ function ligaAlunoTreinos(aluno){const pd=dadosPlano(aluno.id);const ws=pd.dados
     $$("[data-check-ex]").forEach(b=>b.onclick=async()=>{const idx=Number(b.dataset.checkEx);
       const feito=b.classList.contains("on");b.disabled=true;
       try{await gravaItemChecklist(aluno,sel,idx,{done:!feito});renderiza();}
-      catch(e){aviso(erroAmigavel(e));b.disabled=false;}});
+      catch(e){avisoErro(erroAmigavel(e));b.disabled=false;}});
     $$("[data-carga-ex]").forEach(inp=>inp.onchange=async()=>{const idx=Number(inp.dataset.cargaEx);
       try{await gravaItemChecklist(aluno,sel,idx,{load:inp.value.trim()});aviso("Carga registrada.");}
-      catch(e){aviso(erroAmigavel(e));}});
+      catch(e){avisoErro(erroAmigavel(e));}});
     $$("[data-serie-ex]").forEach(b=>b.onclick=async()=>{const idx=Number(b.dataset.serieEx);
       const feita=b.classList.contains("on");b.disabled=true;
       try{await gravaItemChecklist(aluno,sel,idx,{serie:Number(b.dataset.serieIdx),serieFeita:!feita});renderiza();}
-      catch(e){aviso(erroAmigavel(e));b.disabled=false;}});
+      catch(e){avisoErro(erroAmigavel(e));b.disabled=false;}});
     $$("[data-reps-ex]").forEach(inp=>inp.onchange=async()=>{const idx=Number(inp.dataset.repsEx);
       try{await gravaItemChecklist(aluno,sel,idx,{});aviso("Repetições registradas.");}
-      catch(e){aviso(erroAmigavel(e));}});
+      catch(e){avisoErro(erroAmigavel(e));}});
     $$("[data-nota-ex]").forEach(inp=>inp.onchange=async()=>{const idx=Number(inp.dataset.notaEx);
       try{await gravaItemChecklist(aluno,sel,idx,{note:inp.value.trim().slice(0,200)});aviso("Nota registrada para seu personal ver.");}
-      catch(e){aviso(erroAmigavel(e));}});
+      catch(e){avisoErro(erroAmigavel(e));}});
     const esquecido=$("#btn-treino-esquecido");
     if(esquecido)esquecido.onclick=()=>modalTreinoEsquecido(aluno,sel);}
   const ff=$("#form-feedback");if(ff)ff.onsubmit=async e=>{e.preventDefault();const fd=new FormData(ff);
     const btn=ff.querySelector('button[type="submit"]');btn.disabled=true;const rotulo=btn.innerHTML;btn.textContent="Enviando…";
     try{await salvaFeedback(aluno,{nota:Number(fd.get("nota")),energia:String(fd.get("energia")),dor:String(fd.get("dor")||""),mensagem:String(fd.get("mensagem")||"")});
       aviso("Feedback enviado ao personal.");ff.reset();}
-    catch(err){aviso(erroAmigavel(err));}
+    catch(err){avisoErro(erroAmigavel(err));}
     finally{btn.disabled=false;btn.innerHTML=rotulo;}};
   ligaBotoesVideo(document);}
 function htmlAlunoProgresso(aluno){const avs=avaliacoesDoAluno(aluno.id);
@@ -3809,7 +3885,7 @@ function ligaAlunoNutricao(aluno){const data=S.nutriData||hojeStr();
   $$("[data-agua]").forEach(b=>b.onclick=()=>{const dia=nutricaoDoDia(aluno,data);
     const novo=Math.max(0,Math.min(20000,(dia?dia.aguaMl||0:0)+Number(b.dataset.agua)));
     comBotaoCarregando(b,null,async()=>{
-      try{await salvaNutricao(aluno,data,{aguaMl:novo});renderiza();}catch(e){aviso(erroAmigavel(e));}});});
+      try{await salvaNutricao(aluno,data,{aguaMl:novo});renderiza();}catch(e){avisoErro(erroAmigavel(e));}});});
   const nova=$("#btn-nova-refeicao");if(nova)nova.onclick=()=>modalRefeicao(aluno,data,null);
   $$("[data-editar-refeicao]").forEach(b=>b.onclick=()=>modalRefeicao(aluno,data,Number(b.dataset.editarRefeicao)));
   $$("[data-excluir-refeicao]").forEach(b=>b.onclick=()=>confirma("Excluir refeição","Excluir esta refeição do dia?","Excluir",
@@ -3971,7 +4047,7 @@ function renderiza(){const app=$("#app");
     if(S.aba==="painel")ligaAgenda(null,true);
     if(S.aba==="frequencia")$$("[data-presenca]").forEach(b=>b.onclick=()=>comBotaoCarregando(b,"Marcando…",async()=>{
       try{await marcaPresenca(alunoPorId(Number(b.dataset.presenca)));aviso("Presença marcada hoje.");renderiza();}
-      catch(e){aviso(erroAmigavel(e));}}));
+      catch(e){avisoErro(erroAmigavel(e));}}));
     if(S.aba==="exercicios"){const novo=$("#btn-novo-exercicio");if(novo)novo.onclick=()=>modalExercicio(null);ligaBiblioteca(true);}
     if(S.aba==="chat"){$$("[data-chat-aluno]").forEach(b=>b.onclick=()=>{S.chatAlunoId=Number(b.dataset.chatAluno);S.limiteChatMsgs=30;renderiza();});
       const sel=S.chatAlunoId?alunoPorId(S.chatAlunoId):null;if(sel)ligaChat(sel,false);}
