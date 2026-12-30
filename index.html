@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- persoNaldo 2026-12-30-barra-azul-cheia (LOCAL, nao publicado): Jackson mandou print e pediu "A barra azul pode pegar 100% das laterais e ficar zerada com o topo, remover essa linha laranja na caixa de treino" — barra azul do usuario (Home aluno/Painel equipe) sem margem lateral nem respiro superior, cantos superiores retos e inferiores arredondados, no computador 100% da largura do conteudo centralizado; filete laranja vertical removido do card Treino de hoje (botao laranja mantido). Base sem-topo-menu-fixo publicada fa31a2f, regras 2026-12-29.3 intactas -->
+<!-- persoNaldo 2026-12-30-upload-tema (LOCAL, nao publicado): Jackson "Botao de upload no tema do site" — todos os uploads (fotos de evolucao da avaliacao, foto do personal, arquivo do aluno PDF/foto) com botao pilula no tema azul/laranja, icone SVG, toque 52px, nome do arquivo escolhido, input nativo invisivel mas funcional/acessivel; tipos, limites, compressao e destinos intactos. Base caixa-azul-fixa local, regras 2026-12-29.3 intactas -->
+<!-- base anterior 2026-12-30-barra-azul-cheia (LOCAL, nao publicado): Jackson mandou print e pediu "A barra azul pode pegar 100% das laterais e ficar zerada com o topo, remover essa linha laranja na caixa de treino" — barra azul do usuario (Home aluno/Painel equipe) sem margem lateral nem respiro superior, cantos superiores retos e inferiores arredondados, no computador 100% da largura do conteudo centralizado; filete laranja vertical removido do card Treino de hoje (botao laranja mantido). Base sem-topo-menu-fixo publicada fa31a2f, regras 2026-12-29.3 intactas -->
 <!-- base anterior 2026-12-30-sem-topo-menu-fixo (publicado fa31a2f): Jackson mandou print e pediu "Remover menu superior e topo, colocar o botao de sair na mesma linha do usuario do lado direito, remover logo" + "Fixar o menu novo" — telas logadas sem topo/logo/menu superior; Sair (icone 48px) a direita na linha avatar+nome+Editar Perfil (Painel/Home, selo offline mantido); menu inferior FIXO em todas as larguras (celular largura toda, computador centralizado max 640px), respiro inferior no conteudo, safe-area; logo segue no login/favicon/relatorio. Base simplificado publicada 0fdb507, regras 2026-12-29.3 intactas -->
 <!-- base anterior 2026-12-30-simplificado (publicado 0fdb507): Jackson "Muita informacao na tela, simplifique" — Home do aluno so topo limpo + Treino de hoje + 3 atalhos essenciais e Ver mais + 2 numeros; Painel com resumo do dia enxuto, listas curtas com Ver todos e Ver mais para o resto; Alunos com checkbox so no modo Selecionar. Nenhuma funcao removida (grafico/metricas extras em Progresso). Base layout-gemini publicada a67df52, regras 2026-12-29.3 intactas -->
 <!-- base anterior 2026-12-29-layout-gemini (publicado a67df52): visual aprovado pelo Jackson — treino de hoje em destaque com filete laranja e botao iniciar grande, selo offline junto ao avatar (faixa explicativa mantida), atalhos circulares deslizantes com indicacao, metricas do aluno em carrossel no celular/grade no desktop, selecao em lote na lista de alunos com barra de contagem e Enviar dica (feed existente; sem financeiro, sem excluir em lote), hierarquia do card do aluno (nome inteiro, WhatsApp/Ver ficha visiveis, tres pontos so secundario), carregando/sem clique duplo completado e toque minimo 48px/respiro 8px. Sem sombras, sem menu lateral, degrade so mesma cor, viewport sem zoom intacto, regras 2026-12-29.3 intactas -->
@@ -1142,6 +1143,62 @@ input[type="checkbox"].check{flex:none}
 .faixa-offline+.bento .topo-mfit{margin-top:0;padding-top:22px}
 .treino-hoje{border-left:none}
 @media print{.topo-mfit{margin:0;padding:0;border-radius:0}}
+
+/* ---------- caixa azul fixa em toda pagina (2026-12-30) ----------
+   Jackson: "Nao use canto arredondados na parte superior da caixa
+   azul, e fixe ela em toda a pagina". Barra fixa no topo, cantos
+   superiores retos (raio 0), 100% das laterais, zerada com o topo;
+   conteudo rola por baixo com respiro = altura da barra + 14px.
+   Home/Painel: caixa de atalhos colada logo abaixo da barra fixa,
+   mesmo azul, cantos superiores retos e inferiores arredondados. */
+.caixa-azul-fixa{position:fixed;top:0;left:0;right:0;z-index:70;color:#fff;
+  border-radius:0;box-shadow:none;
+  background:radial-gradient(520px 300px at 112% -90px,rgba(240,122,58,.22),rgba(248,88,0,0) 60%),
+    linear-gradient(155deg,var(--azul-superficie) 0%,var(--azul-superficie-2) 55%,var(--azul-superficie-3) 100%);
+  padding:calc(10px + env(safe-area-inset-top)) clamp(18px,3vw,32px) 10px}
+.caixa-azul-fixa .perfil-linha{display:flex;align-items:center;gap:13px;min-width:0;
+  max-width:1240px;margin:0 auto}
+.caixa-azul-fixa.aluno .perfil-linha{max-width:980px}
+.caixa-azul-fixa .perfil-linha .avatar{width:44px;height:44px;min-width:44px;border-radius:50%;
+  background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.65);color:#fff;font-size:16px}
+.caixa-azul-fixa .perfil-linha .quem{flex:1 1 auto;min-width:0}
+.caixa-azul-fixa .perfil-linha .quem b{display:block;font-size:16.5px;font-weight:700;line-height:1.2;
+  color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.caixa-azul-fixa .perfil-linha .quem small{display:block;font-size:12.5px;color:#B9CBE2;font-weight:500;margin-top:2px}
+.caixa-azul-fixa .btn-editar-perfil{min-height:0;margin:0;padding:2px 0;color:#B9CBE2;
+  font-size:12.5px;font-weight:600;background:none;border:none;text-align:left}
+.conteudo{padding-top:calc(78px + env(safe-area-inset-top))}
+.topo-mfit{margin:-14px calc(-1*clamp(14px,3vw,32px)) 0;border-radius:0 0 26px 26px;
+  padding:4px clamp(18px,3vw,32px) 46px}
+.topo-mfit .atalhos-simples{margin-top:6px}
+.faixa-offline+.bento .topo-mfit{margin-top:-14px;padding-top:4px}
+@media print{.caixa-azul-fixa{display:none!important}.conteudo{padding-top:28px}
+  .topo-mfit{margin:0;padding:0;border-radius:0}}
+/* ---------- botao de upload no tema do site (2026-12-30) ----------
+   Jackson: "Botao de upload no tema do site". Pilula branca com
+   contorno azul da logo; com arquivo escolhido vira azul (degrade
+   so tons de azul) e mostra o nome curto. Input nativo cobre o
+   botao invisivel: clique, teclado e leitor de tela funcionam,
+   camera/galeria do aparelho intactas. Sem sombra. */
+.upload-tema{position:relative;display:block}
+.upload-tema input[type="file"]{position:absolute;inset:0;width:100%;height:100%;
+  opacity:0;cursor:pointer;margin:0;padding:0}
+.btn-upload{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;
+  min-height:52px;padding:12px 18px;border-radius:999px;background:#fff;
+  border:1.5px solid var(--azul-border);color:var(--logo-azul);
+  font-weight:800;font-size:15px;text-align:center;box-shadow:none;
+  transition:transform .18s var(--mola),background .15s,border-color .15s}
+.btn-upload svg{width:21px;height:21px;flex:none}
+.upload-tema:active .btn-upload{transform:scale(.98)}
+@media(hover:hover){.upload-tema:hover .btn-upload{border-color:var(--logo-azul);background:var(--azul-soft)}}
+.upload-tema input[type="file"]:focus-visible~.btn-upload{outline:3px solid var(--logo-azul);outline-offset:2px}
+.upload-tema.com-arquivo .btn-upload{background:linear-gradient(135deg,var(--logo-azul-vivo),var(--logo-azul));
+  border-color:transparent;color:#fff}
+.upload-nome{display:none;margin-top:6px;font-size:13px;font-weight:600;
+  color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.upload-tema.com-arquivo .upload-nome{display:block}
+.upload-tema input[type="file"]:disabled{cursor:not-allowed}
+.upload-tema.desabilitado{opacity:.55;pointer-events:none}
 </style>
 </head>
 <body>
@@ -1265,6 +1322,7 @@ const ICONES={
   copiar:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
   telefone:'<path d="M5 4h4l1.5 4.5L8 10a12 12 0 0 0 6 6l1.5-2.5L20 15v4a1.5 1.5 0 0 1-1.6 1.5C10 20 4 14 3.5 5.6A1.5 1.5 0 0 1 5 4z"/>',
   nuvemOff:'<path d="M6.5 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 5.6 8.6"/><path d="M3 3l18 18"/>',
+  upload:'<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>',
   pontos:'<circle cx="12" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none"/>'
 };
 const icone=n=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONES[n]||ICONES.painel)+"</svg>";
@@ -1788,6 +1846,26 @@ async function salvaNutricao(aluno,data,patch){const atual=nutricaoDoDia(aluno,d
 
 /* ---------- componentes de interface ---------- */
 function campo(rotulo,inner,ajuda){return'<label class="f"><span>'+esc(rotulo)+"</span>"+inner+(ajuda?'<span class="tiny dim" style="display:block;margin-top:4px;font-weight:500">'+esc(ajuda)+"</span>":"")+"</label>";}
+/* upload no tema do site: botao pilula azul/branco com icone; o input
+   nativo fica invisivel sobre o botao (clique/teclado/leitor de tela).
+   Tipos, limites, compressao e destino nao mudam. */
+function campoUpload(rotulo,nome,accept,texto,op){op=op||{};
+  return '<label class="f"><span>'+esc(rotulo)+'</span><span class="upload-tema">'
+    +'<input type="file" name="'+esc(nome)+'" accept="'+esc(accept)+'"'
+    +(op.required?" required":"")+' aria-label="'+esc(op.aria||rotulo)+'">'
+    +'<span class="btn-upload">'+icone(op.icone||"upload")
+    +'<span class="upload-texto" data-texto-original="'+esc(texto)+'">'+esc(texto)+'</span></span>'
+    +'<span class="upload-nome" aria-live="polite"></span></span></label>';}
+document.addEventListener("change",e=>{
+  const input=e.target;
+  if(!input||input.type!=="file"||!input.closest||!input.closest(".upload-tema"))return;
+  const caixa=input.closest(".upload-tema"),arquivo=input.files&&input.files[0];
+  const nomeEl=caixa.querySelector(".upload-nome"),textoEl=caixa.querySelector(".upload-texto");
+  caixa.classList.toggle("com-arquivo",!!arquivo);
+  if(nomeEl)nomeEl.textContent=arquivo?arquivo.name:"";
+  if(textoEl)textoEl.textContent=arquivo
+    ?(textoEl.dataset.textoOriginal.indexOf("foto")>=0?"Trocar foto":"Trocar arquivo")
+    :textoEl.dataset.textoOriginal;});
 function entrada(nome,rotulo,attrs){return campo(rotulo,'<input class="input" name="'+nome+'" aria-label="'+esc(rotulo)+'" aria-describedby="err-'+nome+'" '+(attrs||"")+'><span class="field-err" id="err-'+nome+'"></span>');}
 function vazio(titulo,texto){return'<div class="empty"><b>'+esc(titulo)+"</b>"+esc(texto)+"</div>";}
 
@@ -1834,8 +1912,12 @@ function abreModal(titulo,html,aoEnviar){const raiz=$("#modal-root");modalFocoAn
     if(form)form.onsubmit=async e=>{e.preventDefault();const btn=form.querySelector('button[type="submit"]');
       if(btn&&btn.disabled)return;
       if(btn){btn.disabled=true;btn.setAttribute("aria-busy","true");btn.dataset.texto=btn.textContent;btn.textContent="Salvando…";}
+      form.querySelectorAll('.upload-tema input[type="file"]').forEach(i=>{i.disabled=true;
+        const c=i.closest(".upload-tema");if(c)c.classList.add("desabilitado");});
       try{await aoEnviar(new FormData(form),form);}
       catch(err){const caixa=form.querySelector(".form-err");if(caixa){caixa.textContent=erroAmigavel(err);caixa.scrollIntoView({block:"center",behavior:"smooth"});}else aviso(erroAmigavel(err));
+        form.querySelectorAll('.upload-tema input[type="file"]').forEach(i=>{i.disabled=false;
+          const c=i.closest(".upload-tema");if(c)c.classList.remove("desabilitado");});
         if(btn){btn.disabled=false;btn.removeAttribute("aria-busy");btn.textContent=btn.dataset.texto||"Salvar";}}};}
   return fundo;}
 function escFechaModal(e){if(e.key==="Escape"){fechaModal();return;}
@@ -2051,11 +2133,23 @@ function botaoAbaEquipe(a){const naoLidasChat=a[0]==="chat"?naoLidas("equipe",eh
 /* Sair na mesma linha do usuario, lado direito (sem topo/logo/menu superior) */
 function botaoSairUsuario(){
   return'<button type="button" class="btn-sair-usuario" data-sair aria-label="Sair" title="Sair">'+icone("sair")+"</button>";}
+/* caixa azul FIXA no topo em toda tela logada (Jackson 2026-12-30):
+   linha do usuario compacta, cantos superiores retos, 100% laterais */
+function htmlCaixaAzulEquipe(){
+  return'<header class="caixa-azul-fixa"><div class="perfil-linha">'
+    +'<span class="avatar-wrap"><span data-avatar-usuario="'+esc(eu().uid)+'">'+avatarHtml(eu().nome)+"</span>"+htmlSeloOffline()+"</span>"
+    +'<div class="quem"><b>'+esc(eu().nome)+"</b>"+(ehAdmin()?'<button type="button" class="btn-editar-perfil" data-editar-perfil>Editar Perfil</button>':"<small>Personal</small>")+"</div>"
+    +botaoSairUsuario()+"</div></header>";}
+function htmlCaixaAzulAluno(aluno){
+  return'<header class="caixa-azul-fixa aluno"><div class="perfil-linha">'
+    +'<span class="avatar-wrap">'+avatarHtml(aluno.nome)+htmlSeloOffline()+"</span>"
+    +'<div class="quem"><b>'+esc(aluno.nome)+'</b><button type="button" class="btn-editar-perfil" data-aba-aluno="perfil">Editar Perfil</button></div>'
+    +botaoSairUsuario()+"</div></header>";}
 function ligaAvataresUsuario(){
   $$("[data-avatar-usuario]").forEach(async el=>{const u=S.usuarios.find(x=>x.uid===el.dataset.avatarUsuario);
     if(u&&u.fotoImagemId){const url=await carregaImagem(u.fotoImagemId);if(url)el.innerHTML=avatarHtml(u.nome,url);}});}
 function htmlEquipe(corpo){
-  const topo="";
+  const topo=htmlCaixaAzulEquipe();
   const itemInf=(aba,rotulo,ic)=>{const nl=aba==="chat"?(ehAdmin()?naoLidas("equipe"):S.chat.filter(m=>m.naoLidaPara==="equipe"&&m.responsavelUid===eu().uid).length):0;
     return'<button type="button" data-aba="'+aba+'" class="'+(S.aba===aba?"on":"")+'" aria-label="'+rotulo+'"'+(S.aba===aba?' aria-current="page"':"")+'>'+icone(ic)+"<span>"+rotulo+"</span>"
       +(nl?'<span class="ponto" aria-label="'+nl+' mensagens não lidas">'+nl+"</span>":"")+"</button>";};
@@ -2105,8 +2199,6 @@ function htmlPainel(){const mes=hojeStr().slice(0,7);
     +'<button type="button" class="btn-ficha" data-ver-aluno="'+a.id+'" aria-label="Ver ficha de '+esc(a.nome)+'">Ver ficha '+icone("seta")+'</button></div></div>';
   return'<div class="bento">'
     +'<section class="card topo-mfit cel-12">'
-    +'<div class="perfil-linha"><span class="avatar-wrap"><span data-avatar-usuario="'+esc(eu().uid)+'">'+avatarHtml(eu().nome)+"</span>"+htmlSeloOffline()+"</span>"
-    +'<div class="quem"><b>'+esc(eu().nome)+"</b>"+(ehAdmin()?'<button type="button" class="btn-editar-perfil" data-editar-perfil>Editar Perfil</button>':"<small>Personal · "+resumoDia+"</small>")+"</div>"+botaoSairUsuario()+"</div>"
     +'<nav class="atalhos-simples" aria-label="Atalhos principais">'
     +atalhoCirc("alunos","Alunos","alunos",0,"")
     +atalhoCirc("agenda","Agenda","calendario",agHoje.length,"")
@@ -2467,7 +2559,7 @@ function modalAvaliacao(aluno,existente){const d=existente?parseJson(existente.d
     +campo("Observação neuromotora",'<textarea class="input" name="neuroObs" aria-label="Observação neuromotora" rows="2" maxlength="500">'+esc(d.neuroObs||"")+"</textarea>")
     +campo("Observações",'<textarea class="input" name="observacoes" aria-label="Observações" rows="2" maxlength="1000">'+esc(d.observacoes||"")+"</textarea>")
     +"<h3>Fotos de evolução (opcional)</h3>"+'<div class="grid g2">'
-    +SLOTS_FOTO.map(s=>campo(s[1],'<input class="input" type="file" accept="image/jpeg,image/png,image/webp" name="foto_'+s[0]+'" aria-label="Foto '+esc(s[1])+'">')).join("")+"</div>"
+    +SLOTS_FOTO.map(s=>campoUpload(s[1],"foto_"+s[0],"image/jpeg,image/png,image/webp","Enviar foto",{aria:"Foto "+s[1],icone:"foto"})).join("")+"</div>"
     +'<label class="checkrow"><input type="checkbox" class="check" name="photosAuthorized" '+(d.photosAuthorized?"checked":"")+"> Aluno autorizou as fotos para acompanhamento</label>"
     +'<p class="err form-err" role="alert"></p><button class="btn block" type="submit">'+icone("check")+" Salvar avaliação e calcular</button></form>",
   async(fd,form)=>{const peso=numero(fd.get("weightKg")),altura=numero(fd.get("heightCm"));
@@ -2560,7 +2652,7 @@ function ligaPersonais(){
       try{await db.collection("usuarios").doc(u.uid).update({ativo:u.ativo===false,atualizadoEm:agora()});
         aviso(u.ativo===false?"Personal ativado.":"Personal desativado (não entra mais).");renderiza();}catch(e){aviso(erroAmigavel(e));}});});
   $$("[data-foto-personal]").forEach(b=>b.onclick=()=>{const u=S.usuarios.find(x=>x.uid===b.dataset.fotoPersonal);
-    abreModal("Foto — "+u.nome,'<form class="grid">'+campo("Foto (JPG, PNG ou WebP)",'<input class="input" type="file" name="foto" accept="image/jpeg,image/png,image/webp" required aria-label="Foto">')
+    abreModal("Foto — "+u.nome,'<form class="grid">'+campoUpload("Foto (JPG, PNG ou WebP)","foto","image/jpeg,image/png,image/webp","Enviar foto",{required:true,aria:"Foto",icone:"foto"})
       +'<p class="err form-err"></p><button class="btn block" type="submit">Salvar foto</button></form>',
     async(fd,form)=>{const arquivo=form.querySelector('[name="foto"]').files[0];if(!arquivo)throw new Error("Escolha uma foto.");
       const b64=await comprimeFoto(arquivo,500);const iid="avatar-"+u.uid;delete cacheImagens[iid];
@@ -3009,7 +3101,7 @@ function htmlArquivos(aluno,podeEnviar,ehAluno){
 function ligaArquivos(aluno,ehAluno){
   const novo=$("#btn-novo-arquivo");
   if(novo)novo.onclick=()=>abreModal("Enviar arquivo",'<form class="grid">'
-    +campo("Arquivo (PDF até 500 KB ou foto)",'<input class="input" type="file" name="arquivo" accept="application/pdf,image/jpeg,image/png,image/webp" required aria-label="Arquivo">')
+    +campoUpload("Arquivo (PDF até 500 KB ou foto)","arquivo","application/pdf,image/jpeg,image/png,image/webp","Escolher arquivo",{required:true,aria:"Arquivo",icone:"upload"})
     +entrada("descricao","Descrição (opcional)",'maxlength="300" placeholder="Ex.: exame de sangue, atestado, foto de evolução"')
     +'<p class="tiny dim">Não envie senha nem documento que não seja do acompanhamento do treino.</p>'
     +'<p class="err form-err" role="alert"></p><button class="btn block" type="submit">'+icone("check")+' Enviar arquivo</button></form>',
@@ -3335,7 +3427,7 @@ function htmlAluno(aluno,corpo){
   const botaoAba=a=>{const nl=a[0]==="chat"?naoLidas("aluno",aluno.id):0;
     return'<button type="button" data-aba-aluno="'+a[0]+'" class="'+(S.abaAluno===a[0]&&!S.subAluno?"on":"")+'" aria-label="'+a[1]+'"'+(S.abaAluno===a[0]&&!S.subAluno?' aria-current="page"':"")+'>'+icone(a[2])+'<span class="rotulo">'+a[1]+"</span>"
       +(nl?'<span class="ponto" aria-label="'+nl+' mensagens não lidas">'+nl+"</span>":"")+"</button>";};
-  const topo="";
+  const topo=htmlCaixaAzulAluno(aluno);
   const itemInf=(aba,rotulo,ic)=>{const nl=aba==="chat"?naoLidas("aluno",aluno.id):0;
     return'<button type="button" data-aba-aluno="'+aba+'" class="'+(S.abaAluno===aba&&!S.subAluno?"on":"")+'" aria-label="'+rotulo+'"'+(S.abaAluno===aba&&!S.subAluno?' aria-current="page"':"")+'>'+icone(ic)+"<span>"+rotulo+"</span>"
       +(nl?'<span class="ponto" aria-label="'+nl+' mensagens não lidas">'+nl+"</span>":"")+"</button>";};
@@ -3380,8 +3472,6 @@ function htmlAlunoHome(aluno){const tw=treinoDoDia(aluno);
   const proximos=agendaDoAluno(aluno.id).filter(a=>a.data>=hoje&&a.status==="agendada").length;
   return'<div class="bento">'
     +'<section class="card topo-mfit cel-12">'
-    +'<div class="perfil-linha"><span class="avatar-wrap">'+avatarHtml(aluno.nome)+htmlSeloOffline()+"</span>"
-    +'<div class="quem"><b>'+esc(aluno.nome)+'</b><button type="button" class="btn-editar-perfil" data-aba-aluno="perfil">Editar Perfil</button></div>'+botaoSairUsuario()+'</div>'
     +'<nav class="atalhos-simples" aria-label="Atalhos principais">'
     +atalhoCircAluno("treinos","Treinos","halter",0,"")
     +atalhoCircAluno("chat","Chat","chat",nl,"")
