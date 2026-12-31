@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Nivel Hard Fit 2026-12-31-header-100-laterais: Jackson pediu que a barra da logo se encaixe 100% das laterais e o botao Sair um pouco menor dentro da barra do topo, no lado direito. So o header: faixa da logo de ponta a ponta (sem margem lateral, celular e computador), logo inteira sem distorcer, faixa diagonal/varredura laranja/linha inferior mantidas; Sair 52px -> 44px (toque confortavel) alinhado ao centro da barra, a direita. Atalhos que escondem ao rolar, menu inferior, telas, regras e dados intactos. -->
 <!-- Nivel Hard Fit 2026-12-30-nivel-hard-fit (LOCAL, nao publicado): Jackson mandou duas logos novas e disse "Mudo o nome do apk nivelHardfit" — sistema renomeado persoNivel -> Nivel Hard Fit (Treino & Evolucao) em titulo/login/abertura/manifest/LGPD/WhatsApp/relatorio/Configuracoes; logo padrao embutida = logo larga nova, simbolo/favicon = logo quadrada nova; link/banco/logins/chaves personaldo-*/regras intactos; logo salva em imagens/logo precisa ser trocada em Configuracoes -> Logo pela larga nova. Base botao-descanso local. -->
 <!-- persoNivel 2026-12-30-botao-descanso (LOCAL, nao publicado): correcao do relato do Jackson "Nao funcionou, nao apareceu nenhum botao de descanso com o tempo estabelecido do treino" — causa: o botao so nascia se o exercicio tivesse o campo rest preenchido (plano antigo/em branco/0 ficava sem botao e marcar serie tambem nao abria) e na visao da equipe (Ver treino) nao havia botao nenhum. Agora todo exercicio mostra botao visivel "Descanso M:SS" com o tempo estabelecido (aceita 90, 90s, 1:30, 1min30s) ou o padrao 1:00 quando nao ha tempo salvo, na execucao do aluno e no Ver treino da equipe; tocar abre a caixa de dialogo e marcar serie/exercicio feito abre com o mesmo tempo. Editor mostra o padrao em plano antigo e salva o tempo normalizado. Base descanso-dialogo local. Regras/dados/logo salva intactos -->
 <!-- persoNivel 2026-12-30-descanso-dialogo (LOCAL, nao publicado): Jackson "Colocar tempo de descanso em caixa de dialogo" — ao iniciar o descanso (botao Descanso do exercicio ou ao marcar serie/exercicio feito, usando o tempo ja configurado no exercicio), abre caixa de dialogo por cima da tela com contagem regressiva grande, anel de progresso, nome do exercicio/proxima serie, botoes grandes -15s/Pausar/+15s, Pular descanso e Minimizar. Minimizar/tocar fora nao cancela: o timer continua no indicador fixo da tela e reabre tocando nele. Ao terminar: vibracao + bip curto + aviso, caixa mostra "Descanso concluido" com Continuar (fecha sozinha em 6s se ninguem tocar). Contagem por relogio (nao atrasa com a tela ocupada). Base menu-esconde local. Funcoes/regras/dados/logo salva intactos -->
@@ -1765,6 +1766,34 @@ td .btn-descanso-ex{margin-top:6px}
 @media(prefers-reduced-motion:reduce){.descanso-caixa{animation:none}
   .descanso-anel .progresso{transition:none}}
 @media print{.descanso-fundo{display:none!important}}
+
+/* ---------- header 100% laterais + Sair menor (2026-12-31) ----------
+   Jackson: "que a barra da logo se encaixe 100% das laterais e o
+   botao de sair um pouco menor dentro da barra do topo no lado
+   direito". A linha da logo perde o respiro lateral do header e o
+   limite de largura: a faixa (diagonal cinza + varredura laranja +
+   linha inferior) encosta nas duas bordas da tela, celular e
+   computador, sem vao. A logo segue inteira, sem distorcer, com
+   respiro interno a esquerda; o Sair encolhe de 52px para 44px
+   (toque confortavel), dentro da barra, a direita e alinhado ao
+   centro vertical da logo. Atalhos abaixo mantem o respiro lateral
+   de antes e seguem escondendo atras do topo ao rolar. */
+.caixa-azul-fixa{padding-left:0;padding-right:0}
+.caixa-azul-fixa .topo-logo-linha,.caixa-azul-fixa.aluno .topo-logo-linha{
+  max-width:none;width:100%;margin:0;gap:8px;
+  background:linear-gradient(105deg,#EEF1F6 0%,#F6F8FB 58%,#FFFFFF 100%)}
+.logo-topo{border-radius:0;background:transparent;
+  padding:4px 4px 4px clamp(12px,3vw,28px)}
+.logo-topo img{max-width:min(96vw,570px,calc(100vw - 92px))}
+.caixa-azul-fixa .btn-sair-usuario{width:44px;height:44px;min-width:44px;min-height:44px;
+  margin-right:12px;border-radius:14px;align-self:center}
+.caixa-azul-fixa .btn-sair-usuario svg{width:20px;height:20px}
+.caixa-azul-fixa .atalhos-fixos{padding-left:clamp(16px,3vw,32px);
+  padding-right:clamp(16px,3vw,32px)}
+@media(max-width:380px){
+  .logo-topo img{max-width:min(90vw,calc(100vw - 92px))}
+  .caixa-azul-fixa .btn-sair-usuario{margin-right:10px}}
+@media print{.caixa-azul-fixa{display:none!important}}
 </style>
 </head>
 <body>
