@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Nivel Hard Fit 2026-12-31-topo-menos-50px: Jackson pediu "Reduzir altura do topo em 50px" apos a versao sombra-topo. So o header: area da logo 50px mais baixa (desktop logo 84->44px, caixa da logo 96->52px, respiro inferior da linha 14->8px; celular ate 380px logo 72->36px, caixa 80->44px, respiro inferior 14->4px e respiro superior do topo 10->6px), logo inteira sem distorcer e mix-blend mantido, Sair segue 44px a direita dentro do topo, sombra inferior e atalhos que escondem ao rolar intactos. O respiro do conteudo e medido da altura real do topo (ajustaRespiroTopo), entao o conteudo sobe junto sem vao nem sobreposicao. Menu inferior, telas, regras e dados intactos. -->
 <!-- Nivel Hard Fit 2026-12-31-sombra-topo: Jackson pediu "Sombrear a parte inferior do topo" apos a versao topo-sem-fundo. So o header: sombra suave na borda inferior do topo fixo, de ponta a ponta, separando logo/Sair (e atalhos, quando visiveis) do conteudo ao rolar; sem faixa, diagonal, linha laranja nem fundo branco de volta. Logo, Sair, atalhos que escondem ao rolar, menu inferior, telas, regras e dados intactos. -->
 <!-- Nivel Hard Fit 2026-12-31-topo-sem-fundo: Jackson pediu "Remover fundo do topo, deixar apenas a logo e o botao sair" logo apos a versao header-100-laterais. So o header: sai faixa branca, diagonal cinza, varredura laranja (svg faixa-curva), linha laranja inferior e sombra; fica logo inteira no mesmo tamanho/posicao e Sair menor a direita. O topo fixo usa a MESMA cor de fundo da pagina (#F3F5F9), sem faixa nem desenho, para o conteudo/atalhos nao vazarem atras da logo ao rolar; a logo (JPEG de fundo branco) usa mix-blend-mode:multiply para o branco sumir sobre o fundo claro sem distorcer. Atalhos, menu inferior, telas, regras e dados intactos. -->
 <!-- Nivel Hard Fit 2026-12-31-header-100-laterais: Jackson pediu que a barra da logo se encaixe 100% das laterais e o botao Sair um pouco menor dentro da barra do topo, no lado direito. So o header: faixa da logo de ponta a ponta (sem margem lateral, celular e computador), logo inteira sem distorcer, faixa diagonal/varredura laranja/linha inferior mantidas; Sair 52px -> 44px (toque confortavel) alinhado ao centro da barra, a direita. Atalhos que escondem ao rolar, menu inferior, telas, regras e dados intactos. -->
@@ -1836,6 +1837,32 @@ td .btn-descanso-ex{margin-top:6px}
 .caixa-azul-fixa{box-shadow:0 10px 18px -12px rgba(15,23,42,.28),
   0 2px 6px -2px rgba(15,23,42,.12)}
 @media print{.caixa-azul-fixa{box-shadow:none!important}}
+
+/* ---------- topo 50px mais baixo (2026-12-31) ----------
+   Jackson: "Reduzir altura do topo em 50px". A reducao sai
+   inteira da area da logo, sem tocar nos atalhos:
+   desktop: logo 84->44px, caixa da logo 96->52px (-44) e
+   respiro inferior da linha 14->8px (-6) = -50px.
+   celular ate 380px: logo 72->36px, caixa 80->44px (-36),
+   respiro inferior 14->4px (-10) e respiro superior do topo
+   10->6px (-4) = -50px, sem deixar a logo ilegivel.
+   Logo inteira, sem distorcer (object-fit/max-width de antes,
+   mix-blend multiply mantido); Sair segue 44x44px a direita,
+   dentro do topo e alinhado ao centro da logo (toque >=40px).
+   Sombra inferior e atalhos que escondem atras do topo ao
+   rolar intactos. O respiro do conteudo e medido da altura
+   real do header (ajustaRespiroTopo: offsetHeight + 14px),
+   entao o conteudo sobe os mesmos 50px junto, sem vao de
+   sobra nem sobreposicao. */
+.topo-logo-linha{padding-bottom:8px}
+.logo-topo{height:52px}
+.logo-topo img{height:44px}
+@media(max-width:380px){
+  .caixa-azul-fixa{padding-top:calc(6px + env(safe-area-inset-top))}
+  .topo-logo-linha{padding-bottom:4px}
+  .logo-topo{height:44px}
+  .logo-topo img{height:36px}}
+@media print{.caixa-azul-fixa{display:none!important}}
 </style>
 </head>
 <body>
