@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Nivel Hard Fit 2026-12-31-sombra-topo: Jackson pediu "Sombrear a parte inferior do topo" apos a versao topo-sem-fundo. So o header: sombra suave na borda inferior do topo fixo, de ponta a ponta, separando logo/Sair (e atalhos, quando visiveis) do conteudo ao rolar; sem faixa, diagonal, linha laranja nem fundo branco de volta. Logo, Sair, atalhos que escondem ao rolar, menu inferior, telas, regras e dados intactos. -->
 <!-- Nivel Hard Fit 2026-12-31-topo-sem-fundo: Jackson pediu "Remover fundo do topo, deixar apenas a logo e o botao sair" logo apos a versao header-100-laterais. So o header: sai faixa branca, diagonal cinza, varredura laranja (svg faixa-curva), linha laranja inferior e sombra; fica logo inteira no mesmo tamanho/posicao e Sair menor a direita. O topo fixo usa a MESMA cor de fundo da pagina (#F3F5F9), sem faixa nem desenho, para o conteudo/atalhos nao vazarem atras da logo ao rolar; a logo (JPEG de fundo branco) usa mix-blend-mode:multiply para o branco sumir sobre o fundo claro sem distorcer. Atalhos, menu inferior, telas, regras e dados intactos. -->
 <!-- Nivel Hard Fit 2026-12-31-header-100-laterais: Jackson pediu que a barra da logo se encaixe 100% das laterais e o botao Sair um pouco menor dentro da barra do topo, no lado direito. So o header: faixa da logo de ponta a ponta (sem margem lateral, celular e computador), logo inteira sem distorcer, faixa diagonal/varredura laranja/linha inferior mantidas; Sair 52px -> 44px (toque confortavel) alinhado ao centro da barra, a direita. Atalhos que escondem ao rolar, menu inferior, telas, regras e dados intactos. -->
 <!-- Nivel Hard Fit 2026-12-30-nivel-hard-fit (LOCAL, nao publicado): Jackson mandou duas logos novas e disse "Mudo o nome do apk nivelHardfit" — sistema renomeado persoNivel -> Nivel Hard Fit (Treino & Evolucao) em titulo/login/abertura/manifest/LGPD/WhatsApp/relatorio/Configuracoes; logo padrao embutida = logo larga nova, simbolo/favicon = logo quadrada nova; link/banco/logins/chaves personaldo-*/regras intactos; logo salva em imagens/logo precisa ser trocada em Configuracoes -> Logo pela larga nova. Base botao-descanso local. -->
@@ -1821,6 +1822,20 @@ td .btn-descanso-ex{margin-top:6px}
 .logo-topo .faixa-curva{display:none}
 .logo-topo img{mix-blend-mode:multiply}
 @media print{.caixa-azul-fixa{display:none!important}}
+
+/* ---------- sombra na parte inferior do topo (2026-12-31) ----------
+   Jackson: "Sombrear a parte inferior do topo". Sombra suave so
+   na borda de baixo do header fixo, de ponta a ponta (100% das
+   laterais), separando o topo do conteudo ao rolar -- sem voltar
+   faixa, diagonal, linha laranja nem fundo branco: continua so
+   logo + Sair sobre a cor da pagina. A sombra e do header inteiro
+   (logo + atalhos): com os atalhos visiveis ela fica abaixo deles;
+   quando eles escondem atras do topo ao rolar, a sombra sobe junto
+   e fica logo abaixo da logo/Sair, e os atalhos passam por baixo
+   dela sem corte baguncado (header fixo, z-index acima do conteudo). */
+.caixa-azul-fixa{box-shadow:0 10px 18px -12px rgba(15,23,42,.28),
+  0 2px 6px -2px rgba(15,23,42,.12)}
+@media print{.caixa-azul-fixa{box-shadow:none!important}}
 </style>
 </head>
 <body>
