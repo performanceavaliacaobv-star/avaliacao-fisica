@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Nivel Hard Fit 2026-12-31-exercicio-peso-tempo: Jackson pediu "Ao cadastrar exercicio opcao de cadastrar peso ou tempo, se tempo colocar um contador no exercicio do aluno com o tempo estabelecido". Editor do treino (e treino extra) ganha seletor Peso/Tempo por exercicio: Peso mantem o campo Carga kg (loadKg) de sempre; Tempo troca Reps/Carga pelo campo Tempo (aceita 40s, 1:30, 8min; normaliza para segundos em tempoSeg, padrao 40s ao trocar). Modelo: campos novos tipo ("peso"|"tempo"; ausente = peso, exercicio antigo intacto) e tempoSeg dentro do exercicio no dadosJson do plano — sem regra nova do Firestore (regras nao validam dentro do JSON). Execucao do aluno: exercicio Tempo mostra botao "Tempo M:SS" que abre contador em caixa de dialogo no padrao do descanso (contagem grande, anel, Pausar/Continuar, Reiniciar, Minimizar sem cancelar com indicador fixo); ao zerar bip+vibracao+"Tempo concluido" com opcao Marcar serie feita (marca a proxima serie, ou o exercicio, e ai sim abre o descanso como hoje; terminar o tempo sozinho nao abre descanso). Peso mostra a carga do plano no subtitulo e no campo Carga usada. Equipe (Ver treino/ficha): selo Tempo/peso legivel e botao do contador. Login/regras/outros modulos intactos. -->
 <!-- Nivel Hard Fit 2026-12-31-topo-menos-50px: Jackson pediu "Reduzir altura do topo em 50px" apos a versao sombra-topo. So o header: area da logo 50px mais baixa (desktop logo 84->44px, caixa da logo 96->52px, respiro inferior da linha 14->8px; celular ate 380px logo 72->36px, caixa 80->44px, respiro inferior 14->4px e respiro superior do topo 10->6px), logo inteira sem distorcer e mix-blend mantido, Sair segue 44px a direita dentro do topo, sombra inferior e atalhos que escondem ao rolar intactos. O respiro do conteudo e medido da altura real do topo (ajustaRespiroTopo), entao o conteudo sobe junto sem vao nem sobreposicao. Menu inferior, telas, regras e dados intactos. -->
 <!-- Nivel Hard Fit 2026-12-31-sombra-topo: Jackson pediu "Sombrear a parte inferior do topo" apos a versao topo-sem-fundo. So o header: sombra suave na borda inferior do topo fixo, de ponta a ponta, separando logo/Sair (e atalhos, quando visiveis) do conteudo ao rolar; sem faixa, diagonal, linha laranja nem fundo branco de volta. Logo, Sair, atalhos que escondem ao rolar, menu inferior, telas, regras e dados intactos. -->
 <!-- Nivel Hard Fit 2026-12-31-topo-sem-fundo: Jackson pediu "Remover fundo do topo, deixar apenas a logo e o botao sair" logo apos a versao header-100-laterais. So o header: sai faixa branca, diagonal cinza, varredura laranja (svg faixa-curva), linha laranja inferior e sombra; fica logo inteira no mesmo tamanho/posicao e Sair menor a direita. O topo fixo usa a MESMA cor de fundo da pagina (#F3F5F9), sem faixa nem desenho, para o conteudo/atalhos nao vazarem atras da logo ao rolar; a logo (JPEG de fundo branco) usa mix-blend-mode:multiply para o branco sumir sobre o fundo claro sem distorcer. Atalhos, menu inferior, telas, regras e dados intactos. -->
@@ -1863,6 +1864,28 @@ td .btn-descanso-ex{margin-top:6px}
   .logo-topo{height:44px}
   .logo-topo img{height:36px}}
 @media print{.caixa-azul-fixa{display:none!important}}
+
+/* ---------- exercicio peso ou tempo (2026-12-31) ---------- */
+.tipo-ex-toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.tipo-ex-toggle button{min-height:48px;border-radius:var(--pilula);border:1.5px solid var(--border-subtle);
+  background:var(--bg-surface);color:var(--text-secondary);font-weight:800;font-size:14px;cursor:pointer;
+  transition:transform .18s var(--mola),background .15s,color .15s,border-color .15s}
+.tipo-ex-toggle button:active{transform:scale(.97)}
+.tipo-ex-toggle button.on{background:linear-gradient(135deg,var(--logo-azul-vivo),var(--logo-azul));
+  border-color:transparent;color:var(--sobre-azul)}
+.btn-tempo-ex{min-height:52px;white-space:nowrap}
+td .btn-tempo-ex{margin-top:6px}
+#timers-fixos{position:sticky;bottom:calc(96px + env(safe-area-inset-bottom));z-index:55;display:grid;gap:10px}
+#timers-fixos .timer-fixo{position:static}
+#tempo-box.timer-fixo{background:var(--bg-surface-elevated);border:1.5px solid var(--accent);
+  border-radius:var(--radius-card);box-shadow:none}
+#tempo-box .timer-numero{font-size:32px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#tempo-box .timer-abrir{width:100%;min-height:52px;display:flex;align-items:center;
+  justify-content:space-between;gap:10px;background:none;border:0;padding:0;
+  color:inherit;font:inherit;cursor:pointer;text-align:left}
+#tempo-box .timer-abrir .timer-numero{font-size:26px}
+#tempo-box .timer-dica{font-size:12.5px;font-weight:700;color:var(--text-secondary)}
+@media print{#timers-fixos{display:none!important}}
 </style>
 </head>
 <body>
@@ -2042,14 +2065,31 @@ const numeroOuNulo=v=>{const n=parseFloat(String(v==null?"":v).replace(",","."))
    "1:30", "1min30s"; sem tempo salvo (vazio/0/ausente) vale o padrao
    de 60s — o botao de descanso nunca some (relato do Jackson 2026-12-30) */
 const DESCANSO_PADRAO_SEG=60;
-function descansoDoExercicio(e){const bruto=e&&e.rest!=null?String(e.rest).trim():"";let seg=0;
+/* aceita 90, "90", "90s", "1:30", "8min", "1min30s" -> segundos (0 se vazio) */
+function tempoParaSegundos(bruto){bruto=bruto==null?"":String(bruto).trim();let seg=0;
   if(/^\d+:\d{1,2}$/.test(bruto)){const partes=bruto.split(":");seg=Number(partes[0])*60+Number(partes[1]);}
   else{const m=bruto.match(/(\d+(?:[.,]\d+)?)\s*(min|m)?/i);
     if(m){seg=numero(m[1]);if(m[2]){seg*=60;const resto=bruto.match(/(\d+)\s*s/i);if(resto)seg+=Number(resto[1]);}}}
-  seg=Math.round(seg);return seg>0?Math.min(seg,3600):DESCANSO_PADRAO_SEG;}
+  seg=Math.round(seg);return seg>0?Math.min(seg,3600):0;}
+function descansoDoExercicio(e){const seg=tempoParaSegundos(e&&e.rest);
+  return seg>0?seg:DESCANSO_PADRAO_SEG;}
 const fmtDescanso=seg=>Math.floor(seg/60)+":"+String(seg%60).padStart(2,"0");
 function botaoDescansoHtml(e){const seg=descansoDoExercicio(e);
   return '<button type="button" class="btn ghost small btn-descanso-ex" data-descanso="'+seg+'" data-descanso-nome="'+esc(e&&e.name||"")+'" aria-label="Iniciar descanso de '+fmtDescanso(seg)+' de '+esc(e&&e.name||"exercício")+'">'+icone("relogio")+" Descanso "+fmtDescanso(seg)+"</button>";}
+/* exercicio por peso ou por tempo (2026-12-31): tipo ausente = peso
+   (exercicio antigo intacto); tempoSeg guarda o tempo estabelecido */
+const TEMPO_PADRAO_SEG=40;
+const tipoExercicio=e=>e&&e.tipo==="tempo"?"tempo":"peso";
+function tempoDoExercicio(e){const seg=tempoParaSegundos(e&&e.tempoSeg);
+  return seg>0?seg:TEMPO_PADRAO_SEG;}
+function botaoTempoHtml(e,idx){const seg=tempoDoExercicio(e);
+  return '<button type="button" class="btn soft small btn-tempo-ex" data-tempo-ex="'+seg+'"'
+    +(idx!=null?' data-tempo-idx="'+idx+'"':"")
+    +' data-tempo-nome="'+esc(e&&e.name||"")+'" aria-label="Iniciar contador de '+fmtDescanso(seg)+' de '+esc(e&&e.name||"exercício")+'">'
+    +icone("relogio")+" Tempo "+fmtDescanso(seg)+"</button>";}
+function toggleTipoExHtml(tipo,attrs){return '<div class="tipo-ex-toggle" role="group" aria-label="Tipo do exercício: peso ou tempo">'
+  +'<button type="button" class="'+(tipo!=="tempo"?"on":"")+'" aria-pressed="'+(tipo!=="tempo")+'" '+attrs+' data-tipo-valor="peso">Peso</button>'
+  +'<button type="button" class="'+(tipo==="tempo"?"on":"")+'" aria-pressed="'+(tipo==="tempo")+'" '+attrs+' data-tipo-valor="tempo">Tempo</button></div>';}
 const hojeStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
 const fmtData=s=>{if(!s)return"—";const p=String(s).slice(0,10).split("-");return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:String(s);};
 const fmtNum=(v,dec)=>v==null||!isFinite(v)?"—":Number(v).toLocaleString("pt-BR",{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0});
@@ -3558,7 +3598,7 @@ function geraRelatorio(aluno){const avs=avaliacoesDoAluno(aluno.id);const pd=dad
   const linhasAv=avs.map(a=>{const c=avaliacaoCalculada(aluno,a);
     return"<tr><td>"+fmtData(a.data)+"</td><td>"+(c.peso!=null?fmtNum(c.peso,1):"—")+"</td><td>"+(c.imc!=null?fmtNum(c.imc,1):"—")+"</td><td>"+(c.gordura!=null?fmtNum(c.gordura,1):"—")+"</td><td>"+(c.massaMagra!=null?fmtNum(c.massaMagra,1):"—")+"</td></tr>";}).join("");
   const treinos=(pd.dados.workouts||[]).map(t=>"<p><b>"+esc(t.name||"Treino")+(t.weekday!=null&&t.weekday!==""?" — "+SEMANA[t.weekday]:"")+"</b><br>"
-    +(t.exercises||[]).map(e=>esc(e.name)+" "+esc(e.sets||"")+"x"+esc(e.reps||"")+(e.loadKg?" · "+esc(e.loadKg)+" kg":"")).join(" · ")+"</p>").join("");
+    +(t.exercises||[]).map(e=>esc(e.name)+" "+esc(e.sets||"")+"x"+(tipoExercicio(e)==="tempo"?fmtDescanso(tempoDoExercicio(e))+" de tempo":esc(e.reps||"")+(e.loadKg?" · "+esc(e.loadKg)+" kg":""))).join(" · ")+"</p>").join("");
   const w=window.open("","_blank");if(!w){avisoErro("Permita pop-ups para gerar o relatório.");return;}
   w.document.write('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Relatório — '+esc(aluno.nome)+"</title>"
     +"<style>body{font-family:Arial,sans-serif;color:#10224D;margin:36px}h1{color:#002070;font-size:22px}h2{color:#1850E8;font-size:17px;margin-top:26px}"
@@ -3645,7 +3685,13 @@ function htmlTreinoEquipeAluno(aluno,meu){const pd=dadosPlano(aluno.id);const ws
     +(ws.length?'<div class="grid g2desk mt">'+ws.map((w,i)=>'<div class="card"><div class="spread"><b>'+esc(w.name||("Treino "+(i+1)))+"</b>"
         +(w.extra?selo("Extra "+fmtData(w.dataExtra),"laranja"):(w.weekday!=null&&w.weekday!==""?selo(SEMANA[w.weekday]):selo("Sem dia fixo")))+"</div>"
         +(w.focus?'<p class="small dim">'+esc(w.focus)+"</p>":"")
-        +'<table class="mt">'+(w.exercises||[]).map(e=>"<tr><td>"+esc(e.name)+'<br>'+botaoDescansoHtml(e)+'</td><td class="dim">'+esc(e.sets||"")+"x"+esc(e.reps||"")+(e.loadKg?" · "+esc(e.loadKg)+" kg":"")+" · descanso "+fmtDescanso(descansoDoExercicio(e))+"</td></tr>").join("")+"</table>"
+        +'<table class="mt">'+(w.exercises||[]).map(e=>"<tr><td>"+esc(e.name)
+          +(tipoExercicio(e)==="tempo"?' '+selo("Tempo "+fmtDescanso(tempoDoExercicio(e)),"laranja"):(e.loadKg?' '+selo(esc(e.loadKg)+" kg"):""))
+          +'<br>'+(tipoExercicio(e)==="tempo"?botaoTempoHtml(e)+" ":"")+botaoDescansoHtml(e)+'</td><td class="dim">'
+          +(tipoExercicio(e)==="tempo"
+            ?esc(e.sets||"")+"x"+fmtDescanso(tempoDoExercicio(e))+" de tempo"
+            :esc(e.sets||"")+"x"+esc(e.reps||"")+(e.loadKg?" · "+esc(e.loadKg)+" kg":""))
+          +" · descanso "+fmtDescanso(descansoDoExercicio(e))+"</td></tr>").join("")+"</table>"
         +(meu?'<button type="button" class="btn soft small mt" data-clonar-treino="'+i+'">'+icone("copiar")+' Clonar este treino</button>':"")
         +"</div>").join("")+"</div>"
       :'<div class="mt">'+vazio("Nenhum treino montado","Use o botão Editar treino para montar o plano do aluno.")+"</div>")
@@ -3660,6 +3706,8 @@ function htmlTreinoEquipeAluno(aluno,meu){const pd=dadosPlano(aluno.id);const ws
 function ligaTreinoEquipeAluno(aluno,raiz,voltarDialogo){const r=raiz||document;
   $$("[data-descanso]",r).forEach(b=>b.onclick=()=>iniciaDescanso(numero(b.dataset.descanso),
     b.dataset.descansoNome?"Descanso de "+b.dataset.descansoNome:""));
+  $$("[data-tempo-ex]",r).forEach(b=>b.onclick=()=>iniciaTempo(numero(b.dataset.tempoEx),
+    b.dataset.tempoNome||"",null));
   const abreSub=fn=>()=>{if(voltarDialogo)modalAoFechar=()=>modalVerTreino(aluno);fn();};
   const btn=$("#btn-editar-treino",r);if(btn)btn.onclick=abreSub(()=>modalEditorTreino(aluno));
   const per=$("#btn-periodizacao",r);if(per)per.onclick=abreSub(()=>modalPeriodizacao(aluno));
@@ -3711,10 +3759,13 @@ function modalEditorTreino(aluno,inicial){const pd=dadosPlano(aluno.id);
       +campo("Foco",'<input class="input" data-w="'+wi+'" data-k="focus" aria-label="Foco" value="'+esc(w.focus||"")+'" placeholder="Ex.: peito e tríceps">')
       +'<div class="grid mt">'+(w.exercises||[]).map((e,ei)=>'<div class="card" style="background:var(--superficie-2);padding:14px">'
           +campo("Exercício",'<input class="input" list="lista-exercicios" data-w="'+wi+'" data-e="'+ei+'" data-k="name" aria-label="Exercício" value="'+esc(e.name)+'">')
+          +toggleTipoExHtml(tipoExercicio(e),'data-tipo-ex="'+wi+":"+ei+'"')
           +'<div class="grid g3 mt">'
           +campo("Séries",'<input class="input" data-w="'+wi+'" data-e="'+ei+'" data-k="sets" aria-label="Séries" value="'+esc(e.sets||"")+'">')
-          +campo("Reps",'<input class="input" data-w="'+wi+'" data-e="'+ei+'" data-k="reps" aria-label="Repetições" value="'+esc(e.reps||"")+'">')
-          +campo("Carga kg",'<input class="input" data-w="'+wi+'" data-e="'+ei+'" data-k="loadKg" aria-label="Carga" inputmode="decimal" value="'+esc(e.loadKg||"")+'">')
+          +(tipoExercicio(e)==="tempo"
+            ?campo("Tempo",'<input class="input" data-w="'+wi+'" data-e="'+ei+'" data-k="tempoSeg" aria-label="Tempo do exercício" placeholder="Ex.: 40s, 1:30, 8min" value="'+fmtDescanso(tempoDoExercicio(e))+'">')
+            :campo("Reps",'<input class="input" data-w="'+wi+'" data-e="'+ei+'" data-k="reps" aria-label="Repetições" value="'+esc(e.reps||"")+'">')
+             +campo("Carga kg",'<input class="input" data-w="'+wi+'" data-e="'+ei+'" data-k="loadKg" aria-label="Carga" inputmode="decimal" value="'+esc(e.loadKg||"")+'">'))
           +campo("Descanso s",'<input class="input" data-w="'+wi+'" data-e="'+ei+'" data-k="rest" aria-label="Descanso em segundos" inputmode="numeric" value="'+descansoDoExercicio(e)+'">')
           +campo("Observação",'<input class="input" data-w="'+wi+'" data-e="'+ei+'" data-k="note" aria-label="Observação" value="'+esc(e.note||"")+'">')
           +'<div class="campo-remover"><button type="button" class="btn danger small block" data-del-ex="'+wi+":"+ei+'">'+icone("lixeira")+" Remover</button></div>"
@@ -3726,7 +3777,12 @@ function modalEditorTreino(aluno,inicial){const pd=dadosPlano(aluno.id);
     $$("[data-w]",caixa).forEach(el=>el.oninput=()=>{const wi=Number(el.dataset.w),k=el.dataset.k;
       if(el.dataset.e!=null)treinos[wi].exercises[Number(el.dataset.e)][k]=el.value;
       else treinos[wi][k]=k==="weekday"?(el.value===""?null:Number(el.value)):el.value;});
-    $$("[data-add-ex]",caixa).forEach(b=>b.onclick=()=>{treinos[Number(b.dataset.addEx)].exercises.push({name:"",muscle:"",sets:"3",reps:"12",loadKg:"",rest:"60",note:""});desenha();});
+    $$("[data-tipo-ex]",caixa).forEach(b=>b.onclick=()=>{const p=b.dataset.tipoEx.split(":");
+      const ex=treinos[Number(p[0])].exercises[Number(p[1])];if(!ex)return;
+      ex.tipo=b.dataset.tipoValor;
+      if(ex.tipo==="tempo"&&!tempoParaSegundos(ex.tempoSeg))ex.tempoSeg=String(TEMPO_PADRAO_SEG);
+      desenha();});
+    $$("[data-add-ex]",caixa).forEach(b=>b.onclick=()=>{treinos[Number(b.dataset.addEx)].exercises.push({name:"",muscle:"",sets:"3",reps:"12",loadKg:"",rest:"60",note:"",tipo:"peso",tempoSeg:""});desenha();});
     $$("[data-del-ex]",caixa).forEach(b=>b.onclick=()=>{const p=b.dataset.delEx.split(":");treinos[Number(p[0])].exercises.splice(Number(p[1]),1);desenha();});
     $$("[data-del-treino]",caixa).forEach(b=>b.onclick=()=>{treinos.splice(Number(b.dataset.delTreino),1);desenha();});
     $$("[data-salvar-padrao]",caixa).forEach(b=>b.onclick=()=>{const w=treinos[Number(b.dataset.salvarPadrao)];const id=novoId();
@@ -3743,7 +3799,7 @@ function modalEditorTreino(aluno,inicial){const pd=dadosPlano(aluno.id);
   desenha();
   $("#btn-add-treino").onclick=()=>{treinos.push({name:"Treino "+String.fromCharCode(65+treinos.length),focus:"",weekday:null,exercises:[]});desenha();};
   $("#btn-salvar-plano").onclick=async()=>{const btn=$("#btn-salvar-plano");if(btn.disabled)return;btn.disabled=true;btn.setAttribute("aria-busy","true");btn.textContent="Salvando…";
-    try{const limpos=treinos.map(w=>Object.assign({},w,{exercises:(w.exercises||[]).filter(e=>String(e.name||"").trim()).map(e=>Object.assign({},e,{rest:String(descansoDoExercicio(e))}))}));
+    try{const limpos=treinos.map(w=>Object.assign({},w,{exercises:(w.exercises||[]).filter(e=>String(e.name||"").trim()).map(e=>Object.assign({},e,{rest:String(descansoDoExercicio(e)),tipo:tipoExercicio(e),tempoSeg:String(tempoParaSegundos(e.tempoSeg)||"")}))}));
       const dados=Object.assign({},pd.dados,{goal:aluno.objetivo||pd.dados.goal||"",level:aluno.nivel||pd.dados.level||"",
         daysPerWeek:limpos.length,split:pd.dados.split||"",weeks:pd.dados.weeks||"",deload:!!pd.dados.deload,workouts:limpos,
         aerobic:pd.dados.aerobic||{type:"",minutes:"",timesPerWeek:"",intensity:""},warmup:pd.dados.warmup||"",notes:pd.dados.notes||""});
@@ -4407,6 +4463,8 @@ function modalTreinoExtra(aluno){
       sets:linha.querySelector('[data-k="sets"]').value.trim()||"3",
       reps:linha.querySelector('[data-k="reps"]').value.trim()||"12",
       loadKg:linha.querySelector('[data-k="loadKg"]').value.trim(),
+      tipo:linha.dataset.tipo==="tempo"?"tempo":"peso",
+      tempoSeg:String(tempoParaSegundos(linha.querySelector('[data-k="tempoSeg"]').value)||""),
       rest:linha.querySelector('[data-k="rest"]').value.trim()||"60",
       note:linha.querySelector('[data-k="note"]').value.trim()})).filter(e=>e.name);
     if(!exercicios.length)throw new Error("Adicione pelo menos um exercício ao treino extra.");
@@ -4419,15 +4477,23 @@ function modalTreinoExtra(aluno){
   const caixa=$("#extra-exercicios");
   const adiciona=()=>{const div=document.createElement("div");div.className="card";
     div.style.cssText="background:var(--superficie-2);padding:14px";div.setAttribute("data-extra-ex","");
+    div.dataset.tipo="peso";
     div.innerHTML=campo("Exercício",'<input class="input" list="lista-exercicios-extra" data-k="name" aria-label="Exercício">')
+      +toggleTipoExHtml("peso","data-extra-tipo")
       +'<div class="grid g3 mt">'
       +campo("Séries",'<input class="input" data-k="sets" value="3" aria-label="Séries">')
-      +campo("Reps",'<input class="input" data-k="reps" value="12" aria-label="Repetições">')
-      +campo("Carga kg",'<input class="input" data-k="loadKg" inputmode="decimal" aria-label="Carga">')
+      +'<span data-extra-peso>'+campo("Reps",'<input class="input" data-k="reps" value="12" aria-label="Repetições">')+"</span>"
+      +'<span data-extra-peso>'+campo("Carga kg",'<input class="input" data-k="loadKg" inputmode="decimal" aria-label="Carga">')+"</span>"
+      +'<span data-extra-tempo hidden>'+campo("Tempo",'<input class="input" data-k="tempoSeg" placeholder="Ex.: 40s, 1:30, 8min" value="'+fmtDescanso(TEMPO_PADRAO_SEG)+'" aria-label="Tempo do exercício">')+"</span>"
       +campo("Descanso s",'<input class="input" data-k="rest" value="60" inputmode="numeric" aria-label="Descanso">')
       +campo("Observação",'<input class="input" data-k="note" aria-label="Observação">')
       +'<div class="campo-remover"><button type="button" class="btn danger small block" data-extra-del>'+icone("lixeira")+' Remover</button></div></div>';
     caixa.appendChild(div);
+    $$("[data-extra-tipo]",div).forEach(b=>b.onclick=()=>{div.dataset.tipo=b.dataset.tipoValor;
+      $$("[data-extra-tipo]",div).forEach(x=>{const on=x.dataset.tipoValor===div.dataset.tipo;
+        x.classList.toggle("on",on);x.setAttribute("aria-pressed",on);});
+      $$("[data-extra-peso]",div).forEach(x=>x.hidden=div.dataset.tipo==="tempo");
+      $$("[data-extra-tempo]",div).forEach(x=>x.hidden=div.dataset.tipo!=="tempo");});
     div.querySelector("[data-extra-del]").onclick=()=>div.remove();};
   adiciona();
   $("#btn-extra-add-ex").onclick=adiciona;}
@@ -4547,15 +4613,22 @@ function htmlRotinaAluno(aluno,sel){if(!sel)return vazio("Nenhum treino montado 
     +'<div class="grid mt">'
     +(itens.length?itens.map(x=>'<div class="ex-linha'+(x.feito?" feito":"")+'">'
         +'<div class="ex-cab"><div class="thumb">'+(miniaturaDrive(x.video)?'<img alt="" loading="lazy" src="'+esc(miniaturaDrive(x.video))+'">':icone("halter"))+"</div>"
-        +'<div class="ex-titulo"><b>'+esc(x.e.name)+'</b><p class="small dim">'+esc(x.e.sets||"")+" x "+esc(x.e.reps||"")+" rep"
+        +'<div class="ex-titulo"><b>'+esc(x.e.name)+'</b><p class="small dim">'
+        +(tipoExercicio(x.e)==="tempo"
+          ?esc(x.e.sets||"")+" x "+fmtDescanso(tempoDoExercicio(x.e))+" de tempo"
+          :esc(x.e.sets||"")+" x "+esc(x.e.reps||"")+" rep"+(x.e.loadKg?" · carga do plano "+esc(x.e.loadKg)+" kg":""))
         +" · descanso "+fmtDescanso(descansoDoExercicio(x.e))+(x.e.note?" · "+esc(x.e.note):"")+"</p></div>"
         +'<button type="button" class="checkbtn'+(x.feito?" on":"")+'" data-check-ex="'+x.i+'" aria-pressed="'+x.feito+'" aria-label="Marcar '+esc(x.e.name)+' como feito">'+icone("check")+"</button></div>"
-        +'<div class="ex-acoes">'+botaoVideo(x.e.name,x.video)+botaoDescansoHtml(x.e)+"</div>"
-        +'<div class="carga-linha"><label for="carga-ex-'+x.i+'">Carga usada<small>Digite com vírgula se precisar</small></label>'
-        +'<span class="campo-unidade"><input class="input" id="carga-ex-'+x.i+'" data-carga-ex="'+x.i+'" inputmode="decimal" placeholder="Ex.: 20" value="'+esc(x.carga)+'" aria-label="Carga usada em '+esc(x.e.name)+'"><span class="unidade">kg</span></span></div>'
-        +'<div class="series-box"><p class="small bold">Séries e repetições feitas</p>'
+        +'<div class="ex-acoes">'+botaoVideo(x.e.name,x.video)
+        +(tipoExercicio(x.e)==="tempo"?botaoTempoHtml(x.e,x.i):"")+botaoDescansoHtml(x.e)+"</div>"
+        +(tipoExercicio(x.e)==="tempo"
+          ?'<div class="carga-linha"><label>Tempo estabelecido<small>Toque no botão Tempo para contar</small></label>'
+           +'<span class="campo-unidade"><input class="input" readonly tabindex="-1" value="'+fmtDescanso(tempoDoExercicio(x.e))+'" aria-label="Tempo estabelecido de '+esc(x.e.name)+'"><span class="unidade">min:s</span></span></div>'
+          :'<div class="carga-linha"><label for="carga-ex-'+x.i+'">Carga usada<small>Digite com vírgula se precisar</small></label>'
+           +'<span class="campo-unidade"><input class="input" id="carga-ex-'+x.i+'" data-carga-ex="'+x.i+'" inputmode="decimal" placeholder="Ex.: 20" value="'+esc(x.carga)+'" aria-label="Carga usada em '+esc(x.e.name)+'"><span class="unidade">kg</span></span></div>')
+        +'<div class="series-box"><p class="small bold">'+(tipoExercicio(x.e)==="tempo"?"Séries feitas":"Séries e repetições feitas")+"</p>"
         +x.series.map((sr,j)=>'<div class="serie-linha"><span class="rotulo-serie">Série '+(j+1)+'</span>'
-          +'<input class="input" data-reps-ex="'+x.i+'" data-reps-serie="'+j+'" inputmode="numeric" placeholder="reps feitas" value="'+esc(sr.reps)+'" aria-label="Repetições da série '+(j+1)+' de '+esc(x.e.name)+'">'
+          +'<input class="input" data-reps-ex="'+x.i+'" data-reps-serie="'+j+'" '+(tipoExercicio(x.e)==="tempo"?'placeholder="tempo feito (ex.: 0:40)"':'inputmode="numeric" placeholder="reps feitas"')+' value="'+esc(sr.reps)+'" aria-label="'+(tipoExercicio(x.e)==="tempo"?"Tempo feito na série ":"Repetições da série ")+(j+1)+' de '+esc(x.e.name)+'">'
           +'<button type="button" class="serie-check'+(sr.feita?" on":"")+'" data-serie-ex="'+x.i+'" data-serie-idx="'+j+'" aria-pressed="'+sr.feita+'" aria-label="Marcar série '+(j+1)+' de '+esc(x.e.name)+' como feita">'+icone("check")+'</button></div>').join("")
         +'<div class="nota-exercicio">'+campo("Sua nota neste exercício",'<input class="input" data-nota-ex="'+x.i+'" maxlength="200" placeholder="Ex.: senti o ombro, aumentei a carga" value="'+esc(x.nota)+'" aria-label="Sua nota em '+esc(x.e.name)+'">')+"</div>"
         +"</div>"
@@ -4572,11 +4645,17 @@ function htmlRotinaAluno(aluno,sel){if(!sel)return vazio("Nenhum treino montado 
     +entrada("dor","Dor ou desconforto",'maxlength="200" placeholder="Ex.: joelho direito"')+"</div>"
     +campo("Mensagem para o personal",'<textarea class="input" name="mensagem" aria-label="Mensagem" rows="2" maxlength="1000"></textarea>')
     +'<button class="btn block" type="submit">'+icone("enviar")+" Enviar feedback</button></form></div>"
-    +'<div class="card mt timer-fixo" id="timer-box" hidden role="timer" aria-label="Timer de descanso">'
+    +'<div id="timers-fixos">'
+    +'<div class="card timer-fixo" id="tempo-box" hidden role="timer" aria-label="Contador do exercício">'
+    +'<button type="button" class="timer-abrir" id="btn-abrir-tempo" aria-label="Abrir o contador do exercício">'
+    +'<span><b>'+icone("relogio")+' <span id="tempo-box-nome">Tempo</span></b><br><span class="timer-dica" id="tempo-dica">Toque para abrir</span></span>'
+    +'<span class="timer-numero" id="tempo-num">0:00</span></button>'
+    +'<div class="barra mt"><i id="tempo-barra" style="width:100%"></i></div></div>'
+    +'<div class="card timer-fixo" id="timer-box" hidden role="timer" aria-label="Timer de descanso">'
     +'<button type="button" class="timer-abrir" id="btn-abrir-descanso" aria-label="Abrir o tempo de descanso">'
     +'<span><b>'+icone("relogio")+' Descanso</b><br><span class="timer-dica" id="timer-dica">Toque para abrir</span></span>'
     +'<span class="timer-numero" id="timer-num">0:00</span></button>'
-    +'<div class="barra mt"><i id="timer-barra" style="width:100%"></i></div></div>';}
+    +'<div class="barra mt"><i id="timer-barra" style="width:100%"></i></div></div></div>';}
 /* Descanso em caixa de dialogo (2026-12-30): contagem por relogio,
    minimizar nao cancela (indicador fixo reabre), fim com vibracao,
    bip curto e "Descanso concluido" com Continuar. */
@@ -4682,6 +4761,95 @@ function iniciaDescanso(segundos,contexto){segundos=Math.round(Number(segundos)|
   clearInterval(timerDescanso);
   timerDescanso=setInterval(tiqueDescanso,250);
   sincronizaTimerTela();abreDialogoDescanso();}
+/* Contador do exercicio por tempo (2026-12-31): mesmo padrao visual
+   do descanso, estado proprio para nao brigar com ele. Terminar o
+   tempo NAO abre descanso sozinho; so marca/abre se o aluno tocar
+   em "Marcar serie feita" (callback da tela de execucao). */
+let tempoTimer=null,tempoTotal=0,tempoResta=0,tempoPausado=false;
+let tempoFimEm=0,tempoNome="",tempoConcluido=false,tempoIdx=null,tempoAoMarcar=null;
+function raizTempo(){let r=$("#tempo-root");
+  if(!r){r=document.createElement("div");r.id="tempo-root";document.body.appendChild(r);}
+  return r;}
+function mostraTempo(){const n=$("#tempo-num"),b=$("#tempo-barra"),d=$("#tempo-dica"),nm=$("#tempo-box-nome");
+  if(n)n.textContent=fmtTimer(tempoResta);
+  if(b)b.style.width=(tempoTotal?Math.round(tempoResta/tempoTotal*100):0)+"%";
+  if(d)d.textContent=tempoConcluido?"Tempo concluído · toque para abrir"
+    :(tempoPausado?"Pausado · toque para abrir":"Toque para abrir");
+  if(nm)nm.textContent=tempoNome?"Tempo · "+tempoNome:"Tempo";
+  const t=$("#tempo-contagem"),anel=$("#tempo-progresso"),est=$("#tempo-estado"),
+    pausar=$("#btn-tempo-pausar");
+  if(t)t.textContent=fmtTimer(tempoResta);
+  if(anel)anel.style.strokeDashoffset=String(TIMER_ANEL_C*(1-(tempoTotal?tempoResta/tempoTotal:0)));
+  if(est)est.textContent=tempoConcluido?"Tempo concluído"
+    :(tempoPausado?"Pausado":"Segure firme até zerar");
+  if(pausar)pausar.textContent=tempoPausado?"Continuar":"Pausar";}
+function sincronizaTempoTela(){const caixa=$("#tempo-box");
+  if(caixa)caixa.hidden=!(tempoTimer||tempoConcluido);
+  const abrir=$("#btn-abrir-tempo");
+  if(abrir)abrir.onclick=abreDialogoTempo;
+  mostraTempo();}
+function concluiTempo(){tempoResta=0;tempoConcluido=true;tempoPausado=false;
+  clearInterval(tempoTimer);tempoTimer=null;
+  aviso("Tempo concluído!"+(tempoNome?" "+tempoNome+" feito.":""));
+  try{navigator.vibrate&&navigator.vibrate([200,100,200]);}catch(e){}
+  bipDescanso();
+  abreDialogoTempo();sincronizaTempoTela();}
+function tiqueTempo(){if(tempoPausado)return;
+  tempoResta=Math.max(0,Math.ceil((tempoFimEm-Date.now())/1000));
+  if(tempoResta<=0){concluiTempo();return;}
+  mostraTempo();}
+function encerraTempo(){clearInterval(tempoTimer);tempoTimer=null;
+  tempoConcluido=false;tempoPausado=false;tempoTotal=0;tempoResta=0;tempoIdx=null;
+  raizTempo().innerHTML="";
+  const caixa=$("#tempo-box");if(caixa)caixa.hidden=true;}
+function minimizaTempo(){raizTempo().innerHTML="";sincronizaTempoTela();}
+function abreDialogoTempo(){if(!tempoTimer&&!tempoConcluido)return;
+  const raiz=raizTempo();
+  raiz.innerHTML='<div class="descanso-fundo"><div class="descanso-caixa'+(tempoConcluido?" concluido":"")+'" id="tempo-caixa" role="dialog" aria-modal="true" aria-label="Contador do exercício">'
+    +'<div class="descanso-cab"><h2>'+icone("relogio")+" "+esc(tempoNome||"Tempo")+"</h2>"
+    +'<button type="button" class="iconbtn" id="btn-tempo-minimizar" aria-label="Minimizar o contador">'+icone("fechar")+"</button></div>"
+    +'<p class="small dim descanso-contexto">Tempo estabelecido: '+fmtTimer(tempoTotal)+"</p>"
+    +'<div class="descanso-anel"><svg viewBox="0 0 200 200" aria-hidden="true">'
+    +'<circle class="trilho" cx="100" cy="100" r="84"></circle>'
+    +'<circle class="progresso" id="tempo-progresso" cx="100" cy="100" r="84" stroke-dasharray="'+TIMER_ANEL_C.toFixed(1)+'" stroke-dashoffset="0"></circle></svg>'
+    +'<div class="descanso-centro"><span class="descanso-tempo" id="tempo-contagem" role="timer" aria-label="Tempo restante do exercício">'+fmtTimer(tempoResta)+"</span>"
+    +'<span class="descanso-estado" id="tempo-estado"></span></div></div>'
+    +'<div class="descanso-acoes">'
+    +'<button type="button" class="btn soft" id="btn-tempo-pausar">Pausar</button>'
+    +'<button type="button" class="btn soft" id="btn-tempo-reiniciar">Reiniciar</button></div>'
+    +'<div class="descanso-acoes">'
+    +(tempoConcluido
+      ?'<button type="button" class="btn ghost" id="btn-tempo-fechar">Fechar</button>'
+       +(tempoAoMarcar&&tempoIdx!=null
+         ?'<button type="button" class="btn laranja" id="btn-tempo-marcar">Marcar série feita</button>'
+         :'<button type="button" class="btn laranja" id="btn-tempo-fechar2">Continuar</button>')
+      :'<button type="button" class="btn ghost" id="btn-tempo-minimizar2">Minimizar</button>'
+       +'<button type="button" class="btn laranja" id="btn-tempo-parar">Parar contador</button>')
+    +"</div></div></div>";
+  const fundo=raiz.firstElementChild;
+  fundo.addEventListener("click",e=>{if(e.target===fundo)minimizaTempo();});
+  $("#btn-tempo-minimizar").onclick=minimizaTempo;
+  const min2=$("#btn-tempo-minimizar2");if(min2)min2.onclick=minimizaTempo;
+  const parar=$("#btn-tempo-parar");if(parar)parar.onclick=encerraTempo;
+  const fechar=$("#btn-tempo-fechar");if(fechar)fechar.onclick=encerraTempo;
+  const fechar2=$("#btn-tempo-fechar2");if(fechar2)fechar2.onclick=encerraTempo;
+  const marcar=$("#btn-tempo-marcar");
+  if(marcar)marcar.onclick=()=>{const idx=tempoIdx,cb=tempoAoMarcar;encerraTempo();if(cb)cb(idx);};
+  $("#btn-tempo-reiniciar").onclick=()=>iniciaTempo(tempoTotal,tempoNome,tempoIdx);
+  $("#btn-tempo-pausar").onclick=()=>{if(tempoConcluido)return;
+    tempoPausado=!tempoPausado;
+    if(tempoPausado)tempoResta=Math.max(0,Math.ceil((tempoFimEm-Date.now())/1000));
+    else tempoFimEm=Date.now()+tempoResta*1000;
+    mostraTempo();};
+  mostraTempo();}
+function iniciaTempo(segundos,nome,idx){segundos=Math.round(Number(segundos)||0);
+  if(!segundos||segundos<1)return;
+  tempoTotal=segundos;tempoResta=segundos;tempoPausado=false;tempoConcluido=false;
+  tempoNome=String(nome||"");tempoIdx=idx==null?null:Number(idx);
+  tempoFimEm=Date.now()+segundos*1000;
+  clearInterval(tempoTimer);
+  tempoTimer=setInterval(tiqueTempo,250);
+  sincronizaTempoTela();abreDialogoTempo();}
 function leSeriesDaTela(i,qtd){
   return Array.from({length:qtd},(_,j)=>{
     const reps=document.querySelector('[data-reps-ex="'+i+'"][data-reps-serie="'+j+'"]');
@@ -4760,7 +4928,22 @@ function ligaAlunoTreinos(aluno){const pd=dadosPlano(aluno.id);const ws=pd.dados
   $$("[data-sel-treino]").forEach(b=>b.onclick=()=>{S.treinoSel=Number(b.dataset.selTreino);renderiza();});
   $$("[data-descanso]").forEach(b=>b.onclick=()=>iniciaDescanso(numero(b.dataset.descanso),
     b.dataset.descansoNome?"Descanso de "+b.dataset.descansoNome:""));
-  sincronizaTimerTela();
+  tempoAoMarcar=sel?async idx=>{const ex=(sel.treino.exercises||[])[idx];if(!ex)return;
+    const qtd=Math.max(1,Math.min(10,parseInt(ex.sets,10)||1));
+    const checks=$$('[data-serie-ex="'+idx+'"]');
+    const proxSerie=checks.findIndex(c=>!c.classList.contains("on"));
+    try{
+      if(proxSerie>=0)await gravaItemChecklist(aluno,sel,idx,{serie:proxSerie,serieFeita:true});
+      else await gravaItemChecklist(aluno,sel,idx,{done:true});
+      renderiza();
+      const prox=(sel.treino.exercises||[])[idx+1];
+      iniciaDescanso(descansoDoExercicio(ex),
+        proxSerie>=0&&proxSerie+1<qtd?"Próxima série de "+ex.name
+        :(prox?"Próximo exercício: "+prox.name:"Descanso de "+ex.name));
+    }catch(e){avisoErro(erroAmigavel(e));}}:null;
+  $$("[data-tempo-ex]").forEach(b=>b.onclick=()=>iniciaTempo(numero(b.dataset.tempoEx),
+    b.dataset.tempoNome||"",b.dataset.tempoIdx!=null?Number(b.dataset.tempoIdx):null));
+  sincronizaTimerTela();sincronizaTempoTela();
   if(sel){
     $$("[data-check-ex]").forEach(b=>b.onclick=async()=>{const idx=Number(b.dataset.checkEx);
       const feito=b.classList.contains("on");b.disabled=true;
